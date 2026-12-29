@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-  <title>วงดื่มเบียร์ &amp; หารบิลกับเพื่อน 🍻</title>
+  <title>Hang-Out Mode — หารบิลวงเพื่อน 🍻</title>
+  <meta name="description" content="ระบบหารบิลวงเพื่อนแบบหลายรอบ เก็บกองกลาง ลงรอบบิล สรุปยอดอัตโนมัติ">
+  <meta name="theme-color" content="#ef4444">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Hang-Out">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -49,7 +57,7 @@
       border-radius: 20px;
       padding: 18px 18px 16px;
       box-shadow: 0 10px 24px rgba(239, 68, 68, 0.24);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -82,6 +90,11 @@
       transition: all 0.2s ease;
     }
 
+    .btn-header-icon:hover {
+      background: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
     .header-actions {
       display: flex;
       align-items: center;
@@ -100,6 +113,134 @@
     .btn-header-icon.is-secretary:hover {
       background: #fde68a;
       color: #78350f;
+    }
+
+    /* Session Selector Header Bar */
+    .session-bar {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
+    }
+
+    .session-bar-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .session-active-info {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .session-active-title {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      line-height: 1.3;
+    }
+
+    .session-active-meta {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .session-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.71rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .session-status-open {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .session-status-settling {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .session-status-closed {
+      background: #e5e7eb;
+      color: #374151;
+    }
+
+    .session-controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+
+    .session-select-wrap {
+      flex: 1;
+      min-width: 180px;
+    }
+
+    .session-select {
+      font-size: 0.84rem;
+      padding: 7px 30px 7px 11px;
+      border-radius: 11px;
+      background-color: #fafaf9;
+      border-color: #d6d3d1;
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
+      background-repeat: no-repeat;
+      background-position: right 0.65rem center;
+      background-size: 12px 10px;
+    }
+
+    .session-sec-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 9px;
+      padding-top: 9px;
+      border-top: 1px dashed #e7e5e4;
+    }
+
+    .btn-session-action {
+      border-radius: 10px;
+      font-size: 0.77rem;
+      font-weight: 500;
+      padding: 5px 10px;
+      white-space: nowrap;
+    }
+
+    .closed-session-banner {
+      background: #f3f4f6;
+      border: 1px solid #d1d5db;
+      color: #374151;
+      border-radius: 14px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .viewer-banner {
@@ -159,11 +300,6 @@
       border-radius: 14px;
       padding: 12px;
       margin-bottom: 14px;
-    }
-
-    .btn-header-icon:hover {
-      background: rgba(255, 255, 255, 0.28);
-      color: #ffffff;
     }
 
     .nav-pills.main-tabs {
@@ -246,6 +382,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .stat-grid {
@@ -283,24 +420,6 @@
 
     .stat-box.pool-box .stat-value {
       color: var(--pool-text);
-    }
-
-    .stat-box.pool-danger {
-      background: #fef2f2;
-      border-color: #fecaca;
-    }
-
-    .stat-box.pool-danger .stat-value {
-      color: #dc2626;
-    }
-
-    .stat-box.pool-ok {
-      background: #f0fdf4;
-      border-color: #bbf7d0;
-    }
-
-    .stat-box.pool-ok .stat-value {
-      color: #15803d;
     }
 
     .form-label {
@@ -367,6 +486,10 @@
       gap: 8px;
       flex-wrap: wrap;
       margin-bottom: 8px;
+    }
+
+    .member-top.no-mb {
+      margin-bottom: 0;
     }
 
     .member-name {
@@ -604,6 +727,17 @@
       margin-top: 2px;
     }
 
+    .carryover-chip {
+      display: inline-block;
+      margin-top: 8px;
+      background: #e0e7ff;
+      color: #3730a3;
+      border-radius: 999px;
+      padding: 3px 10px;
+      font-size: 0.75rem;
+      font-weight: 500;
+    }
+
     .form-select {
       -webkit-appearance: none;
       -moz-appearance: none;
@@ -723,6 +857,14 @@
       gap: 10px;
     }
 
+    .history-right {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
     .history-title {
       font-weight: 600;
       font-size: 0.94rem;
@@ -734,6 +876,21 @@
       font-size: 0.98rem;
       color: #b91c1c;
       white-space: nowrap;
+    }
+
+    .btn-delete-round {
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+      border-radius: 9px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      line-height: 1.2;
+    }
+
+    .btn-delete-round:hover {
+      background: #fee2e2;
     }
 
     .badge-cat-drink {
@@ -846,6 +1003,16 @@
       color: #9ca3af;
       margin-top: 18px;
     }
+
+    .swal-session-form {
+      text-align: left;
+    }
+
+    .swal-session-form .form-label {
+      font-size: 0.82rem;
+      margin-bottom: 3px;
+      margin-top: 8px;
+    }
   </style>
 </head>
 <body>
@@ -858,8 +1025,8 @@
 <div class="app-container">
   <div class="hero-header">
     <div>
-      <h1 class="hero-title">🍻 เปิดวงดื่ม &amp; หารบิลเพื่อน</h1>
-      <p class="hero-subtitle">เช็กชื่อ เก็บกองกลาง ลงรอบบิล สรุปยอดอัตโนมัติ</p>
+      <h1 class="hero-title">🍻 Hang-Out Mode &amp; หารบิลเพื่อน</h1>
+      <p class="hero-subtitle">เปิดหลายรอบ เก็บกองกลาง ลงรอบบิล สรุปยอดอัตโนมัติ</p>
     </div>
     <div class="header-actions">
       <button type="button" class="btn-header-icon" id="btn-secretary-toggle">🔐 เลขา</button>
@@ -877,237 +1044,283 @@
     </div>
   </div>
 
-  <!-- เมนูหลัก 3 แท็บ -->
-  <ul class="nav nav-pills main-tabs" id="main-tabs" role="tablist">
-    <li class="nav-item" role="presentation">
-      <button class="nav-link active" id="tab-btn-members" data-bs-toggle="pill" data-bs-target="#tab-members" type="button" role="tab">
-        <span>🍻 สมาชิก<span class="tab-label-break"> &amp; กองกลาง</span></span>
-      </button>
-    </li>
-    <li class="nav-item" role="presentation">
-      <button class="nav-link" id="tab-btn-order" data-bs-toggle="pill" data-bs-target="#tab-order" type="button" role="tab">
-        <span>📝 เปิด<span class="tab-label-break">รอบบิล</span></span>
-      </button>
-    </li>
-    <li class="nav-item" role="presentation">
-      <button class="nav-link" id="tab-btn-summary" data-bs-toggle="pill" data-bs-target="#tab-summary" type="button" role="tab">
-        <span>💸 เช็กบิล<span class="tab-label-break"> &amp; ประวัติ</span></span>
-      </button>
-    </li>
-  </ul>
-
-  <div class="tab-content">
-    <!-- แท็บ 1: สมาชิก & กองกลาง -->
-    <div class="tab-pane fade show active" id="tab-members" role="tabpanel">
-      <div class="stat-grid">
-        <div class="stat-box">
-          <div class="stat-label">สมาชิกทั้งหมด</div>
-          <div class="stat-value" id="stat-total-members">0 คน</div>
+  <!-- Session Selector Header Bar -->
+  <div class="session-bar d-none" id="session-bar">
+    <div class="session-bar-top">
+      <div class="session-active-info">
+        <div class="session-active-title">
+          <span id="session-active-title-text">—</span>
+          <span class="session-status-badge session-status-open" id="session-active-status-badge">กำลังเปิดบิล</span>
         </div>
-        <div class="stat-box">
-          <div class="stat-label">มาแล้ว / สายดื่ม</div>
-          <div class="stat-value" id="stat-present-drinker">0 / 0</div>
-        </div>
-        <div class="stat-box pool-box">
-          <div class="stat-label">กองกลางตั้งต้น</div>
-          <div class="stat-value" id="stat-pool-start">฿0</div>
-        </div>
+        <div class="session-active-meta" id="session-active-meta"></div>
       </div>
-
-      <!-- แถบแจ้งสถานะโหมดดูอย่างเดียว / โหมดเลขา -->
-      <div class="viewer-banner" id="members-viewer-banner">
-        <span>👀 <strong>โหมดดูอย่างเดียว</strong> — เฉพาะเลขาที่ใส่ PIN จึงจะเพิ่มชื่อ/แก้เงินกองกลางได้</span>
-        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" id="btn-unlock-from-members">🔐 ใส่ PIN เลขา</button>
-      </div>
-      <div class="secretary-banner d-none" id="members-secretary-banner">
-        <span>🔓 <strong>โหมดเลขา</strong> — เพิ่มชื่อเพื่อน ตั้งเงินกองกลาง และเปิดบิลได้แล้ว</span>
-      </div>
-
-      <div class="card-custom d-none" id="secretary-add-card">
-        <div class="section-title">
-          <span>➕ เพิ่มเพื่อนเข้าวงคืนนี้</span>
-        </div>
-        <div class="equal-pool-bar">
-          <div class="small fw-semibold text-primary-emphasis mb-2">🏦 ตั้งยอดกองกลางต่อคน (จ่ายเท่ากันทุกคน)</div>
-          <div class="input-group input-group-sm">
-            <span class="input-group-text">฿</span>
-            <input type="number" id="equal-pool-amount" class="form-control" placeholder="500" min="0" step="1" value="500" inputmode="decimal">
-            <button type="button" class="btn btn-primary fw-medium" id="btn-apply-equal-pool">ตั้งเท่ากันทุกคน</button>
-          </div>
-          <div class="form-text mt-1 mb-0">ยอดนี้จะถูกเติมเป็นค่าเริ่มต้นให้อัตโนมัติตอนเพิ่มเพื่อนคนถัดไป (หากบางคนยังไม่จ่าย แก้รายคนเป็น 0 ได้)</div>
-        </div>
-        <form id="form-add-member" class="row g-2 align-items-end">
-          <div class="col-12 col-sm-6">
-            <label for="new-member-name" class="form-label">ชื่อเพื่อน</label>
-            <input type="text" id="new-member-name" class="form-control" placeholder="เช่น ต้น, แนน, โบ๊ท" required>
-          </div>
-          <div class="col-7 col-sm-3">
-            <label for="new-member-pool" class="form-label">กองกลาง (฿)</label>
-            <input type="number" id="new-member-pool" class="form-control" placeholder="500" min="0" step="1" value="500">
-          </div>
-          <div class="col-5 col-sm-3 d-grid">
-            <button type="submit" class="btn btn-brand">+ เพิ่มเพื่อน</button>
-          </div>
-        </form>
-      </div>
-
-      <div class="card-custom">
-        <div class="section-title">
-          <span>👥 รายชื่อเพื่อน &amp; สถานะคืนนี้</span>
-          <span class="badge rounded-pill text-bg-light border" id="member-count-badge">0 คน</span>
-        </div>
-        <div id="member-list-container">
-          <div class="empty-state">ยังไม่มีรายชื่อเพื่อน กดเพิ่มเพื่อนคนแรกด้านบนได้เลย 🍻</div>
-        </div>
+      <button type="button" class="btn btn-brand btn-session-action d-none" id="btn-create-session">+ สร้างรอบใหม่</button>
+    </div>
+    <div class="session-controls-row">
+      <div class="session-select-wrap">
+        <select class="form-select session-select" id="session-switcher" aria-label="เลือกรอบสังสรรค์"></select>
       </div>
     </div>
+    <div class="session-sec-actions d-none" id="session-sec-actions"></div>
+  </div>
 
-    <!-- แท็บ 2: เปิดรอบบิล -->
-    <div class="tab-pane fade" id="tab-order" role="tabpanel">
-      <div class="card-custom locked-card" id="order-locked-card">
-        <div class="locked-icon">🔒</div>
-        <h5 class="fw-bold mb-2">เฉพาะเลขาเท่านั้นที่เปิดรอบบิลได้</h5>
-        <p class="text-muted small mb-3">เพื่อนในกลุ่มสามารถดูสรุปยอดและประวัติบิลได้ที่แท็บ "เช็กบิล &amp; ประวัติ" โดยไม่ต้องใส่รหัส</p>
-        <button type="button" class="btn btn-brand px-4" id="btn-unlock-from-order">🔐 ปลดล็อกโหมดเลขา</button>
-      </div>
+  <!-- Empty State เมื่อยังไม่มี Session เลย -->
+  <div class="card-custom locked-card d-none" id="no-sessions-card">
+    <div class="locked-icon">🍻</div>
+    <h5 class="fw-bold mb-2">ยังไม่มีรอบบิลในระบบ</h5>
+    <p class="text-muted small mb-3" id="no-sessions-desc">รอเลขาสร้างรอบบิลแรกเพื่อเริ่มเช็กชื่อและลงบิลคืนนี้</p>
+    <button type="button" class="btn btn-brand px-4 d-none" id="btn-create-first-session">+ สร้างรอบบิลแรก</button>
+    <button type="button" class="btn btn-outline-primary rounded-pill px-4" id="btn-unlock-from-empty">🔐 เข้าสู่โหมดเลขา</button>
+  </div>
 
-      <div class="card-custom d-none" id="order-form-card">
-        <div class="section-title">
-          <span>📝 เปิดรอบบิลใหม่</span>
-          <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary" id="order-pool-chip">กองกลางเหลือ ฿0</span>
-        </div>
-
-        <form id="form-save-round">
-          <div class="mb-3">
-            <label for="bill-desc" class="form-label">รายการ</label>
-            <input type="text" id="bill-desc" class="form-control" placeholder="เช่น เบียร์ช้าง 1 ลัง, เอ็นไก่ทอด, น้ำแข็ง" required>
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label">หมวดหมู่</label>
-            <div class="category-grid" id="category-selector">
-              <button type="button" class="cat-option active" data-category="drink">🍺 เครื่องดื่ม</button>
-              <button type="button" class="cat-option" data-category="food">🍟 กับแกล้ม</button>
-              <button type="button" class="cat-option" data-category="mixer">🧊 มิกเซอร์/น้ำแข็ง</button>
-            </div>
-            <input type="hidden" id="bill-category" value="drink">
-          </div>
-
-          <div class="mb-3">
-            <label for="bill-amount" class="form-label">ยอดเงินรวม (บาท)</label>
-            <input type="number" id="bill-amount" class="form-control" placeholder="0" min="1" step="0.01" inputmode="decimal" required>
-          </div>
-
-          <div class="mb-3">
-            <label for="bill-payer" class="form-label">ใครสำรองจ่ายก่อน?</label>
-            <select id="bill-payer" class="form-select" required></select>
-            <div class="form-text text-danger d-none" id="pool-empty-hint">
-              เงินกองกลางไม่พอ/หมดแล้ว — เลือกชื่อเพื่อนที่สำรองจ่ายรอบนี้แทน
-            </div>
-          </div>
-
-          <div class="mb-3">
-            <label class="form-label d-block">ใครหารรอบนี้บ้าง?</label>
-            <div class="quick-select-bar">
-              <button type="button" class="btn-quick" id="btn-select-present">👥 ทุกคนที่มา</button>
-              <button type="button" class="btn-quick" id="btn-select-drinkers">🍺 เฉพาะสายดื่ม</button>
-              <button type="button" class="btn-quick" id="btn-select-clear">ล้างทั้งหมด</button>
-            </div>
-
-            <div class="legend-bar">
-              <span class="legend-chip"><span class="legend-dot red"></span> สีแดง = ร่วมหาร</span>
-              <span class="legend-chip"><span class="legend-dot white"></span> สีขาว = ไม่ร่วมหาร</span>
-            </div>
-
-            <div id="order-participants-wrap" class="member-pills-wrap">
-              <div class="empty-state w-100 py-2">กรุณาเพิ่มรายชื่อเพื่อนในแท็บแรกก่อนลงบิล</div>
-            </div>
-          </div>
-
-          <div class="split-preview mb-3">
-            <span id="preview-count">เลือกคนหาร 0 คน</span>
-            <span class="fw-bold" id="preview-split">ยอดต่อหัว ฿0 (ปัดขึ้น)</span>
-          </div>
-
-          <button type="submit" class="btn btn-brand w-100 py-2 fs-6">💾 บันทึกรอบบิล</button>
-        </form>
-      </div>
+  <!-- เนื้อหาหลักของ Session ที่เลือก -->
+  <div id="session-workspace">
+    <!-- แจ้งเตือนเมื่อรอบนี้ปิดบิลแล้ว -->
+    <div class="closed-session-banner d-none" id="closed-session-banner">
+      <span>🔒 <strong>รอบนี้ปิดบิลแล้ว</strong> — ดูยอดและประวัติย้อนหลังได้ (งดแก้ไข)</span>
+      <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3 d-none" id="btn-reopen-banner">🔓 เปิดใหม่</button>
     </div>
 
-    <!-- แท็บ 3: เช็กบิล & ประวัติ -->
-    <div class="tab-pane fade" id="tab-summary" role="tabpanel">
-      <!-- การ์ดสถานะกองกลาง -->
-      <div class="pool-status-card" id="pool-status-card">
-        <div class="d-flex justify-content-between align-items-center gap-2">
-          <div class="fw-bold">🏦 สถานะเงินกองกลาง</div>
-          <span class="badge rounded-pill" id="pool-status-badge">พร้อมใช้</span>
+    <!-- เมนูหลัก 3 แท็บ -->
+    <ul class="nav nav-pills main-tabs" id="main-tabs" role="tablist">
+      <li class="nav-item" role="presentation">
+        <button class="nav-link active" id="tab-btn-members" data-bs-toggle="pill" data-bs-target="#tab-members" type="button" role="tab">
+          <span>🍻 สมาชิก<span class="tab-label-break"> &amp; กองกลาง</span></span>
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-btn-order" data-bs-toggle="pill" data-bs-target="#tab-order" type="button" role="tab">
+          <span>📝 เปิด<span class="tab-label-break">รอบบิล</span></span>
+        </button>
+      </li>
+      <li class="nav-item" role="presentation">
+        <button class="nav-link" id="tab-btn-summary" data-bs-toggle="pill" data-bs-target="#tab-summary" type="button" role="tab">
+          <span>💸 เช็กบิล<span class="tab-label-break"> &amp; ประวัติ</span></span>
+        </button>
+      </li>
+    </ul>
+
+    <div class="tab-content">
+      <!-- แท็บ 1: สมาชิก & กองกลาง -->
+      <div class="tab-pane fade show active" id="tab-members" role="tabpanel">
+        <div class="stat-grid">
+          <div class="stat-box">
+            <div class="stat-label">สมาชิกทั้งหมด</div>
+            <div class="stat-value" id="stat-total-members">0 คน</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">มาแล้ว / สายดื่ม</div>
+            <div class="stat-value" id="stat-present-drinker">0 / 0</div>
+          </div>
+          <div class="stat-box pool-box">
+            <div class="stat-label">กองกลางตั้งต้น</div>
+            <div class="stat-value" id="stat-pool-start">฿0</div>
+          </div>
         </div>
-        <div class="pool-metrics">
-          <div class="pool-metric-item">
-            <div class="pool-metric-label">กองกลางตั้งต้น</div>
-            <div class="pool-metric-val text-primary" id="summary-pool-total">฿0</div>
+
+        <!-- แถบแจ้งสถานะโหมดดูอย่างเดียว / โหมดเลขา -->
+        <div class="viewer-banner" id="members-viewer-banner">
+          <span>👀 <strong>โหมดดูอย่างเดียว</strong> — เฉพาะเลขาที่ใส่ PIN จึงจะเพิ่มชื่อ/แก้เงินกองกลางได้</span>
+          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" id="btn-unlock-from-members">🔐 ใส่ PIN เลขา</button>
+        </div>
+        <div class="secretary-banner d-none" id="members-secretary-banner">
+          <span id="members-secretary-banner-text">🔓 <strong>โหมดเลขา</strong> — เพิ่มชื่อเพื่อน ตั้งเงินกองกลาง และเปิดบิลได้แล้ว</span>
+        </div>
+
+        <div class="card-custom d-none" id="secretary-add-card">
+          <div class="section-title">
+            <span>➕ เพิ่มเพื่อนเข้าวงคืนนี้</span>
           </div>
-          <div class="pool-metric-item">
-            <div class="pool-metric-label">ใช้ไปแล้ว</div>
-            <div class="pool-metric-val text-warning-emphasis" id="summary-pool-used">฿0</div>
+          <div class="equal-pool-bar">
+            <div class="small fw-semibold text-primary-emphasis mb-2">🏦 ตั้งยอดกองกลางต่อคน (จ่ายเท่ากันทุกคน)</div>
+            <div class="input-group input-group-sm">
+              <span class="input-group-text">฿</span>
+              <input type="number" id="equal-pool-amount" class="form-control" placeholder="500" min="0" step="1" value="500" inputmode="decimal">
+              <button type="button" class="btn btn-primary fw-medium" id="btn-apply-equal-pool">ตั้งเท่ากันทุกคน</button>
+            </div>
+            <div class="form-text mt-1 mb-0">ยอดนี้จะถูกเติมเป็นค่าเริ่มต้นให้อัตโนมัติตอนเพิ่มเพื่อนคนถัดไป (หากบางคนยังไม่จ่าย แก้รายคนเป็น 0 ได้)</div>
           </div>
-          <div class="pool-metric-item">
-            <div class="pool-metric-label">คงเหลือ</div>
-            <div class="pool-metric-val" id="summary-pool-remaining">฿0</div>
+          <form id="form-add-member" class="row g-2 align-items-end">
+            <div class="col-12 col-sm-6">
+              <label for="new-member-name" class="form-label">ชื่อเพื่อน</label>
+              <input type="text" id="new-member-name" class="form-control" placeholder="เช่น ต้น, แนน, โบ๊ท" required>
+            </div>
+            <div class="col-7 col-sm-3">
+              <label for="new-member-pool" class="form-label">กองกลาง (฿)</label>
+              <input type="number" id="new-member-pool" class="form-control" placeholder="500" min="0" step="1" value="500">
+            </div>
+            <div class="col-5 col-sm-3 d-grid">
+              <button type="submit" class="btn btn-brand">+ เพิ่มเพื่อน</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="card-custom">
+          <div class="section-title">
+            <span>👥 รายชื่อเพื่อน &amp; สถานะรอบนี้</span>
+            <span class="badge rounded-pill text-bg-light border" id="member-count-badge">0 คน</span>
+          </div>
+          <div id="member-list-container">
+            <div class="empty-state">ยังไม่มีรายชื่อเพื่อน กดเพิ่มเพื่อนคนแรกด้านบนได้เลย 🍻</div>
           </div>
         </div>
-        <div class="small mt-2 mb-0" id="pool-status-note"></div>
       </div>
 
-      <!-- ตารางสรุปยอดสุทธิรายบุคคล -->
-      <div class="card-custom">
-        <div class="section-title">
-          <span>📊 สรุปยอดสุทธิรายบุคคล</span>
-          <span class="badge rounded-pill text-bg-light border" id="summary-total-spent">รวมบิล ฿0</span>
+      <!-- แท็บ 2: เปิดรอบบิล -->
+      <div class="tab-pane fade" id="tab-order" role="tabpanel">
+        <div class="card-custom locked-card" id="order-locked-card">
+          <div class="locked-icon">🔒</div>
+          <h5 class="fw-bold mb-2">เฉพาะเลขาเท่านั้นที่เปิดรอบบิลได้</h5>
+          <p class="text-muted small mb-3">เพื่อนในกลุ่มสามารถดูสรุปยอดและประวัติบิลได้ที่แท็บ "เช็กบิล &amp; ประวัติ" โดยไม่ต้องใส่รหัส</p>
+          <button type="button" class="btn btn-brand px-4" id="btn-unlock-from-order">🔐 ปลดล็อกโหมดเลขา</button>
         </div>
-        <div class="table-responsive">
-          <table class="table summary-table mb-0 align-middle">
-            <thead>
-              <tr>
-                <th>เพื่อน</th>
-                <th class="text-end">กองกลาง</th>
-                <th class="text-end">สำรอง</th>
-                <th class="text-end">ต้องหาร</th>
-                <th class="text-end">สุทธิ</th>
-              </tr>
-            </thead>
-            <tbody id="summary-table-body">
-              <tr><td colspan="5" class="text-center text-muted py-3">ยังไม่มีข้อมูล</td></tr>
-            </tbody>
-          </table>
+
+        <div class="card-custom locked-card d-none" id="order-closed-card">
+          <div class="locked-icon">🏁</div>
+          <h5 class="fw-bold mb-2">รอบนี้ปิดบิลแล้ว</h5>
+          <p class="text-muted small mb-3">ไม่สามารถเปิดรอบบิลเพิ่มได้ในรอบที่ปิดแล้ว หากต้องการแก้ไขให้กด "เปิดใหม่" ด้านบน</p>
+          <button type="button" class="btn btn-outline-dark rounded-pill px-4" id="btn-reopen-from-order">🔓 เปิดรอบใหม่</button>
         </div>
-        <div class="small text-muted mt-2" id="rounding-note" style="display:none;"></div>
+
+        <div class="card-custom d-none" id="order-form-card">
+          <div class="section-title">
+            <span>📝 เปิดรอบบิลใหม่</span>
+            <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary" id="order-pool-chip">กองกลางเหลือ ฿0</span>
+          </div>
+
+          <form id="form-save-round">
+            <div class="mb-3">
+              <label for="bill-desc" class="form-label">รายการ</label>
+              <input type="text" id="bill-desc" class="form-control" placeholder="เช่น เบียร์ช้าง 1 ลัง, เอ็นไก่ทอด, น้ำแข็ง" required>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">หมวดหมู่</label>
+              <div class="category-grid" id="category-selector">
+                <button type="button" class="cat-option active" data-category="drink">🍺 เครื่องดื่ม</button>
+                <button type="button" class="cat-option" data-category="food">🍟 กับแกล้ม</button>
+                <button type="button" class="cat-option" data-category="mixer">🧊 มิกเซอร์/น้ำแข็ง</button>
+              </div>
+              <input type="hidden" id="bill-category" value="drink">
+            </div>
+
+            <div class="mb-3">
+              <label for="bill-amount" class="form-label">ยอดเงินรวม (บาท)</label>
+              <input type="number" id="bill-amount" class="form-control" placeholder="0" min="1" step="0.01" inputmode="decimal" required>
+            </div>
+
+            <div class="mb-3">
+              <label for="bill-payer" class="form-label">ใครสำรองจ่ายก่อน?</label>
+              <select id="bill-payer" class="form-select" required></select>
+              <div class="form-text text-danger d-none" id="pool-empty-hint">
+                เงินกองกลางไม่พอ/หมดแล้ว — เลือกชื่อเพื่อนที่สำรองจ่ายรอบนี้แทน
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label d-block">ใครหารรอบนี้บ้าง?</label>
+              <div class="quick-select-bar">
+                <button type="button" class="btn-quick" id="btn-select-present">👥 ทุกคนที่มา</button>
+                <button type="button" class="btn-quick" id="btn-select-drinkers">🍺 เฉพาะสายดื่ม</button>
+                <button type="button" class="btn-quick" id="btn-select-clear">ล้างทั้งหมด</button>
+              </div>
+
+              <div class="legend-bar">
+                <span class="legend-chip"><span class="legend-dot red"></span> สีแดง = ร่วมหาร</span>
+                <span class="legend-chip"><span class="legend-dot white"></span> สีขาว = ไม่ร่วมหาร</span>
+              </div>
+
+              <div id="order-participants-wrap" class="member-pills-wrap">
+                <div class="empty-state w-100 py-2">กรุณาเพิ่มรายชื่อเพื่อนในแท็บแรกก่อนลงบิล</div>
+              </div>
+            </div>
+
+            <div class="split-preview mb-3">
+              <span id="preview-count">เลือกคนหาร 0 คน</span>
+              <span class="fw-bold" id="preview-split">ยอดต่อหัว ฿0 (ปัดขึ้น)</span>
+            </div>
+
+            <button type="submit" class="btn btn-brand w-100 py-2 fs-6">💾 บันทึกรอบบิล</button>
+          </form>
+        </div>
       </div>
 
-      <!-- แจกแจงใครโอนให้ใคร (เคลียร์ผ่านกองกลาง / Debt Simplification) -->
-      <div class="card-custom">
-        <div class="section-title">
-          <span id="settlement-title">💸 สรุปการเคลียร์เงิน</span>
+      <!-- แท็บ 3: เช็กบิล & ประวัติ -->
+      <div class="tab-pane fade" id="tab-summary" role="tabpanel">
+        <!-- การ์ดสถานะกองกลาง -->
+        <div class="pool-status-card" id="pool-status-card">
+          <div class="d-flex justify-content-between align-items-center gap-2">
+            <div class="fw-bold">🏦 สถานะเงินกองกลาง</div>
+            <span class="badge rounded-pill" id="pool-status-badge">พร้อมใช้</span>
+          </div>
+          <div class="pool-metrics">
+            <div class="pool-metric-item">
+              <div class="pool-metric-label">กองกลางรวม</div>
+              <div class="pool-metric-val text-primary" id="summary-pool-total">฿0</div>
+            </div>
+            <div class="pool-metric-item">
+              <div class="pool-metric-label">ใช้ไปแล้ว</div>
+              <div class="pool-metric-val text-warning-emphasis" id="summary-pool-used">฿0</div>
+            </div>
+            <div class="pool-metric-item">
+              <div class="pool-metric-label">คงเหลือ</div>
+              <div class="pool-metric-val" id="summary-pool-remaining">฿0</div>
+            </div>
+          </div>
+          <div id="pool-carryover-wrap" class="d-none"></div>
+          <div class="small mt-2 mb-0" id="pool-status-note"></div>
         </div>
-        <div id="settlement-container">
-          <div class="empty-state py-3">ยังไม่มียอดที่ต้องเคลียร์</div>
-        </div>
-      </div>
 
-      <!-- ประวัติรอบบิลทั้งหมด -->
-      <div class="card-custom">
-        <div class="section-title">
-          <span>🧾 ประวัติรอบบิลทั้งหมด</span>
-          <span class="badge rounded-pill text-bg-light border" id="history-count-badge">0 บิล</span>
+        <!-- ตารางสรุปยอดสุทธิรายบุคคล -->
+        <div class="card-custom">
+          <div class="section-title">
+            <span>📊 สรุปยอดสุทธิรายบุคคล</span>
+            <span class="badge rounded-pill text-bg-light border" id="summary-total-spent">รวมบิล ฿0</span>
+          </div>
+          <div class="table-responsive">
+            <table class="table summary-table mb-0 align-middle">
+              <thead>
+                <tr>
+                  <th>เพื่อน</th>
+                  <th class="text-end">กองกลาง</th>
+                  <th class="text-end">สำรอง</th>
+                  <th class="text-end">ต้องหาร</th>
+                  <th class="text-end">สุทธิ</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body">
+                <tr><td colspan="5" class="text-center text-muted py-3">ยังไม่มีข้อมูล</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <div class="small text-muted mt-2" id="rounding-note" style="display:none;"></div>
         </div>
-        <div id="history-container">
-          <div class="empty-state py-3">ยังไม่มีรายการบิลคืนนี้</div>
+
+        <!-- แจกแจงใครโอนให้ใคร (เคลียร์ผ่านกองกลาง / Debt Simplification) -->
+        <div class="card-custom">
+          <div class="section-title">
+            <span id="settlement-title">💸 สรุปการเคลียร์เงิน</span>
+          </div>
+          <div id="settlement-container">
+            <div class="empty-state py-3">ยังไม่มียอดที่ต้องเคลียร์</div>
+          </div>
+        </div>
+
+        <!-- ประวัติรอบบิลทั้งหมด -->
+        <div class="card-custom">
+          <div class="section-title">
+            <span>🧾 ประวัติรอบบิลทั้งหมด</span>
+            <span class="badge rounded-pill text-bg-light border" id="history-count-badge">0 บิล</span>
+          </div>
+          <div id="history-container">
+            <div class="empty-state py-3">ยังไม่มีรายการบิลรอบนี้</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
 
-  <div class="footnote-bar">คำนวณยอดต่อหัวด้วยการปัดขึ้น (Math.ceil) · สถานะมาแล้ว/สายดื่มบันทึกไว้ในเครื่องนี้</div>
+  <div class="footnote-bar">คำนวณยอดต่อหัวด้วยการปัดขึ้น (Math.ceil) · รองรับหลายรอบ (Multi-Session PWA)</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -1118,10 +1331,9 @@
    */
   const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxB79M0Rgh8mDXwd-rVYL3LhSexcMCMncOA1F8Azq8FbZgCAHRS8n_tJy0IcJW4n9k/exec';
   const POOL_PAYER_NAME = 'กองกลาง';
-  const STORAGE_STATUS_KEY = 'beer_party_member_status_v1';
   const STORAGE_API_KEY = 'beer_party_gas_api_url_v1';
   const STORAGE_PIN_KEY = 'beer_party_secretary_pin_v1';
-  const STORAGE_DEFAULT_POOL_KEY = 'beer_party_default_pool_v1';
+  const STORAGE_ACTIVE_SESSION_KEY = 'beer_party_active_session_v1';
 
   const CATEGORY_META = {
     drink: { label: 'เครื่องดื่ม', icon: '🍺', badgeClass: 'badge-cat-drink' },
@@ -1129,39 +1341,57 @@
     mixer: { label: 'มิกเซอร์/น้ำแข็ง', icon: '🧊', badgeClass: 'badge-cat-mixer' }
   };
 
+  const SESSION_STATUS_META = {
+    open: { label: 'กำลังเปิดบิล', icon: '🟢', badgeClass: 'session-status-open' },
+    settling: { label: 'กำลังเคลียร์ยอด', icon: '🟡', badgeClass: 'session-status-settling' },
+    closed: { label: 'ปิดบิลแล้ว', icon: '⚫', badgeClass: 'session-status-closed' }
+  };
+
   const state = {
+    sessions: [],
+    activeSessionId: loadStoredSessionId(),
+    activeSession: null,
     members: [],
     summary: {
-      pool: { total: 0, used: 0, remaining: 0 },
+      pool: { total: 0, carryover: 0, membersTotal: 0, used: 0, remaining: 0 },
       totalSpent: 0,
       totalOwed: 0,
       roundingSurplus: 0,
       members: []
     },
     history: [],
-    memberStatus: loadMemberStatus(),
     selectedParticipants: new Set(),
     selectedCategory: 'drink',
-    secretaryPin: localStorage.getItem(STORAGE_PIN_KEY) || '',
-    defaultPoolAmount: loadDefaultPoolAmount()
+    secretaryPin: localStorage.getItem(STORAGE_PIN_KEY) || ''
   };
 
   function isSecretaryMode() {
     return Boolean(state.secretaryPin);
   }
 
-  function loadDefaultPoolAmount() {
-    const raw = localStorage.getItem(STORAGE_DEFAULT_POOL_KEY);
-    if (raw === null || raw === '') return 500;
-    const num = parseFloat(raw);
-    return isFinite(num) && num >= 0 ? num : 500;
+  function isSessionClosed() {
+    return Boolean(state.activeSession && state.activeSession.status === 'closed');
   }
 
-  function saveDefaultPoolAmount(amount) {
-    const clean = isFinite(amount) && amount >= 0 ? amount : 0;
-    state.defaultPoolAmount = clean;
+  function canEditSession() {
+    return isSecretaryMode() && Boolean(state.activeSession) && !isSessionClosed();
+  }
+
+  function loadStoredSessionId() {
     try {
-      localStorage.setItem(STORAGE_DEFAULT_POOL_KEY, String(clean));
+      return localStorage.getItem(STORAGE_ACTIVE_SESSION_KEY) || '';
+    } catch (_) {
+      return '';
+    }
+  }
+
+  function saveStoredSessionId(sessionId) {
+    try {
+      if (sessionId) {
+        localStorage.setItem(STORAGE_ACTIVE_SESSION_KEY, String(sessionId));
+      } else {
+        localStorage.removeItem(STORAGE_ACTIVE_SESSION_KEY);
+      }
     } catch (_) {}
   }
 
@@ -1176,10 +1406,36 @@
     } catch (_) {}
   }
 
+  function getActiveDefaultPool() {
+    if (state.activeSession && isFinite(Number(state.activeSession.defaultPool))) {
+      return Number(state.activeSession.defaultPool);
+    }
+    return 500;
+  }
+
+  function getMemberByName(name) {
+    return state.members.find(function (m) { return m.name === name; }) || null;
+  }
+
+  function getMemberFlags(m) {
+    return {
+      present: m && typeof m.present === 'boolean' ? m.present : true,
+      drinker: m && typeof m.drinker === 'boolean' ? m.drinker : true
+    };
+  }
+
+  function todayDateLabel() {
+    const now = new Date();
+    const dd = String(now.getDate()).padStart(2, '0');
+    const mm = String(now.getMonth() + 1).padStart(2, '0');
+    const yyyy = now.getFullYear();
+    return dd + '/' + mm + '/' + yyyy;
+  }
+
   async function openSecretaryPinModal() {
     const result = await Swal.fire({
       title: '🔐 เข้าสู่โหมดเลขา',
-      text: 'กรอกรหัส PIN ของเลขาเพื่อเพิ่มเพื่อน ตั้งกองกลาง และเปิดรอบบิล',
+      text: 'กรอกรหัส PIN ของเลขาเพื่อสร้างรอบบิล เพิ่มเพื่อน ตั้งกองกลาง และลงบิล',
       input: 'password',
       inputAttributes: {
         inputmode: 'numeric',
@@ -1285,31 +1541,6 @@
     return '';
   }
 
-  function loadMemberStatus() {
-    try {
-      const raw = localStorage.getItem(STORAGE_STATUS_KEY);
-      const parsed = raw ? JSON.parse(raw) : {};
-      return parsed && typeof parsed === 'object' ? parsed : {};
-    } catch (_) {
-      return {};
-    }
-  }
-
-  function saveMemberStatus() {
-    try {
-      localStorage.setItem(STORAGE_STATUS_KEY, JSON.stringify(state.memberStatus));
-    } catch (_) {
-      // ignore storage errors
-    }
-  }
-
-  function getMemberMeta(name) {
-    if (!state.memberStatus[name]) {
-      state.memberStatus[name] = { present: true, drinker: true };
-    }
-    return state.memberStatus[name];
-  }
-
   function escapeHtml(text) {
     return String(text === null || text === undefined ? '' : text)
       .replace(/&/g, '&amp;')
@@ -1340,6 +1571,8 @@
   }
 
   function apiCall(action, payload) {
+    const bodyPayload = payload || {};
+
     if (isGasRuntime()) {
       return new Promise(function (resolve, reject) {
         function handleErr(err) {
@@ -1350,26 +1583,53 @@
           google.script.run
             .withSuccessHandler(function (res) { resolve({ ok: true, data: res }); })
             .withFailureHandler(handleErr)
-            .getAppBootstrapData();
+            .getAppBootstrapData(bodyPayload);
         } else if (action === 'verifyPin') {
           google.script.run
             .withSuccessHandler(function (msg) { resolve({ ok: true, message: msg }); })
             .withFailureHandler(handleErr)
-            .verifyPin(payload);
-        } else if (action === 'addMember' || action === 'updateMemberPool' || action === 'setEqualPoolAll' || action === 'saveRound') {
+            .verifyPin(bodyPayload);
+        } else if (action === 'createSession') {
+          google.script.run
+            .withSuccessHandler(function (created) {
+              const targetId = created && created.sessionId ? created.sessionId : '';
+              google.script.run
+                .withSuccessHandler(function (boot) {
+                  resolve({
+                    ok: true,
+                    sessionId: targetId,
+                    message: created && created.message ? created.message : 'สร้างรอบใหม่เรียบร้อย',
+                    data: boot
+                  });
+                })
+                .withFailureHandler(handleErr)
+                .getAppBootstrapData({ sessionId: targetId });
+            })
+            .withFailureHandler(handleErr)
+            .createSession(bodyPayload);
+        } else if (
+          action === 'updateSessionStatus' ||
+          action === 'addMember' ||
+          action === 'updateMemberPool' ||
+          action === 'updateMemberFlags' ||
+          action === 'setEqualPoolAll' ||
+          action === 'saveRound' ||
+          action === 'deleteRound' ||
+          action === 'syncSummary'
+        ) {
           google.script.run
             .withSuccessHandler(function (msg) {
               google.script.run
                 .withSuccessHandler(function (boot) { resolve({ ok: true, message: msg, data: boot }); })
                 .withFailureHandler(handleErr)
-                .getAppBootstrapData();
+                .getAppBootstrapData({ sessionId: bodyPayload.sessionId || '' });
             })
-            .withFailureHandler(handleErr)[action](payload);
+            .withFailureHandler(handleErr)[action](bodyPayload);
         } else {
           google.script.run
             .withSuccessHandler(function (res) { resolve({ ok: true, data: res }); })
             .withFailureHandler(handleErr)
-            .getAppBootstrapData();
+            .getAppBootstrapData(bodyPayload);
         }
       });
     }
@@ -1383,7 +1643,7 @@
     return fetch(endpoint, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-      body: JSON.stringify({ action: action, payload: payload || {} }),
+      body: JSON.stringify({ action: action, payload: bodyPayload }),
       redirect: 'follow'
     })
       .then(function (resp) {
@@ -1404,33 +1664,39 @@
 
   function applyBootstrapData(boot) {
     if (!boot) return;
+    state.sessions = Array.isArray(boot.sessions) ? boot.sessions : [];
+    state.activeSessionId = boot.activeSessionId || '';
+    state.activeSession = boot.activeSession || null;
+    saveStoredSessionId(state.activeSessionId);
+
     state.members = Array.isArray(boot.members) ? boot.members : [];
-    state.summary = boot.summary || state.summary;
+    state.summary = boot.summary || {
+      pool: { total: 0, carryover: 0, membersTotal: 0, used: 0, remaining: 0 },
+      totalSpent: 0,
+      totalOwed: 0,
+      roundingSurplus: 0,
+      members: []
+    };
     state.history = Array.isArray(boot.history) ? boot.history : [];
 
-    // เก็บเฉพาะรายชื่อที่ยังอยู่ในระบบไว้ใน selectedParticipants
+    // เก็บเฉพาะรายชื่อที่ยังอยู่ใน session นี้ไว้ใน selectedParticipants
     const validNames = new Set(state.members.map(function (m) { return m.name; }));
     state.selectedParticipants.forEach(function (name) {
       if (!validNames.has(name)) state.selectedParticipants.delete(name);
     });
 
-    // กำหนดค่าเริ่มต้นให้สมาชิกใหม่ที่มาอยู่ในระบบ
-    let statusChanged = false;
-    state.members.forEach(function (m) {
-      if (!state.memberStatus[m.name]) {
-        state.memberStatus[m.name] = { present: true, drinker: true };
-        statusChanged = true;
-      }
-    });
-    if (statusChanged) saveMemberStatus();
-
     renderAll();
   }
 
-  async function refreshData(showLoader) {
+  async function refreshData(showLoader, sessionIdOverride) {
+    const requestedSessionId = typeof sessionIdOverride === 'string'
+      ? sessionIdOverride
+      : state.activeSessionId;
+
     if (showLoader) setLoading(true, 'กำลังโหลดข้อมูลล่าสุด...');
     try {
-      const res = await apiCall('bootstrap');
+      const payload = requestedSessionId ? { sessionId: requestedSessionId } : {};
+      const res = await apiCall('bootstrap', payload);
       document.getElementById('config-banner').classList.add('d-none');
       applyBootstrapData(res.data);
     } catch (err) {
@@ -1449,32 +1715,132 @@
   }
 
   function renderAll() {
+    renderSessionBar();
     renderRoleUI();
+    if (!state.activeSession) return;
     renderMembersTab();
     renderOrderTab();
     renderSummaryTab();
   }
 
+  function renderSessionBar() {
+    const unlocked = isSecretaryMode();
+    const hasSession = Boolean(state.activeSession && state.sessions.length > 0);
+    const sessionBar = document.getElementById('session-bar');
+    const noSessionsCard = document.getElementById('no-sessions-card');
+    const workspace = document.getElementById('session-workspace');
+
+    if (!hasSession) {
+      sessionBar.classList.add('d-none');
+      workspace.classList.add('d-none');
+      noSessionsCard.classList.remove('d-none');
+      document.getElementById('no-sessions-desc').textContent = unlocked
+        ? 'คุณอยู่ในโหมดเลขาแล้ว กดสร้างรอบบิลแรกเพื่อเริ่มเช็กชื่อและลงบิลได้เลย'
+        : 'รอเลขาสร้างรอบบิลแรกเพื่อเริ่มเช็กชื่อและลงบิลคืนนี้';
+      document.getElementById('btn-create-first-session').classList.toggle('d-none', !unlocked);
+      document.getElementById('btn-unlock-from-empty').classList.toggle('d-none', unlocked);
+      return;
+    }
+
+    noSessionsCard.classList.add('d-none');
+    sessionBar.classList.remove('d-none');
+    workspace.classList.remove('d-none');
+
+    const active = state.activeSession;
+    const statusMeta = SESSION_STATUS_META[active.status] || SESSION_STATUS_META.open;
+
+    document.getElementById('session-active-title-text').textContent = active.title || active.sessionId;
+    const statusBadge = document.getElementById('session-active-status-badge');
+    statusBadge.className = 'session-status-badge ' + statusMeta.badgeClass;
+    statusBadge.textContent = statusMeta.icon + ' ' + statusMeta.label;
+
+    const metaParts = [];
+    if (active.dateLabel) metaParts.push('📅 ' + escapeHtml(active.dateLabel));
+    if (active.venue) metaParts.push('📍 ' + escapeHtml(active.venue));
+    metaParts.push('👥 ' + (Number(active.memberCount) || 0) + ' คน');
+    metaParts.push('🧾 ' + (Number(active.roundCount) || 0) + ' บิล');
+    if ((Number(active.carryoverAmount) || 0) > 0) {
+      metaParts.push('↪ ยกยอด ' + formatMoney(active.carryoverAmount));
+    }
+    document.getElementById('session-active-meta').innerHTML = metaParts.join(' · ');
+
+    document.getElementById('btn-create-session').classList.toggle('d-none', !unlocked);
+
+    // Dropdown switcher
+    const switcher = document.getElementById('session-switcher');
+    switcher.innerHTML = '';
+    state.sessions.forEach(function (s) {
+      const opt = document.createElement('option');
+      const sMeta = SESSION_STATUS_META[s.status] || SESSION_STATUS_META.open;
+      opt.value = s.sessionId;
+      const datePart = s.dateLabel ? ' (' + s.dateLabel + ')' : '';
+      opt.textContent = sMeta.icon + ' ' + (s.title || s.sessionId) + datePart + ' · ' + formatMoney(s.totalSpent || 0);
+      switcher.appendChild(opt);
+    });
+    switcher.value = active.sessionId;
+
+    // Secretary status controls
+    const secActions = document.getElementById('session-sec-actions');
+    if (!unlocked) {
+      secActions.classList.add('d-none');
+      secActions.innerHTML = '';
+    } else {
+      secActions.classList.remove('d-none');
+      let btns = '';
+      if (active.status === 'open') {
+        btns += '<button type="button" class="btn btn-outline-warning text-dark btn-session-action" data-status-target="settling">🟡 เริ่มเคลียร์ยอด</button>';
+        btns += '<button type="button" class="btn btn-outline-secondary btn-session-action" data-status-target="closed">🏁 ปิดบิล</button>';
+      } else if (active.status === 'settling') {
+        btns += '<button type="button" class="btn btn-outline-success btn-session-action" data-status-target="open">🟢 เปิดแก้ไขใหม่</button>';
+        btns += '<button type="button" class="btn btn-outline-secondary btn-session-action" data-status-target="closed">🏁 ปิดบิล</button>';
+      } else {
+        btns += '<button type="button" class="btn btn-outline-success btn-session-action" data-status-target="open">🔓 เปิดรอบใหม่</button>';
+      }
+      secActions.innerHTML = btns;
+      secActions.querySelectorAll('[data-status-target]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          handleUpdateSessionStatus(btn.dataset.statusTarget);
+        });
+      });
+    }
+
+    // Closed banner
+    const closed = isSessionClosed();
+    document.getElementById('closed-session-banner').classList.toggle('d-none', !closed);
+    document.getElementById('btn-reopen-banner').classList.toggle('d-none', !(closed && unlocked));
+  }
+
   function renderRoleUI() {
     const unlocked = isSecretaryMode();
+    const closed = isSessionClosed();
+    const editable = canEditSession();
+
     const toggleBtn = document.getElementById('btn-secretary-toggle');
     toggleBtn.textContent = unlocked ? '🔓 โหมดเลขา' : '🔐 เลขา';
     toggleBtn.classList.toggle('is-secretary', unlocked);
 
     document.getElementById('members-viewer-banner').classList.toggle('d-none', unlocked);
     document.getElementById('members-secretary-banner').classList.toggle('d-none', !unlocked);
-    document.getElementById('secretary-add-card').classList.toggle('d-none', !unlocked);
+    const secBannerText = document.getElementById('members-secretary-banner-text');
+    if (closed) {
+      secBannerText.innerHTML = '🔒 <strong>โหมดเลขา (รอบปิดแล้ว)</strong> — กด "เปิดใหม่" หากต้องการแก้ไขรายชื่อหรือเงินกองกลาง';
+    } else {
+      secBannerText.innerHTML = '🔓 <strong>โหมดเลขา</strong> — เพิ่มชื่อเพื่อน ตั้งเงินกองกลาง และเปิดบิลได้แล้ว';
+    }
+    document.getElementById('secretary-add-card').classList.toggle('d-none', !editable);
 
     document.getElementById('order-locked-card').classList.toggle('d-none', unlocked);
-    document.getElementById('order-form-card').classList.toggle('d-none', !unlocked);
+    document.getElementById('order-closed-card').classList.toggle('d-none', !(unlocked && closed));
+    document.getElementById('order-form-card').classList.toggle('d-none', !editable);
 
+    const defPool = getActiveDefaultPool();
     const equalInput = document.getElementById('equal-pool-amount');
     if (document.activeElement !== equalInput) {
-      equalInput.value = state.defaultPoolAmount;
+      equalInput.value = defPool;
     }
     const newPoolInput = document.getElementById('new-member-pool');
     if (document.activeElement !== newPoolInput && !document.getElementById('new-member-name').value.trim()) {
-      newPoolInput.value = state.defaultPoolAmount;
+      newPoolInput.value = defPool;
     }
   }
 
@@ -1482,37 +1848,40 @@
     const members = state.members;
     let presentCount = 0;
     let drinkerCount = 0;
-    let poolTotal = 0;
+    let membersPoolTotal = 0;
 
     members.forEach(function (m) {
-      const meta = getMemberMeta(m.name);
-      if (meta.present) presentCount += 1;
-      if (meta.drinker) drinkerCount += 1;
-      poolTotal += Number(m.initialPool) || 0;
+      const flags = getMemberFlags(m);
+      if (flags.present) presentCount += 1;
+      if (flags.drinker) drinkerCount += 1;
+      membersPoolTotal += Number(m.initialPool) || 0;
     });
+
+    const carryover = Number(state.summary && state.summary.pool ? state.summary.pool.carryover : 0) || 0;
+    const totalStartPool = membersPoolTotal + carryover;
 
     document.getElementById('stat-total-members').textContent = members.length + ' คน';
     document.getElementById('stat-present-drinker').textContent = presentCount + ' / ' + drinkerCount;
-    document.getElementById('stat-pool-start').textContent = formatMoney(poolTotal);
+    document.getElementById('stat-pool-start').textContent = formatMoney(totalStartPool);
     document.getElementById('member-count-badge').textContent = members.length + ' คน';
 
     const container = document.getElementById('member-list-container');
     if (members.length === 0) {
-      container.innerHTML = isSecretaryMode()
+      container.innerHTML = canEditSession()
         ? '<div class="empty-state">ยังไม่มีรายชื่อเพื่อน กดเพิ่มเพื่อนคนแรกด้านบนได้เลย 🍻</div>'
-        : '<div class="empty-state">รอเลขาเพิ่มรายชื่อเพื่อนเข้าวงคืนนี้ 🍻</div>';
+        : '<div class="empty-state">รอเลขาเพิ่มรายชื่อเพื่อนเข้าวงรอบนี้ 🍻</div>';
       return;
     }
 
-    const canEdit = isSecretaryMode();
+    const canEdit = canEditSession();
     container.innerHTML = '';
     members.forEach(function (m) {
-      const meta = getMemberMeta(m.name);
+      const flags = getMemberFlags(m);
       const row = document.createElement('div');
-      row.className = 'member-row' + (meta.present ? ' is-present' : '');
+      row.className = 'member-row' + (flags.present ? ' is-present' : '');
 
       const top = document.createElement('div');
-      top.className = 'member-top';
+      top.className = 'member-top' + (canEdit ? '' : ' no-mb');
 
       const nameEl = document.createElement('div');
       nameEl.className = 'member-name';
@@ -1526,26 +1895,18 @@
 
         const btnPresent = document.createElement('button');
         btnPresent.type = 'button';
-        btnPresent.className = 'btn-toggle-status' + (meta.present ? ' present-on' : '');
-        btnPresent.textContent = meta.present ? '✅ มาแล้ว' : '⏳ ยังไม่มา';
+        btnPresent.className = 'btn-toggle-status' + (flags.present ? ' present-on' : '');
+        btnPresent.textContent = flags.present ? '✅ มาแล้ว' : '⏳ ยังไม่มา';
         btnPresent.addEventListener('click', function () {
-          const cur = getMemberMeta(m.name);
-          cur.present = !cur.present;
-          saveMemberStatus();
-          renderMembersTab();
-          renderOrderTab();
+          handleUpdateMemberFlags(m.name, !flags.present, flags.drinker);
         });
 
         const btnDrinker = document.createElement('button');
         btnDrinker.type = 'button';
-        btnDrinker.className = 'btn-toggle-status' + (meta.drinker ? ' drinker-on' : '');
-        btnDrinker.textContent = meta.drinker ? '🍺 สายดื่ม' : '🥤 ไม่ดื่ม';
+        btnDrinker.className = 'btn-toggle-status' + (flags.drinker ? ' drinker-on' : '');
+        btnDrinker.textContent = flags.drinker ? '🍺 สายดื่ม' : '🥤 ไม่ดื่ม';
         btnDrinker.addEventListener('click', function () {
-          const cur = getMemberMeta(m.name);
-          cur.drinker = !cur.drinker;
-          saveMemberStatus();
-          renderMembersTab();
-          renderOrderTab();
+          handleUpdateMemberFlags(m.name, flags.present, !flags.drinker);
         });
 
         toggles.appendChild(btnPresent);
@@ -1640,7 +2001,6 @@
       });
     }
 
-    // คงค่าเดิมที่เลือกไว้ถ้ายังมีอยู่ใน dropdown
     const hasPrev = Array.prototype.some.call(payerSelect.options, function (o) { return o.value === prevValue; });
     if (hasPrev && prevValue) {
       payerSelect.value = prevValue;
@@ -1655,11 +2015,11 @@
 
     wrap.innerHTML = '';
     state.members.forEach(function (m) {
-      const meta = getMemberMeta(m.name);
+      const flags = getMemberFlags(m);
       const pill = document.createElement('div');
       const isSelected = state.selectedParticipants.has(m.name);
       pill.className = 'member-pill' + (isSelected ? ' selected' : '');
-      const statusHint = !meta.present ? ' (ยังไม่มา)' : (!meta.drinker ? ' (ไม่ดื่ม)' : '');
+      const statusHint = !flags.present ? ' (ยังไม่มา)' : (!flags.drinker ? ' (ไม่ดื่ม)' : '');
       pill.textContent = m.name + statusHint;
       pill.addEventListener('click', function () {
         if (state.selectedParticipants.has(m.name)) {
@@ -1686,7 +2046,7 @@
   }
 
   /**
-   * คำนวณ Debt Simplification พร้อมรวมสถานะเงินกองกลาง
+   * คำนวณ Debt Simplification พร้อมรวมสถานะเงินกองกลาง (ใช้กรณีไม่มีกองกลาง)
    */
   function computeSettlements(summary) {
     const poolRemaining = Number(summary.pool && summary.pool.remaining) || 0;
@@ -1704,15 +2064,12 @@
       }
     });
 
-    // หากมีเงินกองกลางเหลือ ให้ถือเป็นแหล่งจ่ายคืนให้เจ้าหนี้ก่อน
     if (poolRemaining > 0.005) {
       debtors.push({ name: 'เงินกองกลางคงเหลือ', amount: poolRemaining, isPool: true });
     } else if (poolRemaining < -0.005) {
-      // หากใช้กองกลางเกิน ให้ถือว่าต้องโอนชดเชยเข้ากองกลาง
       creditors.push({ name: 'ชดเชยยอดกองกลางติดลบ', amount: Math.abs(poolRemaining), isPool: true });
     }
 
-    // รวมเศษปัดขึ้นจาก Math.ceil() เข้าฝั่งรับเพื่อให้ยอดโอนของทุกคนตรงกับตารางสุทธิ 100%
     const roundingSurplus = Number(summary.roundingSurplus) || 0;
     if (roundingSurplus > 0.005) {
       creditors.push({ name: 'เศษปัดขึ้นกองกลาง (Math.ceil)', amount: roundingSurplus, isPool: true });
@@ -1721,7 +2078,6 @@
     const workDebtors = debtors
       .map(function (d) { return { name: d.name, remaining: d.amount, isPool: d.isPool }; })
       .sort(function (a, b) {
-        // ให้กองกลางคืนก่อน (ถ้ามี) เพื่อลดการโอนข้ามระหว่างเพื่อน หรือจับคู่จากยอดมากไปน้อย
         if (a.isPool !== b.isPool) return a.isPool ? -1 : 1;
         return b.remaining - a.remaining;
       });
@@ -1762,17 +2118,32 @@
   }
 
   function renderSummaryTab() {
-    const summary = state.summary || { pool: { total: 0, used: 0, remaining: 0 }, totalSpent: 0, roundingSurplus: 0, members: [] };
-    const pool = summary.pool || { total: 0, used: 0, remaining: 0 };
+    const summary = state.summary || {
+      pool: { total: 0, carryover: 0, membersTotal: 0, used: 0, remaining: 0 },
+      totalSpent: 0,
+      roundingSurplus: 0,
+      members: []
+    };
+    const pool = summary.pool || { total: 0, carryover: 0, membersTotal: 0, used: 0, remaining: 0 };
+    const carryover = Number(pool.carryover) || 0;
 
     const poolCard = document.getElementById('pool-status-card');
     const poolBadge = document.getElementById('pool-status-badge');
     const remEl = document.getElementById('summary-pool-remaining');
     const noteEl = document.getElementById('pool-status-note');
+    const carryWrap = document.getElementById('pool-carryover-wrap');
 
     document.getElementById('summary-pool-total').textContent = formatMoney(pool.total);
     document.getElementById('summary-pool-used').textContent = formatMoney(pool.used);
     remEl.textContent = formatMoney(pool.remaining);
+
+    if (carryover > 0) {
+      carryWrap.classList.remove('d-none');
+      carryWrap.innerHTML = '<span class="carryover-chip">↪ รวมเงินยกยอดจากรอบก่อน ' + formatMoney(carryover) + '</span>';
+    } else {
+      carryWrap.classList.add('d-none');
+      carryWrap.innerHTML = '';
+    }
 
     if (pool.remaining < 0) {
       poolCard.classList.add('is-negative');
@@ -1840,7 +2211,7 @@
       roundingNote.style.display = 'none';
     }
 
-    // แจกแจงโอนเงิน: ถ้ามีเงินกองกลาง -> เคลียร์ผ่านกองกลาง (เลขา) คนเดียว (1 คน = 1 สลิป ไม่มีโอนเศษ ฿3 แยก)
+    // แจกแจงโอนเงิน: ถ้ามีเงินกองกลาง (รวม carryover) -> เคลียร์ผ่านกองกลาง (เลขา) คนเดียว (1 คน = 1 สลิป)
     const settlementContainer = document.getElementById('settlement-container');
     const settlementTitle = document.getElementById('settlement-title');
     const hasPool = (Number(pool.total) || 0) > 0 || (Number(pool.used) || 0) > 0;
@@ -1869,7 +2240,7 @@
       totalRefund = Math.round(totalRefund * 100) / 100;
       const walletFinal = Math.round(((Number(pool.remaining) || 0) + totalCollect - totalRefund) * 100) / 100;
 
-      if (payList.length === 0 && recList.length === 0) {
+      if (payList.length === 0 && recList.length === 0 && carryover <= 0) {
         settlementContainer.innerHTML = '<div class="empty-state py-3">เคลียร์ครบทุกยอดแล้ว ไม่มีใครค้างจ่าย 🎉</div>';
       } else {
         let html = '<div class="small text-muted mb-3">เคลียร์กับ <strong>🏦 กองกลาง (เลขา)</strong> คนเดียว — แต่ละคนโอนหรือรับคืนเพียง <strong>1 สลิปจบ</strong> ไม่ต้องโอนข้ามกันไปมา</div>';
@@ -1904,12 +2275,20 @@
           });
         }
 
-        const finalNote = walletFinal > 0.005
-          ? 'เศษปัดขึ้นจาก Math.ceil เก็บเป็นเงินทอน/ทิปร้าน/ทบวงหน้า'
-          : (walletFinal < -0.005 ? 'ยอดคงเหลือติดลบ กรุณาตรวจสอบรายการบิล' : 'เคลียร์ลงตัวพอดี ไม่มีเศษค้าง');
+        let finalNote = 'เคลียร์ลงตัวพอดี ไม่มีเศษค้าง';
+        if (walletFinal > 0.005) {
+          finalNote = carryover > 0
+            ? 'ประกอบด้วยเงินยกยอด ' + formatMoney(carryover) + ' + เศษปัดขึ้น ' + formatMoney(surplus) + ' (เก็บทบวงหน้าได้)'
+            : 'เศษปัดขึ้นจาก Math.ceil เก็บเป็นเงินทอน/ทิปร้าน/ทบวงหน้า';
+        } else if (walletFinal < -0.005) {
+          finalNote = 'ยอดคงเหลือติดลบ กรุณาตรวจสอบรายการบิล';
+        }
 
         html += '<div class="secretary-wallet-box">' +
           '<div class="fw-bold text-primary-emphasis mb-2">👛 สรุปกระเป๋าเงินกองกลาง (เลขา)</div>' +
+          (carryover > 0
+            ? '<div class="wallet-row"><span>(รวมเงินยกยอดจากรอบก่อน)</span><span class="text-primary fw-medium">' + formatMoney(carryover) + '</span></div>'
+            : '') +
           '<div class="wallet-row"><span>กองกลางคงเหลือก่อนเคลียร์</span><span class="fw-medium">' + formatMoney(pool.remaining) + '</span></div>' +
           '<div class="wallet-row"><span>+ รับเพิ่มจากเพื่อนที่ติดลบ</span><span class="text-success fw-medium">' + formatMoney(totalCollect) + '</span></div>' +
           '<div class="wallet-row"><span>− โอนคืนเพื่อนที่ได้เครดิต</span><span class="text-danger fw-medium">' + formatMoney(totalRefund) + '</span></div>' +
@@ -1990,13 +2369,15 @@
 
     // ประวัติรอบบิลทั้งหมด
     const history = state.history || [];
+    const canDelete = canEditSession();
     document.getElementById('history-count-badge').textContent = history.length + ' บิล';
     const historyContainer = document.getElementById('history-container');
 
     if (history.length === 0) {
-      historyContainer.innerHTML = '<div class="empty-state py-3">ยังไม่มีรายการบิลคืนนี้ เปิดบิลแรกที่แท็บ "เปิดรอบบิล" ได้เลย 🍻</div>';
+      historyContainer.innerHTML = '<div class="empty-state py-3">ยังไม่มีรายการบิลรอบนี้ เปิดบิลแรกที่แท็บ "เปิดรอบบิล" ได้เลย 🍻</div>';
     } else {
-      historyContainer.innerHTML = history.map(function (h) {
+      historyContainer.innerHTML = '';
+      history.forEach(function (h) {
         const cat = CATEGORY_META[h.category] || CATEGORY_META.drink;
         const isPoolPayer = h.payer === POOL_PAYER_NAME;
         const payerBadge = isPoolPayer
@@ -2004,8 +2385,11 @@
           : '<span class="badge rounded-pill badge-payer-person">👤 ' + escapeHtml(h.payer || '-') + ' สำรอง</span>';
         const participantsList = Array.isArray(h.participants) ? h.participants : [];
         const pCount = Number(h.participantsCount) || participantsList.length;
+        const roundId = h.roundId || h.id || '';
 
-        return '<div class="history-card">' +
+        const card = document.createElement('div');
+        card.className = 'history-card';
+        card.innerHTML =
           '<div class="history-top">' +
           '<div>' +
           '<div class="history-title">' + escapeHtml(h.description) + '</div>' +
@@ -2014,7 +2398,10 @@
           payerBadge +
           '</div>' +
           '</div>' +
+          '<div class="history-right">' +
           '<div class="history-amount">' + formatMoney(h.totalAmount) + '</div>' +
+          (canDelete && roundId ? '<button type="button" class="btn-delete-round" data-round-id="' + escapeHtml(roundId) + '">🗑️ ลบ</button>' : '') +
+          '</div>' +
           '</div>' +
           '<div class="history-meta">' +
           '<span>🕒 ' + escapeHtml(h.time || '-') + '</span>' +
@@ -2023,9 +2410,148 @@
           '<span>·</span>' +
           '<span class="fw-semibold text-dark">คนละ ' + formatMoney(h.splitAmount) + '</span>' +
           '</div>' +
-          '<div class="history-participants">คนหาร: ' + escapeHtml(participantsList.join(', ') || '-') + '</div>' +
-          '</div>';
-      }).join('');
+          '<div class="history-participants">คนหาร: ' + escapeHtml(participantsList.join(', ') || '-') + '</div>';
+
+        const delBtn = card.querySelector('.btn-delete-round');
+        if (delBtn) {
+          delBtn.addEventListener('click', function () {
+            handleDeleteRound(roundId, h.description);
+          });
+        }
+        historyContainer.appendChild(card);
+      });
+    }
+  }
+
+  async function openCreateSessionModal() {
+    if (!isSecretaryMode()) {
+      openSecretaryPinModal();
+      return;
+    }
+
+    const suggestedPool = getActiveDefaultPool();
+    const result = await Swal.fire({
+      title: '➕ สร้างรอบสังสรรค์ใหม่',
+      html:
+        '<div class="swal-session-form">' +
+        '<label class="form-label" for="swal-ses-title">ชื่อรอบ <span class="text-danger">*</span></label>' +
+        '<input id="swal-ses-title" class="form-control" placeholder="เช่น นัดเจอศุกร์นี้, ปาร์ตี้วันเกิดบอย">' +
+        '<label class="form-label" for="swal-ses-venue">สถานที่ / ร้าน</label>' +
+        '<input id="swal-ses-venue" class="form-control" placeholder="เช่น ร้านนั่งชิลทองหล่อ (ไม่ระบุก็ได้)">' +
+        '<label class="form-label" for="swal-ses-date">วันที่</label>' +
+        '<input id="swal-ses-date" class="form-control" value="' + escapeHtml(todayDateLabel()) + '">' +
+        '<label class="form-label" for="swal-ses-pool">กองกลางเริ่มต้นต่อคน (฿)</label>' +
+        '<input id="swal-ses-pool" type="number" min="0" step="1" class="form-control" value="' + escapeHtml(suggestedPool) + '">' +
+        '<label class="form-label" for="swal-ses-carry">เงินยกยอดจากรอบก่อน (฿)</label>' +
+        '<input id="swal-ses-carry" type="number" min="0" step="0.01" class="form-control" value="0">' +
+        '<div class="form-text">ถ้าไม่มีเงินทบจากรอบก่อน ปล่อยเป็น 0 ได้เลย</div>' +
+        '</div>',
+      showCancelButton: true,
+      confirmButtonText: 'สร้างรอบใหม่',
+      cancelButtonText: 'ยกเลิก',
+      confirmButtonColor: '#ef4444',
+      focusConfirm: false,
+      preConfirm: function () {
+        const title = document.getElementById('swal-ses-title').value.trim();
+        const venue = document.getElementById('swal-ses-venue').value.trim();
+        const dateLabel = document.getElementById('swal-ses-date').value.trim();
+        const defaultPool = parseFloat(document.getElementById('swal-ses-pool').value);
+        const carryoverAmount = parseFloat(document.getElementById('swal-ses-carry').value);
+
+        if (!title) {
+          Swal.showValidationMessage('กรุณากรอกชื่อรอบสังสรรค์');
+          return false;
+        }
+        if (isNaN(defaultPool) || defaultPool < 0) {
+          Swal.showValidationMessage('กองกลางเริ่มต้นต้องมากกว่าหรือเท่ากับ 0');
+          return false;
+        }
+        if (isNaN(carryoverAmount) || carryoverAmount < 0) {
+          Swal.showValidationMessage('เงินยกยอดต้องมากกว่าหรือเท่ากับ 0');
+          return false;
+        }
+        return {
+          title: title,
+          venue: venue,
+          dateLabel: dateLabel || todayDateLabel(),
+          defaultPool: defaultPool,
+          carryoverAmount: carryoverAmount
+        };
+      }
+    });
+
+    if (!result.isConfirmed || !result.value) return;
+
+    setLoading(true, 'กำลังสร้างรอบสังสรรค์ใหม่...');
+    try {
+      const res = await apiCall('createSession', {
+        title: result.value.title,
+        venue: result.value.venue,
+        dateLabel: result.value.dateLabel,
+        defaultPool: result.value.defaultPool,
+        carryoverAmount: result.value.carryoverAmount,
+        pin: state.secretaryPin
+      });
+      state.selectedParticipants.clear();
+      applyBootstrapData(res.data);
+
+      Swal.fire({
+        icon: 'success',
+        title: 'สร้างรอบใหม่สำเร็จ!',
+        text: res.message || ('พร้อมเริ่มรอบ "' + result.value.title + '" แล้ว 🍻'),
+        timer: 1500,
+        showConfirmButton: false
+      });
+
+      const membersTabBtn = document.getElementById('tab-btn-members');
+      bootstrap.Tab.getOrCreateInstance(membersTabBtn).show();
+    } catch (err) {
+      handlePinAuthError(err);
+      Swal.fire({ icon: 'error', title: 'สร้างรอบไม่สำเร็จ', text: err.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleUpdateSessionStatus(newStatus) {
+    if (!isSecretaryMode()) {
+      openSecretaryPinModal();
+      return;
+    }
+    if (!state.activeSessionId) return;
+
+    const statusMeta = SESSION_STATUS_META[newStatus] || SESSION_STATUS_META.open;
+    const confirm = await Swal.fire({
+      title: 'เปลี่ยนสถานะรอบนี้?',
+      text: 'จะเปลี่ยนเป็น "' + statusMeta.label + '"',
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'ยืนยัน',
+      cancelButtonText: 'ยกเลิก',
+      confirmButtonColor: '#ef4444'
+    });
+    if (!confirm.isConfirmed) return;
+
+    setLoading(true, 'กำลังอัปเดตสถานะรอบ...');
+    try {
+      const res = await apiCall('updateSessionStatus', {
+        sessionId: state.activeSessionId,
+        status: newStatus,
+        pin: state.secretaryPin
+      });
+      applyBootstrapData(res.data);
+      Swal.fire({
+        icon: 'success',
+        title: 'อัปเดตสถานะแล้ว',
+        text: res.message || ('สถานะ: ' + statusMeta.label),
+        timer: 1300,
+        showConfirmButton: false
+      });
+    } catch (err) {
+      handlePinAuthError(err);
+      Swal.fire({ icon: 'error', title: 'อัปเดตไม่สำเร็จ', text: err.message });
+    } finally {
+      setLoading(false);
     }
   }
 
@@ -2035,6 +2561,12 @@
       openSecretaryPinModal();
       return;
     }
+    if (!state.activeSessionId) return;
+    if (isSessionClosed()) {
+      Swal.fire({ icon: 'warning', title: 'รอบนี้ปิดบิลแล้ว', text: 'กดเปิดรอบใหม่ก่อนเพิ่มเพื่อน' });
+      return;
+    }
+
     const nameInput = document.getElementById('new-member-name');
     const poolInput = document.getElementById('new-member-pool');
     const name = nameInput.value.trim();
@@ -2052,22 +2584,23 @@
     setLoading(true, 'กำลังเพิ่มเพื่อนเข้าวง...');
     try {
       const res = await apiCall('addMember', {
+        sessionId: state.activeSessionId,
         name: name,
         initialPool: initialPool,
+        present: true,
+        drinker: true,
         pin: state.secretaryPin
       });
-      state.memberStatus[name] = { present: true, drinker: true };
-      saveMemberStatus();
 
       nameInput.value = '';
-      poolInput.value = String(state.defaultPoolAmount);
+      poolInput.value = String(getActiveDefaultPool());
       applyBootstrapData(res.data);
 
       Swal.fire({
         icon: 'success',
         title: 'เพิ่มสำเร็จ!',
         text: res.message || ('เพิ่ม ' + name + ' เข้าวงเรียบร้อย'),
-        timer: 1500,
+        timer: 1400,
         showConfirmButton: false
       });
     } catch (err) {
@@ -2078,11 +2611,32 @@
     }
   }
 
+  async function handleUpdateMemberFlags(name, present, drinker) {
+    if (!canEditSession()) return;
+    setLoading(true, 'กำลังอัปเดตสถานะ...');
+    try {
+      const res = await apiCall('updateMemberFlags', {
+        sessionId: state.activeSessionId,
+        name: name,
+        present: Boolean(present),
+        drinker: Boolean(drinker),
+        pin: state.secretaryPin
+      });
+      applyBootstrapData(res.data);
+    } catch (err) {
+      handlePinAuthError(err);
+      Swal.fire({ icon: 'error', title: 'อัปเดตสถานะไม่สำเร็จ', text: err.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
   async function handleApplyEqualPool() {
     if (!isSecretaryMode()) {
       openSecretaryPinModal();
       return;
     }
+    if (!state.activeSessionId) return;
     const raw = document.getElementById('equal-pool-amount').value;
     const amount = raw === '' ? 0 : parseFloat(raw);
     if (isNaN(amount) || amount < 0) {
@@ -2090,23 +2644,11 @@
       return;
     }
 
-    saveDefaultPoolAmount(amount);
-    document.getElementById('new-member-pool').value = String(amount);
-
-    if (state.members.length === 0) {
-      Swal.fire({
-        icon: 'success',
-        title: 'บันทึกค่าเริ่มต้นแล้ว',
-        text: 'เพื่อนที่เพิ่มถัดไปจะตั้งกองกลางเป็น ' + formatMoney(amount) + ' ให้อัตโนมัติ',
-        timer: 1500,
-        showConfirmButton: false
-      });
-      return;
-    }
-
     const confirm = await Swal.fire({
       title: 'ตั้งกองกลางเท่ากันทุกคน?',
-      text: 'จะปรับยอดเงินกองกลางเริ่มต้นของสมาชิกทั้ง ' + state.members.length + ' คนเป็นคนละ ' + formatMoney(amount),
+      text: state.members.length > 0
+        ? 'จะปรับยอดกองกลางเริ่มต้นของสมาชิกทั้ง ' + state.members.length + ' คนเป็นคนละ ' + formatMoney(amount) + ' และตั้งเป็นค่าเริ่มต้นของรอบนี้'
+        : 'จะบันทึก ' + formatMoney(amount) + ' เป็นยอดกองกลางเริ่มต้นของรอบนี้',
       icon: 'question',
       showCancelButton: true,
       confirmButtonText: 'ยืนยัน',
@@ -2118,6 +2660,7 @@
     setLoading(true, 'กำลังอัปเดตเงินกองกลางทุกคน...');
     try {
       const res = await apiCall('setEqualPoolAll', {
+        sessionId: state.activeSessionId,
         initialPool: amount,
         pin: state.secretaryPin
       });
@@ -2126,7 +2669,7 @@
         icon: 'success',
         title: 'อัปเดตเรียบร้อย!',
         text: res.message || ('ตั้งกองกลางคนละ ' + formatMoney(amount) + ' แล้ว'),
-        timer: 1500,
+        timer: 1400,
         showConfirmButton: false
       });
     } catch (err) {
@@ -2142,6 +2685,7 @@
       openSecretaryPinModal();
       return;
     }
+    if (!state.activeSessionId) return;
     const amount = rawValue === '' ? 0 : parseFloat(rawValue);
     if (isNaN(amount) || amount < 0) {
       Swal.fire({ icon: 'warning', title: 'กรุณากรอกยอดเงินตั้งแต่ 0 ขึ้นไป' });
@@ -2151,6 +2695,7 @@
     setLoading(true, 'กำลังอัปเดตเงินกองกลาง...');
     try {
       const res = await apiCall('updateMemberPool', {
+        sessionId: state.activeSessionId,
         name: name,
         initialPool: amount,
         pin: state.secretaryPin
@@ -2177,6 +2722,12 @@
       openSecretaryPinModal();
       return;
     }
+    if (!state.activeSessionId) return;
+    if (isSessionClosed()) {
+      Swal.fire({ icon: 'warning', title: 'รอบนี้ปิดบิลแล้ว', text: 'กดเปิดรอบใหม่ก่อนบันทึกบิล' });
+      return;
+    }
+
     const desc = document.getElementById('bill-desc').value.trim();
     const category = document.getElementById('bill-category').value || 'drink';
     const totalAmount = parseFloat(document.getElementById('bill-amount').value);
@@ -2203,6 +2754,7 @@
     setLoading(true, 'กำลังบันทึกรอบบิล...');
     try {
       const res = await apiCall('saveRound', {
+        sessionId: state.activeSessionId,
         description: desc,
         category: category,
         totalAmount: totalAmount,
@@ -2211,7 +2763,6 @@
         pin: state.secretaryPin
       });
 
-      // ล้างฟอร์ม
       document.getElementById('bill-desc').value = '';
       document.getElementById('bill-amount').value = '';
       state.selectedParticipants.clear();
@@ -2231,13 +2782,48 @@
         showConfirmButton: false
       });
 
-      // สลับไปแท็บเช็กบิลอัตโนมัติ
       const summaryTabBtn = document.getElementById('tab-btn-summary');
       bootstrap.Tab.getOrCreateInstance(summaryTabBtn).show();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       handlePinAuthError(err);
       Swal.fire({ icon: 'error', title: 'บันทึกบิลไม่สำเร็จ', text: err.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleDeleteRound(roundId, description) {
+    if (!canEditSession()) return;
+    const confirm = await Swal.fire({
+      title: 'ลบรายการบิลนี้?',
+      text: 'จะยกเลิกรายการ "' + (description || roundId) + '" และคำนวณยอดใหม่ทั้งหมด',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'ลบรายการ',
+      cancelButtonText: 'ยกเลิก',
+      confirmButtonColor: '#dc2626'
+    });
+    if (!confirm.isConfirmed) return;
+
+    setLoading(true, 'กำลังลบรายการบิล...');
+    try {
+      const res = await apiCall('deleteRound', {
+        sessionId: state.activeSessionId,
+        roundId: roundId,
+        pin: state.secretaryPin
+      });
+      applyBootstrapData(res.data);
+      Swal.fire({
+        icon: 'success',
+        title: 'ลบรายการแล้ว',
+        text: res.message || 'คำนวณยอดใหม่เรียบร้อย',
+        timer: 1300,
+        showConfirmButton: false
+      });
+    } catch (err) {
+      handlePinAuthError(err);
+      Swal.fire({ icon: 'error', title: 'ลบไม่สำเร็จ', text: err.message });
     } finally {
       setLoading(false);
     }
@@ -2250,7 +2836,23 @@
     document.getElementById('btn-secretary-toggle').addEventListener('click', handleSecretaryToggle);
     document.getElementById('btn-unlock-from-members').addEventListener('click', openSecretaryPinModal);
     document.getElementById('btn-unlock-from-order').addEventListener('click', openSecretaryPinModal);
+    document.getElementById('btn-unlock-from-empty').addEventListener('click', openSecretaryPinModal);
     document.getElementById('btn-apply-equal-pool').addEventListener('click', handleApplyEqualPool);
+    document.getElementById('btn-create-session').addEventListener('click', openCreateSessionModal);
+    document.getElementById('btn-create-first-session').addEventListener('click', openCreateSessionModal);
+    document.getElementById('btn-reopen-banner').addEventListener('click', function () {
+      handleUpdateSessionStatus('open');
+    });
+    document.getElementById('btn-reopen-from-order').addEventListener('click', function () {
+      handleUpdateSessionStatus('open');
+    });
+
+    document.getElementById('session-switcher').addEventListener('change', function (e) {
+      const nextId = e.target.value;
+      if (!nextId || nextId === state.activeSessionId) return;
+      state.selectedParticipants.clear();
+      refreshData(true, nextId);
+    });
 
     document.getElementById('btn-refresh-top').addEventListener('click', function () {
       refreshData(true);
@@ -2268,7 +2870,7 @@
       }
       localStorage.setItem(STORAGE_API_KEY, val);
       document.getElementById('config-banner').classList.add('d-none');
-      refreshData(true);
+      refreshData(true, '');
     });
 
     document.querySelectorAll('#category-selector .cat-option').forEach(function (btn) {
@@ -2285,7 +2887,7 @@
     document.getElementById('btn-select-present').addEventListener('click', function () {
       state.selectedParticipants.clear();
       state.members.forEach(function (m) {
-        if (getMemberMeta(m.name).present) {
+        if (getMemberFlags(m).present) {
           state.selectedParticipants.add(m.name);
         }
       });
@@ -2295,8 +2897,8 @@
     document.getElementById('btn-select-drinkers').addEventListener('click', function () {
       state.selectedParticipants.clear();
       state.members.forEach(function (m) {
-        const meta = getMemberMeta(m.name);
-        if (meta.present && meta.drinker) {
+        const flags = getMemberFlags(m);
+        if (flags.present && flags.drinker) {
           state.selectedParticipants.add(m.name);
         }
       });
@@ -2308,7 +2910,6 @@
       renderOrderTab();
     });
 
-    // อัปเดตมุมมองแท็บเมื่อสลับแท็บ
     document.getElementById('tab-btn-order').addEventListener('shown.bs.tab', function () {
       renderOrderTab();
     });
@@ -2317,10 +2918,20 @@
     });
   }
 
+  function registerServiceWorker() {
+    if ('serviceWorker' in navigator && !isGasRuntime()) {
+      window.addEventListener('load', function () {
+        navigator.serviceWorker.register('./sw.js').catch(function () {});
+      });
+    }
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     bindEvents();
+    registerServiceWorker();
     renderRoleUI();
-    // เพื่อนที่เปิดเข้ามาในโหมดดูอย่างเดียว ให้เปิดหน้าเช็กบิล & ประวัติก่อนทันที (สลับทันทีไม่รอ fade)
+
+    // เพื่อนที่เปิดเข้ามาในโหมดดูอย่างเดียว ให้เปิดหน้าเช็กบิล & ประวัติก่อนทันที
     if (!isSecretaryMode()) {
       document.getElementById('tab-btn-members').classList.remove('active');
       document.getElementById('tab-btn-members').setAttribute('aria-selected', 'false');
@@ -2330,6 +2941,7 @@
       document.getElementById('tab-btn-summary').setAttribute('aria-selected', 'true');
       document.getElementById('tab-summary').classList.add('show', 'active');
     }
+
     if (!isGasRuntime() && !getApiEndpoint()) {
       document.getElementById('config-banner').classList.remove('d-none');
       renderAll();
