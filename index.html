@@ -2,9 +2,22 @@
 <html lang="th">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Hang-Out Mode — หารบิลวงเพื่อน 🍻</title>
   <meta name="description" content="ระบบหารบิลวงเพื่อนแบบหลายรอบ เก็บกองกลาง ลงรอบบิล สรุปยอดอัตโนมัติ">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="th_TH">
+  <meta property="og:site_name" content="Hang-Out Mode">
+  <meta property="og:url" content="https://episode0ne.github.io/hang-out-mode/">
+  <meta property="og:title" content="Hang-Out Mode — หารบิลวงเพื่อน 🍻">
+  <meta property="og:description" content="แยกหลายรอบ เก็บกองกลาง ลงรอบบิล สรุปยอดอัตโนมัติ (1 คน = 1 สลิป)">
+  <meta property="og:image" content="https://episode0ne.github.io/hang-out-mode/icons/og-cover.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Hang-Out Mode — หารบิลวงเพื่อน 🍻">
+  <meta name="twitter:description" content="แยกหลายรอบ เก็บกองกลาง ลงรอบบิล สรุปยอดอัตโนมัติ (1 คน = 1 สลิป)">
+  <meta name="twitter:image" content="https://episode0ne.github.io/hang-out-mode/icons/og-cover.png">
   <meta name="theme-color" content="#ef4444">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
@@ -21,7 +34,7 @@
     :root {
       --brand-primary: #ef4444;
       --brand-secondary: #f97316;
-      --brand-gradient: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+      --brand-gradient: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
       --bg-page: #f5f3f0;
       --card-bg: #ffffff;
       --text-main: #1f2937;
@@ -43,6 +56,28 @@
       color: var(--text-main);
       padding: 14px 0 42px;
       margin: 0;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    .stat-value,
+    .pool-metric-val,
+    .summary-table td,
+    .history-amount,
+    .wallet-row,
+    .net-amt {
+      font-variant-numeric: tabular-nums;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
     }
 
     .app-container {
@@ -73,14 +108,15 @@
 
     .hero-subtitle {
       font-size: 0.8rem;
-      opacity: 0.92;
+      opacity: 1;
+      color: #fff7ed;
       margin: 3px 0 0;
       font-weight: 300;
     }
 
     .btn-header-icon {
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(15, 23, 42, 0.24);
       color: #ffffff;
       border-radius: 12px;
       padding: 7px 11px;
@@ -91,7 +127,7 @@
     }
 
     .btn-header-icon:hover {
-      background: rgba(255, 255, 255, 0.28);
+      background: rgba(15, 23, 42, 0.34);
       color: #ffffff;
     }
 
@@ -570,6 +606,13 @@
       box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.18);
     }
 
+    @media (max-width: 767px) {
+      .form-control,
+      .form-select {
+        font-size: 16px;
+      }
+    }
+
     .btn-brand {
       background: var(--brand-gradient);
       color: #ffffff;
@@ -671,6 +714,17 @@
       color: var(--text-muted);
       white-space: nowrap;
       flex-shrink: 0;
+    }
+
+    @media (max-width: 359px) {
+      .pool-edit-row {
+        flex-wrap: wrap;
+      }
+
+      .pool-edit-label {
+        width: 100%;
+        margin-bottom: -2px;
+      }
     }
 
     .pool-input-wrap {
@@ -812,6 +866,11 @@
       border-color: #dc2626;
       color: #ffffff;
       box-shadow: 0 3px 8px rgba(239, 68, 68, 0.28);
+    }
+
+    .member-pill:focus-visible {
+      outline: 2px solid #dc2626;
+      outline-offset: 2px;
     }
 
     .legend-bar {
@@ -1174,7 +1233,7 @@
     .footnote-bar {
       text-align: center;
       font-size: 0.74rem;
-      color: #9ca3af;
+      color: #57534e;
       margin-top: 18px;
     }
 
@@ -2266,6 +2325,7 @@
         inputPool.step = '1';
         inputPool.value = Number(m.initialPool) || 0;
         inputPool.inputMode = 'decimal';
+        inputPool.setAttribute('aria-label', 'เงินกองกลางของ ' + m.name);
 
         inputGroup.appendChild(bahtSpan);
         inputGroup.appendChild(inputPool);
@@ -2340,18 +2400,24 @@
     wrap.innerHTML = '';
     state.members.forEach(function (m) {
       const flags = getMemberFlags(m);
-      const pill = document.createElement('div');
+      const pill = document.createElement('button');
+      pill.type = 'button';
       const isSelected = state.selectedParticipants.has(m.name);
       pill.className = 'member-pill' + (isSelected ? ' selected' : '');
+      pill.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
       const statusHint = !flags.present ? ' (ยังไม่มา)' : (!flags.drinker ? ' (ไม่ดื่ม)' : '');
       pill.textContent = m.name + statusHint;
       pill.addEventListener('click', function () {
+        let nextSelected;
         if (state.selectedParticipants.has(m.name)) {
           state.selectedParticipants.delete(m.name);
+          nextSelected = false;
         } else {
           state.selectedParticipants.add(m.name);
+          nextSelected = true;
         }
-        pill.classList.toggle('selected');
+        pill.classList.toggle('selected', nextSelected);
+        pill.setAttribute('aria-pressed', nextSelected ? 'true' : 'false');
         updateSplitPreview();
       });
       wrap.appendChild(pill);
