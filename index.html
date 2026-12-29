@@ -115,8 +115,147 @@
       color: #78350f;
     }
 
-    /* Session Selector Header Bar */
-    .session-bar {
+    /* View 1: Sessions Home */
+    .home-intro-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    .home-heading {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .home-viewer-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 13px;
+      padding: 9px 13px;
+      margin-bottom: 12px;
+    }
+
+    .home-create-cta {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 16px;
+      font-size: 0.96rem;
+      border-radius: 15px;
+      margin-bottom: 14px;
+    }
+
+    .session-cards-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .session-card {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      padding: 14px 15px;
+      box-shadow: 0 5px 16px rgba(15, 23, 42, 0.05);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      text-align: left;
+      width: 100%;
+      display: block;
+    }
+
+    .session-card:hover {
+      border-color: #fdba74;
+      box-shadow: 0 8px 22px rgba(249, 115, 22, 0.14);
+      transform: translateY(-1px);
+    }
+
+    .session-card:active {
+      transform: scale(0.99);
+    }
+
+    .session-card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .session-card-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+      word-break: break-word;
+    }
+
+    .session-card-meta {
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-top: 5px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .session-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 11px;
+      padding-top: 10px;
+      border-top: 1px solid #f3f2ef;
+    }
+
+    .session-card-stats {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .session-stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      background: #fafaf9;
+      border: 1px solid #e7e5e4;
+      color: #374151;
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.74rem;
+      font-weight: 500;
+      white-space: nowrap;
+    }
+
+    .session-stat-pill.spent {
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: #c2410c;
+      font-weight: 600;
+    }
+
+    .session-open-cue {
+      font-size: 0.79rem;
+      font-weight: 600;
+      color: var(--brand-primary);
+      white-space: nowrap;
+    }
+
+    /* View 2: Active Session Header Card */
+    .detail-session-card {
       background: #ffffff;
       border: 1px solid var(--border-soft);
       border-radius: 16px;
@@ -125,21 +264,35 @@
       box-shadow: 0 4px 14px rgba(15, 23, 42, 0.05);
     }
 
-    .session-bar-top {
+    .detail-nav-row {
       display: flex;
-      align-items: flex-start;
+      align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
       flex-wrap: wrap;
     }
 
-    .session-active-info {
-      min-width: 0;
-      flex: 1;
+    .btn-back-home {
+      border: 1px solid #d6d3d1;
+      background: #fafaf9;
+      color: #374151;
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.79rem;
+      font-weight: 600;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+
+    .btn-back-home:hover {
+      background: #f5f5f4;
+      border-color: #a8a29e;
+      color: #111827;
     }
 
     .session-active-title {
-      font-size: 0.96rem;
+      font-size: 1rem;
       font-weight: 700;
       color: var(--text-main);
       display: flex;
@@ -150,9 +303,9 @@
     }
 
     .session-active-meta {
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
-      margin-top: 2px;
+      margin-top: 3px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
@@ -163,11 +316,12 @@
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      padding: 2px 9px;
+      padding: 3px 9px;
       border-radius: 999px;
       font-size: 0.71rem;
       font-weight: 600;
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .session-status-open {
@@ -183,31 +337,6 @@
     .session-status-closed {
       background: #e5e7eb;
       color: #374151;
-    }
-
-    .session-controls-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      flex-wrap: wrap;
-    }
-
-    .session-select-wrap {
-      flex: 1;
-      min-width: 180px;
-    }
-
-    .session-select {
-      font-size: 0.84rem;
-      padding: 7px 30px 7px 11px;
-      border-radius: 11px;
-      background-color: #fafaf9;
-      border-color: #d6d3d1;
-      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3e%3cpath fill='none' stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='m2 5 6 6 6-6'/%3e%3c/svg%3e");
-      background-repeat: no-repeat;
-      background-position: right 0.65rem center;
-      background-size: 12px 10px;
     }
 
     .session-sec-actions {
@@ -530,17 +659,19 @@
     .pool-edit-row {
       display: flex;
       align-items: center;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 6px 8px;
     }
 
     .pool-edit-label {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--text-muted);
       white-space: nowrap;
     }
 
     .pool-input-wrap {
-      max-width: 140px;
+      min-width: 108px;
+      max-width: 150px;
       flex: 1;
     }
 
@@ -549,12 +680,13 @@
       background: #f5f5f4;
       font-size: 0.85rem;
       border-color: #d6d3d1;
-      padding: 5px 9px;
+      padding: 5px 8px;
     }
 
     .pool-input-wrap .form-control {
+      min-width: 0;
       border-radius: 0 10px 10px 0;
-      padding: 5px 9px;
+      padding: 5px 8px;
       font-size: 0.88rem;
       text-align: right;
     }
@@ -565,6 +697,23 @@
       font-weight: 500;
       padding: 6px 12px;
       white-space: nowrap;
+    }
+
+    .btn-remove-member {
+      border-radius: 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      padding: 6px 10px;
+      white-space: nowrap;
+      margin-left: auto;
+      border: 1px solid #fecaca;
+      background: #fef2f2;
+      color: #b91c1c;
+    }
+
+    .btn-remove-member:hover {
+      background: #fee2e2;
+      color: #991b1b;
     }
 
     .category-grid {
@@ -1044,37 +1193,46 @@
     </div>
   </div>
 
-  <!-- Session Selector Header Bar -->
-  <div class="session-bar d-none" id="session-bar">
-    <div class="session-bar-top">
-      <div class="session-active-info">
-        <div class="session-active-title">
-          <span id="session-active-title-text">—</span>
-          <span class="session-status-badge session-status-open" id="session-active-status-badge">กำลังเปิดบิล</span>
-        </div>
-        <div class="session-active-meta" id="session-active-meta"></div>
-      </div>
-      <button type="button" class="btn btn-brand btn-session-action d-none" id="btn-create-session">+ สร้างรอบใหม่</button>
+  <!-- View 1: หน้ารวมรอบบิล (Sessions Home) -->
+  <div id="sessions-home-view">
+    <div class="secretary-banner d-none" id="home-secretary-banner">
+      <span>🔓 <strong>โหมดเลขา</strong> — สร้างรอบใหม่หรือแตะเลือกรอบเพื่อจัดการสมาชิกและลงบิล</span>
     </div>
-    <div class="session-controls-row">
-      <div class="session-select-wrap">
-        <select class="form-select session-select" id="session-switcher" aria-label="เลือกรอบสังสรรค์"></select>
+
+    <button type="button" class="btn btn-brand home-create-cta d-none" id="btn-create-session">+ สร้างรอบบิลใหม่</button>
+
+    <div class="home-viewer-note" id="home-viewer-note">
+      👀 แตะเลือกรอบบิลที่ต้องการดูรายละเอียด · เฉพาะเลขาที่สร้าง/แก้ไขได้
+    </div>
+
+    <div class="home-intro-bar">
+      <h2 class="home-heading">🏠 รอบบิลทั้งหมด</h2>
+      <span class="badge rounded-pill text-bg-light border" id="home-session-count-badge">0 รอบ</span>
+    </div>
+
+    <div id="session-cards-container" class="session-cards-list">
+      <div class="card-custom locked-card">
+        <div class="locked-icon">🍻</div>
+        <h5 class="fw-bold mb-2">ยังไม่มีรอบบิลในระบบ</h5>
+        <p class="text-muted small mb-0">รอเลขาสร้างรอบบิลแรกเพื่อเริ่มเช็กชื่อและลงบิลคืนนี้</p>
       </div>
     </div>
-    <div class="session-sec-actions d-none" id="session-sec-actions"></div>
   </div>
 
-  <!-- Empty State เมื่อยังไม่มี Session เลย -->
-  <div class="card-custom locked-card d-none" id="no-sessions-card">
-    <div class="locked-icon">🍻</div>
-    <h5 class="fw-bold mb-2">ยังไม่มีรอบบิลในระบบ</h5>
-    <p class="text-muted small mb-3" id="no-sessions-desc">รอเลขาสร้างรอบบิลแรกเพื่อเริ่มเช็กชื่อและลงบิลคืนนี้</p>
-    <button type="button" class="btn btn-brand px-4 d-none" id="btn-create-first-session">+ สร้างรอบบิลแรก</button>
-    <button type="button" class="btn btn-outline-primary rounded-pill px-4" id="btn-unlock-from-empty">🔐 เข้าสู่โหมดเลขา</button>
-  </div>
+  <!-- View 2: หน้ารายละเอียดของ Session ที่เลือก -->
+  <div id="session-workspace" class="d-none">
+    <div class="detail-session-card" id="detail-session-card">
+      <div class="detail-nav-row">
+        <button type="button" class="btn-back-home" id="btn-back-home">← กลับหน้ารวมรอบ</button>
+        <span class="session-status-badge session-status-open" id="session-active-status-badge">กำลังเปิดบิล</span>
+      </div>
+      <div class="session-active-title">
+        <span id="session-active-title-text">—</span>
+      </div>
+      <div class="session-active-meta" id="session-active-meta"></div>
+      <div class="session-sec-actions d-none" id="session-sec-actions"></div>
+    </div>
 
-  <!-- เนื้อหาหลักของ Session ที่เลือก -->
-  <div id="session-workspace">
     <!-- แจ้งเตือนเมื่อรอบนี้ปิดบิลแล้ว -->
     <div class="closed-session-banner d-none" id="closed-session-banner">
       <span>🔒 <strong>รอบนี้ปิดบิลแล้ว</strong> — ดูยอดและประวัติย้อนหลังได้ (งดแก้ไข)</span>
@@ -1351,6 +1509,7 @@
     sessions: [],
     activeSessionId: loadStoredSessionId(),
     activeSession: null,
+    inSessionView: false,
     members: [],
     summary: {
       pool: { total: 0, carryover: 0, membersTotal: 0, used: 0, remaining: 0 },
@@ -1424,12 +1583,46 @@
     };
   }
 
+  function formatThaiDate(val) {
+    if (val === null || val === undefined || val === '') return '';
+
+    if (val instanceof Date && !isNaN(val.getTime())) {
+      const dd = String(val.getDate()).padStart(2, '0');
+      const mm = String(val.getMonth() + 1).padStart(2, '0');
+      return dd + '/' + mm + '/' + val.getFullYear();
+    }
+
+    const raw = String(val).trim();
+    if (!raw) return '';
+
+    // Already DD/MM/YYYY or D/M/YYYY
+    const dmy = raw.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+    if (dmy) {
+      return dmy[1].padStart(2, '0') + '/' + dmy[2].padStart(2, '0') + '/' + dmy[3];
+    }
+
+    // YYYY-MM-DD (or ISO timestamp starting with YYYY-MM-DD)
+    const ymd = raw.match(/^(\d{4})-(\d{1,2})-(\d{1,2})(?:[T\s].*)?$/);
+    if (ymd) {
+      return ymd[3].padStart(2, '0') + '/' + ymd[2].padStart(2, '0') + '/' + ymd[1];
+    }
+
+    // JS Date.toString() such as "Wed Dec 30 2026 00:00:00 GMT+0700 (เวลาอินโดจีน)"
+    if (/GMT|UTC|[A-Za-z]{3}\s+[A-Za-z]{3}\s+\d{1,2}\s+\d{4}/.test(raw)) {
+      const cleaned = raw.replace(/\s*\([^)]*\)\s*$/, '').trim();
+      const parsed = new Date(cleaned);
+      if (!isNaN(parsed.getTime())) {
+        const dd = String(parsed.getDate()).padStart(2, '0');
+        const mm = String(parsed.getMonth() + 1).padStart(2, '0');
+        return dd + '/' + mm + '/' + parsed.getFullYear();
+      }
+    }
+
+    return raw;
+  }
+
   function todayDateLabel() {
-    const now = new Date();
-    const dd = String(now.getDate()).padStart(2, '0');
-    const mm = String(now.getMonth() + 1).padStart(2, '0');
-    const yyyy = now.getFullYear();
-    return dd + '/' + mm + '/' + yyyy;
+    return formatThaiDate(new Date());
   }
 
   async function openSecretaryPinModal() {
@@ -1610,6 +1803,7 @@
         } else if (
           action === 'updateSessionStatus' ||
           action === 'addMember' ||
+          action === 'removeMember' ||
           action === 'updateMemberPool' ||
           action === 'updateMemberFlags' ||
           action === 'setEqualPoolAll' ||
@@ -1714,40 +1908,150 @@
     }
   }
 
-  function renderAll() {
-    renderSessionBar();
-    renderRoleUI();
-    if (!state.activeSession) return;
-    renderMembersTab();
-    renderOrderTab();
-    renderSummaryTab();
+  function switchMainTab(tabBtnId) {
+    const btn = document.getElementById(tabBtnId);
+    if (!btn) return;
+    if (typeof bootstrap !== 'undefined' && bootstrap.Tab) {
+      bootstrap.Tab.getOrCreateInstance(btn).show();
+      return;
+    }
+    const targetSel = btn.getAttribute('data-bs-target');
+    document.querySelectorAll('#main-tabs .nav-link').forEach(function (el) {
+      const active = el === btn;
+      el.classList.toggle('active', active);
+      el.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+    document.querySelectorAll('.tab-content .tab-pane').forEach(function (pane) {
+      const active = targetSel && pane.matches(targetSel);
+      pane.classList.toggle('show', Boolean(active));
+      pane.classList.toggle('active', Boolean(active));
+    });
   }
 
-  function renderSessionBar() {
-    const unlocked = isSecretaryMode();
-    const hasSession = Boolean(state.activeSession && state.sessions.length > 0);
-    const sessionBar = document.getElementById('session-bar');
-    const noSessionsCard = document.getElementById('no-sessions-card');
-    const workspace = document.getElementById('session-workspace');
+  async function openSessionDetail(sessionId) {
+    if (!sessionId) return;
+    state.selectedParticipants.clear();
+    state.inSessionView = true;
 
-    if (!hasSession) {
-      sessionBar.classList.add('d-none');
+    const targetTab = isSecretaryMode() ? 'tab-btn-members' : 'tab-btn-summary';
+    if (sessionId !== state.activeSessionId || !state.activeSession) {
+      await refreshData(true, sessionId);
+    } else {
+      renderAll();
+    }
+
+    if (state.inSessionView && state.activeSession) {
+      switchMainTab(targetTab);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  }
+
+  function backToSessionsHome() {
+    state.inSessionView = false;
+    state.selectedParticipants.clear();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderAll() {
+    const hasActive = Boolean(state.activeSession && state.sessions.length > 0);
+    if (!hasActive && state.inSessionView) {
+      state.inSessionView = false;
+    }
+
+    renderRoleUI();
+    renderSessionsHomeView();
+
+    const workspace = document.getElementById('session-workspace');
+    const homeView = document.getElementById('sessions-home-view');
+    if (state.inSessionView && hasActive) {
+      homeView.classList.add('d-none');
+      workspace.classList.remove('d-none');
+      renderDetailSessionHeader();
+      renderMembersTab();
+      renderOrderTab();
+      renderSummaryTab();
+    } else {
       workspace.classList.add('d-none');
-      noSessionsCard.classList.remove('d-none');
-      document.getElementById('no-sessions-desc').textContent = unlocked
-        ? 'คุณอยู่ในโหมดเลขาแล้ว กดสร้างรอบบิลแรกเพื่อเริ่มเช็กชื่อและลงบิลได้เลย'
-        : 'รอเลขาสร้างรอบบิลแรกเพื่อเริ่มเช็กชื่อและลงบิลคืนนี้';
-      document.getElementById('btn-create-first-session').classList.toggle('d-none', !unlocked);
-      document.getElementById('btn-unlock-from-empty').classList.toggle('d-none', unlocked);
+      homeView.classList.remove('d-none');
+    }
+  }
+
+  function renderSessionsHomeView() {
+    const unlocked = isSecretaryMode();
+    const sessions = state.sessions || [];
+
+    document.getElementById('home-secretary-banner').classList.toggle('d-none', !unlocked);
+    document.getElementById('btn-create-session').classList.toggle('d-none', !unlocked);
+    document.getElementById('home-viewer-note').classList.toggle('d-none', unlocked);
+    document.getElementById('home-session-count-badge').textContent = sessions.length + ' รอบ';
+
+    const container = document.getElementById('session-cards-container');
+    container.innerHTML = '';
+
+    if (sessions.length === 0) {
+      const emptyCard = document.createElement('div');
+      emptyCard.className = 'card-custom locked-card';
+      emptyCard.innerHTML =
+        '<div class="locked-icon">🍻</div>' +
+        '<h5 class="fw-bold mb-2">ยังไม่มีรอบบิลในระบบ</h5>' +
+        '<p class="text-muted small mb-3">' +
+        (unlocked
+          ? 'คุณอยู่ในโหมดเลขาแล้ว กดสร้างรอบบิลแรกเพื่อเริ่มเช็กชื่อและลงบิลได้เลย'
+          : 'รอเลขาสร้างรอบบิลแรกเพื่อเริ่มเช็กชื่อและลงบิลคืนนี้') +
+        '</p>' +
+        (unlocked
+          ? '<button type="button" class="btn btn-brand px-4" id="btn-empty-create-first">+ สร้างรอบบิลแรก</button>'
+          : '<button type="button" class="btn btn-outline-primary rounded-pill px-4" id="btn-empty-unlock">🔐 เข้าสู่โหมดเลขา</button>');
+
+      const btnCreate = emptyCard.querySelector('#btn-empty-create-first');
+      if (btnCreate) btnCreate.addEventListener('click', openCreateSessionModal);
+      const btnUnlock = emptyCard.querySelector('#btn-empty-unlock');
+      if (btnUnlock) btnUnlock.addEventListener('click', openSecretaryPinModal);
+
+      container.appendChild(emptyCard);
       return;
     }
 
-    noSessionsCard.classList.add('d-none');
-    sessionBar.classList.remove('d-none');
-    workspace.classList.remove('d-none');
+    sessions.forEach(function (s) {
+      const sMeta = SESSION_STATUS_META[s.status] || SESSION_STATUS_META.open;
+      const cleanDate = formatThaiDate(s.dateLabel);
+      const metaParts = [];
+      if (cleanDate) metaParts.push('📅 ' + escapeHtml(cleanDate));
+      if (s.venue) metaParts.push('📍 ' + escapeHtml(s.venue));
 
+      const card = document.createElement('button');
+      card.type = 'button';
+      card.className = 'session-card';
+      card.innerHTML =
+        '<div class="session-card-header">' +
+        '<div class="session-card-title">' + escapeHtml(s.title || s.sessionId) + '</div>' +
+        '<span class="session-status-badge ' + sMeta.badgeClass + '">' + sMeta.icon + ' ' + sMeta.label + '</span>' +
+        '</div>' +
+        (metaParts.length > 0 ? '<div class="session-card-meta">' + metaParts.join(' · ') + '</div>' : '') +
+        '<div class="session-card-footer">' +
+        '<div class="session-card-stats">' +
+        '<span class="session-stat-pill">👥 ' + (Number(s.memberCount) || 0) + ' คน</span>' +
+        '<span class="session-stat-pill">🧾 ' + (Number(s.roundCount) || 0) + ' บิล</span>' +
+        '<span class="session-stat-pill spent">รวม ' + formatMoney(s.totalSpent || 0) + '</span>' +
+        '</div>' +
+        '<span class="session-open-cue">เปิดดูรอบนี้ ›</span>' +
+        '</div>';
+
+      card.addEventListener('click', function () {
+        openSessionDetail(s.sessionId);
+      });
+      container.appendChild(card);
+    });
+  }
+
+  function renderDetailSessionHeader() {
+    const unlocked = isSecretaryMode();
     const active = state.activeSession;
+    if (!active) return;
+
     const statusMeta = SESSION_STATUS_META[active.status] || SESSION_STATUS_META.open;
+    const cleanDate = formatThaiDate(active.dateLabel);
 
     document.getElementById('session-active-title-text').textContent = active.title || active.sessionId;
     const statusBadge = document.getElementById('session-active-status-badge');
@@ -1755,7 +2059,7 @@
     statusBadge.textContent = statusMeta.icon + ' ' + statusMeta.label;
 
     const metaParts = [];
-    if (active.dateLabel) metaParts.push('📅 ' + escapeHtml(active.dateLabel));
+    if (cleanDate) metaParts.push('📅 ' + escapeHtml(cleanDate));
     if (active.venue) metaParts.push('📍 ' + escapeHtml(active.venue));
     metaParts.push('👥 ' + (Number(active.memberCount) || 0) + ' คน');
     metaParts.push('🧾 ' + (Number(active.roundCount) || 0) + ' บิล');
@@ -1764,22 +2068,6 @@
     }
     document.getElementById('session-active-meta').innerHTML = metaParts.join(' · ');
 
-    document.getElementById('btn-create-session').classList.toggle('d-none', !unlocked);
-
-    // Dropdown switcher
-    const switcher = document.getElementById('session-switcher');
-    switcher.innerHTML = '';
-    state.sessions.forEach(function (s) {
-      const opt = document.createElement('option');
-      const sMeta = SESSION_STATUS_META[s.status] || SESSION_STATUS_META.open;
-      opt.value = s.sessionId;
-      const datePart = s.dateLabel ? ' (' + s.dateLabel + ')' : '';
-      opt.textContent = sMeta.icon + ' ' + (s.title || s.sessionId) + datePart + ' · ' + formatMoney(s.totalSpent || 0);
-      switcher.appendChild(opt);
-    });
-    switcher.value = active.sessionId;
-
-    // Secretary status controls
     const secActions = document.getElementById('session-sec-actions');
     if (!unlocked) {
       secActions.classList.add('d-none');
@@ -1804,7 +2092,6 @@
       });
     }
 
-    // Closed banner
     const closed = isSessionClosed();
     document.getElementById('closed-session-banner').classList.toggle('d-none', !closed);
     document.getElementById('btn-reopen-banner').classList.toggle('d-none', !(closed && unlocked));
@@ -1954,9 +2241,19 @@
           handleUpdatePool(m.name, inputPool.value);
         });
 
+        const btnRemove = document.createElement('button');
+        btnRemove.type = 'button';
+        btnRemove.className = 'btn btn-remove-member';
+        btnRemove.textContent = '− ลบ';
+        btnRemove.setAttribute('aria-label', 'ลบ ' + m.name + ' ออกจากรอบนี้');
+        btnRemove.addEventListener('click', function () {
+          handleRemoveMember(m.name);
+        });
+
         poolRow.appendChild(poolLabel);
         poolRow.appendChild(inputGroup);
         poolRow.appendChild(btnSavePool);
+        poolRow.appendChild(btnRemove);
         row.appendChild(poolRow);
       }
 
@@ -2387,7 +2684,10 @@
         const pCount = Number(h.participantsCount) || participantsList.length;
         const roundId = h.roundId || h.id || '';
 
-        const card = document.createElement('div');
+      const dateClean = formatThaiDate(h.date || '');
+      const timeLabel = (dateClean ? dateClean + ' ' : '') + (h.time || '-');
+
+      const card = document.createElement('div');
         card.className = 'history-card';
         card.innerHTML =
           '<div class="history-top">' +
@@ -2404,7 +2704,7 @@
           '</div>' +
           '</div>' +
           '<div class="history-meta">' +
-          '<span>🕒 ' + escapeHtml(h.time || '-') + '</span>' +
+          '<span>🕒 ' + escapeHtml(timeLabel) + '</span>' +
           '<span>·</span>' +
           '<span>หาร ' + pCount + ' คน</span>' +
           '<span>·</span>' +
@@ -2473,7 +2773,7 @@
         return {
           title: title,
           venue: venue,
-          dateLabel: dateLabel || todayDateLabel(),
+          dateLabel: formatThaiDate(dateLabel) || todayDateLabel(),
           defaultPool: defaultPool,
           carryoverAmount: carryoverAmount
         };
@@ -2493,6 +2793,7 @@
         pin: state.secretaryPin
       });
       state.selectedParticipants.clear();
+      state.inSessionView = true;
       applyBootstrapData(res.data);
 
       Swal.fire({
@@ -2503,8 +2804,8 @@
         showConfirmButton: false
       });
 
-      const membersTabBtn = document.getElementById('tab-btn-members');
-      bootstrap.Tab.getOrCreateInstance(membersTabBtn).show();
+      switchMainTab('tab-btn-members');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     } catch (err) {
       handlePinAuthError(err);
       Swal.fire({ icon: 'error', title: 'สร้างรอบไม่สำเร็จ', text: err.message });
@@ -2606,6 +2907,43 @@
     } catch (err) {
       handlePinAuthError(err);
       Swal.fire({ icon: 'error', title: 'เพิ่มไม่สำเร็จ', text: err.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleRemoveMember(name) {
+    if (!canEditSession()) return;
+    const confirm = await Swal.fire({
+      title: 'ลบสมาชิกออกจากรอบนี้?',
+      text: 'ต้องการลบ "' + name + '" ออกจากรอบนี้? (หากมีชื่อในบิลแล้วระบบจะป้องกันไว้)',
+      icon: 'warning',
+      showCancelButton: true,
+      confirmButtonText: 'ลบออก',
+      cancelButtonText: 'ยกเลิก',
+      confirmButtonColor: '#dc2626'
+    });
+    if (!confirm.isConfirmed) return;
+
+    setLoading(true, 'กำลังลบสมาชิก...');
+    try {
+      const res = await apiCall('removeMember', {
+        sessionId: state.activeSessionId,
+        name: name,
+        pin: state.secretaryPin
+      });
+      state.selectedParticipants.delete(name);
+      applyBootstrapData(res.data);
+      Swal.fire({
+        icon: 'success',
+        title: 'ลบสำเร็จ!',
+        text: res.message || ('ลบ "' + name + '" ออกจากรอบนี้เรียบร้อย'),
+        timer: 1400,
+        showConfirmButton: false
+      });
+    } catch (err) {
+      handlePinAuthError(err);
+      Swal.fire({ icon: 'error', title: 'ลบสมาชิกไม่สำเร็จ', text: err.message });
     } finally {
       setLoading(false);
     }
@@ -2836,22 +3174,14 @@
     document.getElementById('btn-secretary-toggle').addEventListener('click', handleSecretaryToggle);
     document.getElementById('btn-unlock-from-members').addEventListener('click', openSecretaryPinModal);
     document.getElementById('btn-unlock-from-order').addEventListener('click', openSecretaryPinModal);
-    document.getElementById('btn-unlock-from-empty').addEventListener('click', openSecretaryPinModal);
     document.getElementById('btn-apply-equal-pool').addEventListener('click', handleApplyEqualPool);
     document.getElementById('btn-create-session').addEventListener('click', openCreateSessionModal);
-    document.getElementById('btn-create-first-session').addEventListener('click', openCreateSessionModal);
+    document.getElementById('btn-back-home').addEventListener('click', backToSessionsHome);
     document.getElementById('btn-reopen-banner').addEventListener('click', function () {
       handleUpdateSessionStatus('open');
     });
     document.getElementById('btn-reopen-from-order').addEventListener('click', function () {
       handleUpdateSessionStatus('open');
-    });
-
-    document.getElementById('session-switcher').addEventListener('change', function (e) {
-      const nextId = e.target.value;
-      if (!nextId || nextId === state.activeSessionId) return;
-      state.selectedParticipants.clear();
-      refreshData(true, nextId);
     });
 
     document.getElementById('btn-refresh-top').addEventListener('click', function () {
