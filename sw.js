@@ -1,12 +1,13 @@
-const CACHE_VERSION = 'hangout-pwa-v2';
+const CACHE_VERSION = 'hangout-pwa-v3';
 const STATIC_CACHE = CACHE_VERSION + '-static';
 const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json',
-  './icons/icon-192.png',
-  './icons/icon-512.png',
-  './icons/apple-touch-icon.png'
+  './icons/icon-192-v2.png',
+  './icons/icon-512-v2.png',
+  './icons/apple-touch-icon-v2.png',
+  './icons/favicon.svg'
 ];
 
 self.addEventListener('install', function (event) {
