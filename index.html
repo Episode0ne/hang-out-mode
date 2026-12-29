@@ -1374,7 +1374,6 @@
 <symbol id="i-pool" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.5" rx="7" ry="2.7"/><path d="M5 6.5v5.5c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6.5M5 12v5.3C5 18.8 8.1 20 12 20s7-1.2 7-2.7V12"/></g></symbol>
 <symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V5.5a1 1 0 0 0-1.2-1L6 6.2A2.3 2.3 0 0 0 4 8.5V17a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 17v-6.5A2.5 2.5 0 0 0 17.5 8H6M16 13.7h.01"/></g></symbol>
 <symbol id="i-glass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.3 12H7.3zM6.5 12.5h11M12 8l1.5-5H16"/></g></symbol>
-<symbol id="i-mug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h9v11H6zM15 11.5h2.5a1.5 1.5 0 0 1 1.5 1.5v2.5a1.5 1.5 0 0 1-1.5 1.5H15M9 12.5v4M12 12.5v4M6 9a2.3 2.3 0 0 1 1.5-4 3 3 0 0 1 5.3-.4A2.4 2.4 0 0 1 15 9"/></g></symbol>
 <symbol id="i-food" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-5 7.5h-7a8.5 8.5 0 0 1-5-7.5zM9 8c-1.2-1.3 1.2-2.2 0-3.8M13.5 8c-1.2-1.3 1.2-2.2 0-3.8"/></g></symbol>
 <symbol id="i-ice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7zM4.5 7.7 12 12l7.5-4.3M12 12v8.5"/></g></symbol>
 <symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></g></symbol>
@@ -1520,7 +1519,7 @@
             <div class="stat-value" id="stat-total-members">0 คน</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">มาแล้ว / สายดื่ม</div>
+            <div class="stat-label">มาแล้ว / หารเครื่องดื่ม</div>
             <div class="stat-value" id="stat-present-drinker">0 / 0</div>
           </div>
           <div class="stat-box pool-box">
@@ -1609,8 +1608,8 @@
               <label class="form-label">หมวดหมู่</label>
               <div class="category-grid" id="category-selector">
                 <button type="button" class="cat-option active" data-category="drink"><svg class="ico" aria-hidden="true"><use href="#i-glass"/></svg> เครื่องดื่ม</button>
-                <button type="button" class="cat-option" data-category="food"><svg class="ico" aria-hidden="true"><use href="#i-food"/></svg> กับแกล้ม</button>
-                <button type="button" class="cat-option" data-category="mixer"><svg class="ico" aria-hidden="true"><use href="#i-ice"/></svg> มิกเซอร์/น้ำแข็ง</button>
+                <button type="button" class="cat-option" data-category="food"><svg class="ico" aria-hidden="true"><use href="#i-food"/></svg> อาหาร/ของทานเล่น</button>
+                <button type="button" class="cat-option" data-category="mixer"><svg class="ico" aria-hidden="true"><use href="#i-ice"/></svg> น้ำแข็ง/อื่นๆ</button>
               </div>
               <input type="hidden" id="bill-category" value="drink">
             </div>
@@ -1632,7 +1631,7 @@
               <label class="form-label d-block">ใครหารรอบนี้บ้าง?</label>
               <div class="quick-select-bar">
                 <button type="button" class="btn-quick" id="btn-select-present"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>&nbsp;ทุกคนที่มา</button>
-                <button type="button" class="btn-quick" id="btn-select-drinkers"><svg class="ico" aria-hidden="true"><use href="#i-mug"/></svg>&nbsp;เฉพาะสายดื่ม</button>
+                <button type="button" class="btn-quick" id="btn-select-drinkers"><svg class="ico" aria-hidden="true"><use href="#i-glass"/></svg>&nbsp;เฉพาะคนหารเครื่องดื่ม</button>
                 <button type="button" class="btn-quick" id="btn-select-clear">ล้างทั้งหมด</button>
               </div>
 
@@ -1748,8 +1747,8 @@
 
   const CATEGORY_META = {
     drink: { label: 'เครื่องดื่ม', icon: 'glass', badgeClass: 'badge-cat-drink' },
-    food: { label: 'กับแกล้ม', icon: 'food', badgeClass: 'badge-cat-food' },
-    mixer: { label: 'มิกเซอร์/น้ำแข็ง', icon: 'ice', badgeClass: 'badge-cat-mixer' }
+    food: { label: 'อาหาร/ของทานเล่น', icon: 'food', badgeClass: 'badge-cat-food' },
+    mixer: { label: 'น้ำแข็ง/อื่นๆ', icon: 'ice', badgeClass: 'badge-cat-mixer' }
   };
 
   const SESSION_STATUS_META = {
@@ -2480,7 +2479,7 @@
         const btnDrinker = document.createElement('button');
         btnDrinker.type = 'button';
         btnDrinker.className = 'btn-toggle-status' + (flags.drinker ? ' drinker-on' : '');
-        btnDrinker.innerHTML = flags.drinker ? icon('mug') + ' สายดื่ม' : icon('glass') + ' ไม่ดื่ม';
+        btnDrinker.innerHTML = flags.drinker ? icon('glass') + ' หารเครื่องดื่ม' : 'ไม่หารเครื่องดื่ม';
         btnDrinker.addEventListener('click', function () {
           handleUpdateMemberFlags(m.name, flags.present, !flags.drinker);
         });
@@ -2590,7 +2589,7 @@
       const isSelected = state.selectedParticipants.has(m.name);
       pill.className = 'member-pill' + (isSelected ? ' selected' : '');
       pill.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-      const statusHint = !flags.present ? ' (ยังไม่มา)' : (!flags.drinker ? ' (ไม่ดื่ม)' : '');
+      const statusHint = !flags.present ? ' (ยังไม่มา)' : (!flags.drinker ? ' (ไม่หารเครื่องดื่ม)' : '');
       pill.textContent = m.name + statusHint;
       pill.addEventListener('click', function () {
         let nextSelected;
