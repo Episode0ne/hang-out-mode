@@ -3,31 +3,32 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Hang-Out Mode — หารบิลวงเพื่อน 🍻</title>
+  <title>Hang-Out Mode — หารบิลวงเพื่อน</title>
   <meta name="description" content="ระบบหารบิลวงเพื่อนแบบหลายรอบ เก็บกองกลาง ลงรอบบิล สรุปยอดอัตโนมัติ">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="th_TH">
   <meta property="og:site_name" content="Hang-Out Mode">
   <meta property="og:url" content="https://episode0ne.github.io/hang-out-mode/">
-  <meta property="og:title" content="Hang-Out Mode — หารบิลวงเพื่อน 🍻">
+  <meta property="og:title" content="Hang-Out Mode — หารบิลวงเพื่อน">
   <meta property="og:description" content="แยกหลายรอบ เก็บกองกลาง ลงรอบบิล สรุปยอดอัตโนมัติ (1 คน = 1 สลิป)">
-  <meta property="og:image" content="https://episode0ne.github.io/hang-out-mode/icons/og-cover.png">
+  <meta property="og:image" content="https://episode0ne.github.io/hang-out-mode/icons/og-cover-v2.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Hang-Out Mode — หารบิลวงเพื่อน 🍻">
+  <meta name="twitter:title" content="Hang-Out Mode — หารบิลวงเพื่อน">
   <meta name="twitter:description" content="แยกหลายรอบ เก็บกองกลาง ลงรอบบิล สรุปยอดอัตโนมัติ (1 คน = 1 สลิป)">
-  <meta name="twitter:image" content="https://episode0ne.github.io/hang-out-mode/icons/og-cover.png">
-  <meta name="theme-color" content="#ef4444">
+  <meta name="twitter:image" content="https://episode0ne.github.io/hang-out-mode/icons/og-cover-v2.png">
+  <meta name="theme-color" content="#cf460a">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="Hang-Out">
   <link rel="manifest" href="./manifest.json">
-  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="./icons/favicon.svg">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon-v2.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@700&family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <style>
@@ -1246,9 +1247,131 @@
       margin-bottom: 3px;
       margin-top: 8px;
     }
+    /* ===== ธีมแก๊งหารสาม (หน้าตาอย่างเดียว ลบบล็อกนี้ได้ถ้าต้องการสีเดิม) ===== */
+    :root {
+      --brand-primary: #cf460a; --brand-secondary: #cf460a; --brand-gradient: #cf460a;
+      --bg-page: #fff6ec; --text-main: #2a1408; --text-muted: #6f5a4c; --border-soft: #f0e0cf;
+      --pool-bg: #e8f8f5; --pool-border: #a5e0d6; --pool-text: #12594f;
+    }
+    .ico { width: 1.2em; height: 1.2em; vertical-align: -0.24em; flex: none; }
+    .hero-header { box-shadow: none; padding: 12px 14px; gap: 10px; }
+    .hero-logo { width: 54px; height: 54px; flex: none; }
+    .hero-text { flex: 1; min-width: 0; }
+    .hero-title { font-family: 'Fredoka', 'Prompt', sans-serif; font-size: 1.35rem; line-height: 1.1; }
+    .hero-subtitle { color: #ffffff; font-weight: 400; font-size: 0.86rem; }
+    .btn-header-icon { background: transparent; border-color: #ffffff; }
+    .btn-header-icon:hover { background: #a93807; }
+    .btn-header-icon.is-secretary { background: #ffc94d; border-color: #ffc94d; color: #2a1408; }
+    .btn-header-icon.is-secretary:hover { background: #ffd879; color: #2a1408; }
+    .session-card, .detail-session-card, .card-custom, .stat-box, .nav-pills.main-tabs, .btn-brand, .pool-status-card, .nav-pills.main-tabs .nav-link.active, .member-pill.selected { box-shadow: none; }
+    .session-card:hover { border-color: #cf460a; box-shadow: none; }
+    .session-card-title, .session-active-title, .section-title, .home-heading { color: #2a1408; }
+    .status-dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
+    .secretary-banner { background: #fff1cc; border-color: #ffc94d; color: #6b3d00; }
+    .home-viewer-note, .viewer-banner { background: #ffffff; border-color: var(--border-soft); color: var(--text-muted); }
+    .nav-pills.main-tabs .nav-link:hover:not(.active) { background: #fff1e6; }
+    .equal-pool-bar, .pool-readonly-badge { background: var(--pool-bg); border-color: var(--pool-border); color: var(--pool-text); }
+    .pool-status-card { background: var(--pool-bg); }
+    .pool-status-card.is-negative { background: #fef2f2; box-shadow: none; }
+    .pool-metric-item { border-color: var(--pool-border); }
+    #summary-pool-total { color: var(--text-main) !important; }
+    .secretary-wallet-box { background: var(--pool-bg); border-color: var(--pool-border); }
+    .wallet-row.total { color: var(--pool-text); border-top-color: #6fd6c6; }
+    .badge-payer-pool, .carryover-chip { background: #d3f1ec; color: var(--pool-text); }
+    .badge-cat-mixer { background: #e8f8f5; color: var(--pool-text); }
+    .text-primary, .text-primary-emphasis { color: var(--pool-text) !important; }
+    .text-bg-primary.bg-opacity-10 { background: var(--pool-bg) !important; }
+    .btn-primary { --bs-btn-bg: #14665b; --bs-btn-border-color: #14665b; --bs-btn-hover-bg: #0f5148; --bs-btn-hover-border-color: #0f5148; --bs-btn-active-bg: #0f5148; --bs-btn-active-border-color: #0f5148; }
+    .btn-outline-primary { --bs-btn-color: #14665b; --bs-btn-border-color: #14665b; --bs-btn-hover-bg: #14665b; --bs-btn-hover-border-color: #14665b; --bs-btn-active-bg: #14665b; --bs-btn-active-border-color: #14665b; }
+    .cat-option { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .cat-option .ico { width: 24px; height: 24px; }
+    .spinner-border.text-danger { color: #cf460a !important; }
+    .cat-option.active { background: #fff1e6; color: #a93807; }
+    .member-pill.selected { background: #cf460a; border-color: #cf460a; }
+    .member-pill.selected::before { content: '\2713\00a0'; }
+    .member-pill:focus-visible { outline-color: #2a1408; }
+    .legend-dot.red { background: #cf460a; }
+    .member-row, .history-card { background: #fffaf4; }
+    .member-who { display: flex; align-items: center; gap: 9px; min-width: 0; }
+    .mascot-avatar { width: 46px; height: 35px; flex: none; }
+    .settlement-item .mascot-avatar { width: 38px; height: 29px; }
+    .member-row:not(.is-present) .mascot-avatar { filter: grayscale(1); opacity: 0.45; }
+    .mascot-scene { position: relative; width: 104px; margin: 0 auto 12px; }
+    .mascot-scene > svg { display: block; width: 100%; height: 79px; }
+    .mascot-scene.is-trio { width: 190px; }
+    .mascot-scene.is-trio > svg { height: 84px; }
+    .mascot-badge { position: absolute; right: -6px; bottom: 0; width: 34px; height: 34px; border-radius: 50%; background: #2a1408; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 16px; }
+    .swal2-popup { font-family: 'Prompt', sans-serif; border-radius: 20px !important; }
+    @media (max-width: 420px) {
+      .hero-logo { width: 46px; height: 46px; }
+      .hero-title { font-size: 1.12rem; }
+      .btn-header-icon { padding: 7px 9px; font-size: 0.78rem; }
+      .header-actions { flex-wrap: nowrap; }
+      #btn-refresh-top .btn-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    }
   </style>
 </head>
 <body>
+
+<!-- ชุดไอคอนและมาสคอตแก๊งหารสาม (ฝังในไฟล์ ใช้ได้แม้ออฟไลน์) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<g id="f-gold"><path d="M0 0L-173 -100A200 200 0 0 1 173 -100Z" fill="#FFC94D" stroke="#2A1408" stroke-width="9" stroke-linejoin="round"/>
+<circle cx="-32" cy="-138" r="11" fill="#2A1408"/><circle cx="32" cy="-138" r="11" fill="#2A1408"/>
+<path d="M-34 -112Q0 -56 34 -112Z" fill="#2A1408" stroke="#2A1408" stroke-width="6" stroke-linejoin="round"/><ellipse cx="-70" cy="-114" rx="15" ry="9" fill="#FF7A45"/><ellipse cx="70" cy="-114" rx="15" ry="9" fill="#FF7A45"/>
+<circle cx="-83" cy="-186" r="27" fill="#5A2A12" stroke="#2A1408" stroke-width="10"/><circle cx="-42" cy="-202" r="27" fill="#5A2A12" stroke="#2A1408" stroke-width="10"/><circle cx="0" cy="-208" r="27" fill="#5A2A12" stroke="#2A1408" stroke-width="10"/><circle cx="42" cy="-202" r="27" fill="#5A2A12" stroke="#2A1408" stroke-width="10"/><circle cx="83" cy="-186" r="27" fill="#5A2A12" stroke="#2A1408" stroke-width="10"/><circle cx="-22" cy="-230" r="27" fill="#5A2A12" stroke="#2A1408" stroke-width="10"/><circle cx="22" cy="-230" r="27" fill="#5A2A12" stroke="#2A1408" stroke-width="10"/><circle cx="-83" cy="-186" r="23" fill="#5A2A12"/><circle cx="-42" cy="-202" r="23" fill="#5A2A12"/><circle cx="0" cy="-208" r="23" fill="#5A2A12"/><circle cx="42" cy="-202" r="23" fill="#5A2A12"/><circle cx="83" cy="-186" r="23" fill="#5A2A12"/><circle cx="-22" cy="-230" r="23" fill="#5A2A12"/><circle cx="22" cy="-230" r="23" fill="#5A2A12"/></g>
+<g id="f-white"><path d="M0 0L-173 -100A200 200 0 0 1 173 -100Z" fill="#FFFFFF" stroke="#2A1408" stroke-width="9" stroke-linejoin="round"/>
+<circle cx="-34" cy="-134" r="10" fill="#2A1408"/><path d="M20 -130Q34 -148 48 -130" fill="none" stroke="#2A1408" stroke-width="9" stroke-linecap="round"/>
+<circle cx="0" cy="-90" r="15" fill="#2A1408"/><ellipse cx="-70" cy="-100" rx="15" ry="9" fill="#FF9A6B"/><ellipse cx="70" cy="-100" rx="15" ry="9" fill="#FF9A6B"/>
+<g fill="none" stroke="#2A1408" stroke-width="8" stroke-linecap="round"><circle cx="-34" cy="-135" r="28"/><circle cx="34" cy="-135" r="28"/><path d="M-6 -138Q0 -146 6 -138M-62 -140L-104 -152M62 -140L104 -152"/></g>
+<path d="M-112 -166Q-80 -228 -8 -212Q64 -236 112 -166Q70 -190 24 -182Q0 -206 -18 -186Q-60 -162 -112 -166Z" fill="#2A1408" stroke="#2A1408" stroke-width="8" stroke-linejoin="round"/></g>
+<g id="f-teal"><path d="M0 0L-173 -100A200 200 0 0 1 173 -100Z" fill="#6FD6C6" stroke="#2A1408" stroke-width="9" stroke-linejoin="round"/>
+<path d="M-48 -130Q-32 -154 -16 -130M16 -130Q32 -154 48 -130" fill="none" stroke="#2A1408" stroke-width="9" stroke-linecap="round"/>
+<path d="M-32 -108Q0 -74 32 -108" fill="none" stroke="#2A1408" stroke-width="9" stroke-linecap="round"/><ellipse cx="-70" cy="-106" rx="15" ry="9" fill="#FF7A45"/><ellipse cx="70" cy="-106" rx="15" ry="9" fill="#FF7A45"/>
+<path d="M-84 -180Q-80 -250 0 -252Q80 -250 84 -180Q0 -208 -84 -180Z" fill="#FF6B57" stroke="#2A1408" stroke-width="9" stroke-linejoin="round"/>
+<path d="M46 -196Q112 -212 138 -174Q100 -180 80 -181Z" fill="#FF6B57" stroke="#2A1408" stroke-width="9" stroke-linejoin="round"/>
+<circle cx="0" cy="-252" r="10" fill="#FFFFFF" stroke="#2A1408" stroke-width="6"/></g>
+</defs>
+<symbol id="k-head" viewBox="0 0 200 200">
+<g transform="translate(0 -5)"><path d="M100 100L36 63A74 74 0 0 1 164 63Z" fill="#FFC94D" stroke="#2A1408" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="85" cy="55" r="6" fill="#2A1408"/><circle cx="115" cy="55" r="6" fill="#2A1408"/><path d="M85 66Q100 90 115 66Z" fill="#2A1408"/></g>
+<g transform="translate(5 3)"><path d="M100 100L164 63A74 74 0 0 1 100 174Z" fill="#6FD6C6" stroke="#2A1408" stroke-width="6" stroke-linejoin="round"/>
+<path d="M118 112Q124 103 130 112M140 106Q146 97 152 106" fill="none" stroke="#2A1408" stroke-width="5" stroke-linecap="round"/><path d="M125 126Q141 137 151 118" fill="none" stroke="#2A1408" stroke-width="5" stroke-linecap="round"/></g>
+<g transform="translate(-5 3)"><path d="M100 100L100 174A74 74 0 0 1 36 63Z" fill="#FFFFFF" stroke="#2A1408" stroke-width="6" stroke-linejoin="round"/>
+<circle cx="55" cy="108" r="6" fill="#2A1408"/><path d="M74 110Q80 101 86 110" fill="none" stroke="#2A1408" stroke-width="5" stroke-linecap="round"/><circle cx="73" cy="130" r="9" fill="#2A1408"/></g>
+</symbol>
+<symbol id="m-gold" viewBox="-185 -270 370 280"><use href="#f-gold"/></symbol>
+<symbol id="m-white" viewBox="-185 -270 370 280"><use href="#f-white"/></symbol>
+<symbol id="m-teal" viewBox="-185 -270 370 280"><use href="#f-teal"/></symbol>
+<symbol id="m-trio" viewBox="-16 0 632 264"><use href="#f-white" transform="translate(132 258) rotate(-9) scale(0.78)"/><use href="#f-teal" transform="translate(468 258) rotate(9) scale(0.78)"/><use href="#f-gold" transform="translate(300 250) scale(0.95)"/></symbol>
+<symbol id="i-lock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></g></symbol>
+<symbol id="i-unlock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 7.6-1.8"/></g></symbol>
+<symbol id="i-refresh" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12a7 7 0 1 1-2.2-5.1L19 9M19 4.5V9h-4.5"/></g></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9M10 19v-5h4v5"/></g></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.3-3.6 2.5-5.5 5.5-5.5s5.2 1.9 5.5 5.5M15.5 5.7a3.1 3.1 0 0 1 0 5.7M17.3 14c1.9.7 3 2.4 3.2 5"/></g></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.5"/><path d="M5.5 19.5c.4-3.9 2.9-6 6.5-6s6.1 2.1 6.5 6"/></g></symbol>
+<symbol id="i-receipt" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4l2 1.5L10 4l2 1.5L14 4l2 1.5L18 4v16l-2-1.5L14 20l-2-1.5L10 20l-2-1.5L6 20zM9.5 10h5M9.5 14h5"/></g></symbol>
+<symbol id="i-edit" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 19.5l1-4L16 5a2.1 2.1 0 0 1 3 3L8.5 18.5zM14 7l3 3"/></g></symbol>
+<symbol id="i-transfer" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8.5h15M15.5 5l3.5 3.5L15.5 12M20 15.5H5M8.5 12 5 15.5 8.5 19"/></g></symbol>
+<symbol id="i-pool" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6.5" rx="7" ry="2.7"/><path d="M5 6.5v5.5c0 1.5 3.1 2.7 7 2.7s7-1.2 7-2.7V6.5M5 12v5.3C5 18.8 8.1 20 12 20s7-1.2 7-2.7V12"/></g></symbol>
+<symbol id="i-wallet" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8V5.5a1 1 0 0 0-1.2-1L6 6.2A2.3 2.3 0 0 0 4 8.5V17a2.5 2.5 0 0 0 2.5 2.5h11A2.5 2.5 0 0 0 20 17v-6.5A2.5 2.5 0 0 0 17.5 8H6M16 13.7h.01"/></g></symbol>
+<symbol id="i-glass" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1.3 12H7.3zM6.5 12.5h11M12 8l1.5-5H16"/></g></symbol>
+<symbol id="i-mug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9h9v11H6zM15 11.5h2.5a1.5 1.5 0 0 1 1.5 1.5v2.5a1.5 1.5 0 0 1-1.5 1.5H15M9 12.5v4M12 12.5v4M6 9a2.3 2.3 0 0 1 1.5-4 3 3 0 0 1 5.3-.4A2.4 2.4 0 0 1 15 9"/></g></symbol>
+<symbol id="i-food" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.5 11.5h17a8.5 8.5 0 0 1-5 7.5h-7a8.5 8.5 0 0 1-5-7.5zM9 8c-1.2-1.3 1.2-2.2 0-3.8M13.5 8c-1.2-1.3 1.2-2.2 0-3.8"/></g></symbol>
+<symbol id="i-ice" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5l7.5 4.2v8.6L12 20.5l-7.5-4.2V7.7zM4.5 7.7 12 12l7.5-4.3M12 12v8.5"/></g></symbol>
+<symbol id="i-calendar" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></g></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5s6.5-5.7 6.5-10.5a6.5 6.5 0 0 0-13 0c0 4.8 6.5 10.5 6.5 10.5z"/><circle cx="12" cy="10" r="2.3"/></g></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 7.5V12l3 2"/></g></symbol>
+<symbol id="i-trash" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 7h15M9 7V4.5h6V7M6.5 7l.8 13h9.4l.8-13M10 11v5M14 11v5"/></g></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></g></symbol>
+<symbol id="i-flag" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 21V4M6 5h11.5l-2.5 4 2.5 4H6"/></g></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 20h15M7 16.5v-4M12 16.5v-10M17 16.5v-7"/></g></symbol>
+<symbol id="i-eye" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></g></symbol>
+<symbol id="i-plug" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3.5V8M15 3.5V8M6.5 8h11v3.5a5.5 5.5 0 0 1-11 0zM12 17v3.5"/></g></symbol>
+<symbol id="i-warn" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4.5 21 19.5H3zM12 10v4M12 16.8h.01"/></g></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h11l3 3v11H5zM8.5 5v4.5h6V5M8 19v-5.5h8V19"/></g></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></g></symbol>
+</svg>
 
 <div class="loading-overlay" id="loading-overlay">
   <div class="spinner-border text-danger" role="status"></div>
@@ -1257,19 +1380,20 @@
 
 <div class="app-container">
   <div class="hero-header">
-    <div>
-      <h1 class="hero-title">🍻 Hang-Out Mode &amp; หารบิลเพื่อน</h1>
-      <p class="hero-subtitle">เปิดหลายรอบ เก็บกองกลาง ลงรอบบิล สรุปยอดอัตโนมัติ</p>
+    <svg class="hero-logo" viewBox="14 14 172 172" aria-hidden="true"><use href="#k-head" width="200" height="200"/></svg>
+    <div class="hero-text">
+      <h1 class="hero-title">Hang-Out Mode</h1>
+      <p class="hero-subtitle">นัดเดียว หารจบ</p>
     </div>
     <div class="header-actions">
-      <button type="button" class="btn-header-icon" id="btn-secretary-toggle">🔐 เลขา</button>
-      <button type="button" class="btn-header-icon" id="btn-refresh-top">🔄 รีเฟรช</button>
+      <button type="button" class="btn-header-icon" id="btn-secretary-toggle"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>&nbsp;เลขา</button>
+      <button type="button" class="btn-header-icon" id="btn-refresh-top"><svg class="ico" aria-hidden="true"><use href="#i-refresh"/></svg>&nbsp;<span class="btn-label">รีเฟรช</span></button>
     </div>
   </div>
 
   <!-- แจ้งเตือนเฉพาะกรณีเปิดบน GitHub Pages แต่ยังไม่ได้ตั้งค่า GAS_WEB_APP_URL -->
   <div class="config-banner d-none" id="config-banner">
-    <div class="fw-semibold mb-1">⚙️ ยังไม่ได้เชื่อมต่อ Google Apps Script API</div>
+    <div class="fw-semibold mb-1"><svg class="ico" aria-hidden="true"><use href="#i-plug"/></svg>&nbsp;ยังไม่ได้เชื่อมต่อ Google Apps Script API</div>
     <div class="mb-2">วางลิงก์ Web App <code>/exec</code> ที่ Deploy แล้ว (สิทธิ์: Anyone) ด้านล่าง หรือใส่ในตัวแปร <code>GAS_WEB_APP_URL</code> ในไฟล์นี้ก่อนอัปโหลดขึ้น GitHub</div>
     <div class="input-group input-group-sm">
       <input type="url" class="form-control" id="api-url-input" placeholder="https://script.google.com/macros/s/.../exec">
@@ -1280,23 +1404,23 @@
   <!-- View 1: หน้ารวมรอบบิล (Sessions Home) -->
   <div id="sessions-home-view">
     <div class="secretary-banner d-none" id="home-secretary-banner">
-      <span>🔓 <strong>โหมดเลขา</strong> — สร้างรอบใหม่หรือแตะเลือกรอบเพื่อจัดการสมาชิกและลงบิล</span>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg>&nbsp;<strong>โหมดเลขา</strong> — สร้างรอบใหม่หรือแตะเลือกรอบเพื่อจัดการสมาชิกและลงบิล</span>
     </div>
 
     <button type="button" class="btn btn-brand home-create-cta d-none" id="btn-create-session">+ สร้างรอบบิลใหม่</button>
 
     <div class="home-viewer-note" id="home-viewer-note">
-      👀 แตะเลือกรอบบิลที่ต้องการดูรายละเอียด · เฉพาะเลขาที่สร้าง/แก้ไขได้
+      <svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>&nbsp;แตะเลือกรอบบิลที่ต้องการดูรายละเอียด · เฉพาะเลขาที่สร้าง/แก้ไขได้
     </div>
 
     <div class="home-intro-bar">
-      <h2 class="home-heading">🏠 รอบบิลทั้งหมด</h2>
+      <h2 class="home-heading"><svg class="ico" aria-hidden="true"><use href="#i-home"/></svg>&nbsp;รอบบิลทั้งหมด</h2>
       <span class="badge rounded-pill text-bg-light border" id="home-session-count-badge">0 รอบ</span>
     </div>
 
     <div id="session-cards-container" class="session-cards-list">
       <div class="card-custom locked-card">
-        <div class="locked-icon">🍻</div>
+        <div class="mascot-scene is-trio"><svg aria-hidden="true"><use href="#m-trio"/></svg></div>
         <h5 class="fw-bold mb-2">ยังไม่มีรอบบิลในระบบ</h5>
         <p class="text-muted small mb-0">รอเลขาสร้างรอบบิลแรกเพื่อเริ่มเช็กชื่อและลงบิลคืนนี้</p>
       </div>
@@ -1319,25 +1443,25 @@
 
     <!-- แจ้งเตือนเมื่อรอบนี้ปิดบิลแล้ว -->
     <div class="closed-session-banner d-none" id="closed-session-banner">
-      <span>🔒 <strong>รอบนี้ปิดบิลแล้ว</strong> — ดูยอดและประวัติย้อนหลังได้ (งดแก้ไข)</span>
-      <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3 d-none" id="btn-reopen-banner">🔓 เปิดใหม่</button>
+      <span><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>&nbsp;<strong>รอบนี้ปิดบิลแล้ว</strong> — ดูยอดและประวัติย้อนหลังได้ (งดแก้ไข)</span>
+      <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3 d-none" id="btn-reopen-banner"><svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg>&nbsp;เปิดใหม่</button>
     </div>
 
     <!-- เมนูหลัก 3 แท็บ -->
     <ul class="nav nav-pills main-tabs" id="main-tabs" role="tablist">
       <li class="nav-item" role="presentation">
         <button class="nav-link active" id="tab-btn-members" data-bs-toggle="pill" data-bs-target="#tab-members" type="button" role="tab">
-          <span>🍻 สมาชิก<span class="tab-label-break"> &amp; กองกลาง</span></span>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>&nbsp;สมาชิก<span class="tab-label-break"> &amp; กองกลาง</span></span>
         </button>
       </li>
       <li class="nav-item" role="presentation">
         <button class="nav-link" id="tab-btn-order" data-bs-toggle="pill" data-bs-target="#tab-order" type="button" role="tab">
-          <span>📝 เปิด<span class="tab-label-break">รอบบิล</span></span>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>&nbsp;เปิด<span class="tab-label-break">รอบบิล</span></span>
         </button>
       </li>
       <li class="nav-item" role="presentation">
         <button class="nav-link" id="tab-btn-summary" data-bs-toggle="pill" data-bs-target="#tab-summary" type="button" role="tab">
-          <span>💸 เช็กบิล<span class="tab-label-break"> &amp; ประวัติ</span></span>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-transfer"/></svg>&nbsp;เช็กบิล<span class="tab-label-break"> &amp; ประวัติ</span></span>
         </button>
       </li>
     </ul>
@@ -1362,19 +1486,19 @@
 
         <!-- แถบแจ้งสถานะโหมดดูอย่างเดียว / โหมดเลขา -->
         <div class="viewer-banner" id="members-viewer-banner">
-          <span>👀 <strong>โหมดดูอย่างเดียว</strong> — เฉพาะเลขาที่ใส่ PIN จึงจะเพิ่มชื่อ/แก้เงินกองกลางได้</span>
-          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" id="btn-unlock-from-members">🔐 ใส่ PIN เลขา</button>
+          <span><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg>&nbsp;<strong>โหมดดูอย่างเดียว</strong> — เฉพาะเลขาที่ใส่ PIN จึงจะเพิ่มชื่อ/แก้เงินกองกลางได้</span>
+          <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" id="btn-unlock-from-members"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>&nbsp;ใส่ PIN เลขา</button>
         </div>
         <div class="secretary-banner d-none" id="members-secretary-banner">
-          <span id="members-secretary-banner-text">🔓 <strong>โหมดเลขา</strong> — เพิ่มชื่อเพื่อน ตั้งเงินกองกลาง และเปิดบิลได้แล้ว</span>
+          <span id="members-secretary-banner-text"><svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg>&nbsp;<strong>โหมดเลขา</strong> — เพิ่มชื่อเพื่อน ตั้งเงินกองกลาง และเปิดบิลได้แล้ว</span>
         </div>
 
         <div class="card-custom d-none" id="secretary-add-card">
           <div class="section-title">
-            <span>➕ เพิ่มเพื่อนเข้าวงคืนนี้</span>
+            <span><svg class="ico" aria-hidden="true"><use href="#i-plus"/></svg>&nbsp;เพิ่มเพื่อนเข้าวงนี้</span>
           </div>
           <div class="equal-pool-bar">
-            <div class="small fw-semibold text-primary-emphasis mb-2">🏦 ตั้งยอดกองกลางต่อคน (จ่ายเท่ากันทุกคน)</div>
+            <div class="small fw-semibold text-primary-emphasis mb-2"><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;ตั้งยอดกองกลางต่อคน (จ่ายเท่ากันทุกคน)</div>
             <div class="input-group input-group-sm">
               <span class="input-group-text">฿</span>
               <input type="number" id="equal-pool-amount" class="form-control" placeholder="500" min="0" step="1" value="500" inputmode="decimal">
@@ -1399,11 +1523,11 @@
 
         <div class="card-custom">
           <div class="section-title">
-            <span>👥 รายชื่อเพื่อน &amp; สถานะรอบนี้</span>
+            <span><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>&nbsp;รายชื่อเพื่อน &amp; สถานะรอบนี้</span>
             <span class="badge rounded-pill text-bg-light border" id="member-count-badge">0 คน</span>
           </div>
           <div id="member-list-container">
-            <div class="empty-state">ยังไม่มีรายชื่อเพื่อน กดเพิ่มเพื่อนคนแรกด้านบนได้เลย 🍻</div>
+            <div class="empty-state"><div class="mascot-scene is-trio"><svg aria-hidden="true"><use href="#m-trio"/></svg></div>ยังไม่มีรายชื่อเพื่อน กดเพิ่มเพื่อนคนแรกด้านบนได้เลย</div>
           </div>
         </div>
       </div>
@@ -1411,37 +1535,37 @@
       <!-- แท็บ 2: เปิดรอบบิล -->
       <div class="tab-pane fade" id="tab-order" role="tabpanel">
         <div class="card-custom locked-card" id="order-locked-card">
-          <div class="locked-icon">🔒</div>
+          <div class="mascot-scene"><svg aria-hidden="true"><use href="#m-white"/></svg><span class="mascot-badge"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg></span></div>
           <h5 class="fw-bold mb-2">เฉพาะเลขาเท่านั้นที่เปิดรอบบิลได้</h5>
           <p class="text-muted small mb-3">เพื่อนในกลุ่มสามารถดูสรุปยอดและประวัติบิลได้ที่แท็บ "เช็กบิล &amp; ประวัติ" โดยไม่ต้องใส่รหัส</p>
-          <button type="button" class="btn btn-brand px-4" id="btn-unlock-from-order">🔐 ปลดล็อกโหมดเลขา</button>
+          <button type="button" class="btn btn-brand px-4" id="btn-unlock-from-order"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>&nbsp;ปลดล็อกโหมดเลขา</button>
         </div>
 
         <div class="card-custom locked-card d-none" id="order-closed-card">
-          <div class="locked-icon">🏁</div>
+          <div class="mascot-scene"><svg aria-hidden="true"><use href="#m-teal"/></svg><span class="mascot-badge"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg></span></div>
           <h5 class="fw-bold mb-2">รอบนี้ปิดบิลแล้ว</h5>
           <p class="text-muted small mb-3">ไม่สามารถเปิดรอบบิลเพิ่มได้ในรอบที่ปิดแล้ว หากต้องการแก้ไขให้กด "เปิดใหม่" ด้านบน</p>
-          <button type="button" class="btn btn-outline-dark rounded-pill px-4" id="btn-reopen-from-order">🔓 เปิดรอบใหม่</button>
+          <button type="button" class="btn btn-outline-dark rounded-pill px-4" id="btn-reopen-from-order"><svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg>&nbsp;เปิดรอบใหม่</button>
         </div>
 
         <div class="card-custom d-none" id="order-form-card">
           <div class="section-title">
-            <span>📝 เปิดรอบบิลใหม่</span>
+            <span><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>&nbsp;เปิดรอบบิลใหม่</span>
             <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary" id="order-pool-chip">กองกลางเหลือ ฿0</span>
           </div>
 
           <form id="form-save-round">
             <div class="mb-3">
               <label for="bill-desc" class="form-label">รายการ</label>
-              <input type="text" id="bill-desc" class="form-control" placeholder="เช่น เบียร์ช้าง 1 ลัง, เอ็นไก่ทอด, น้ำแข็ง" required>
+              <input type="text" id="bill-desc" class="form-control" placeholder="เช่น หมูกระทะ, กาแฟ, น้ำแข็ง" required>
             </div>
 
             <div class="mb-3">
               <label class="form-label">หมวดหมู่</label>
               <div class="category-grid" id="category-selector">
-                <button type="button" class="cat-option active" data-category="drink">🍺 เครื่องดื่ม</button>
-                <button type="button" class="cat-option" data-category="food">🍟 กับแกล้ม</button>
-                <button type="button" class="cat-option" data-category="mixer">🧊 มิกเซอร์/น้ำแข็ง</button>
+                <button type="button" class="cat-option active" data-category="drink"><svg class="ico" aria-hidden="true"><use href="#i-glass"/></svg> เครื่องดื่ม</button>
+                <button type="button" class="cat-option" data-category="food"><svg class="ico" aria-hidden="true"><use href="#i-food"/></svg> กับแกล้ม</button>
+                <button type="button" class="cat-option" data-category="mixer"><svg class="ico" aria-hidden="true"><use href="#i-ice"/></svg> มิกเซอร์/น้ำแข็ง</button>
               </div>
               <input type="hidden" id="bill-category" value="drink">
             </div>
@@ -1462,13 +1586,13 @@
             <div class="mb-3">
               <label class="form-label d-block">ใครหารรอบนี้บ้าง?</label>
               <div class="quick-select-bar">
-                <button type="button" class="btn-quick" id="btn-select-present">👥 ทุกคนที่มา</button>
-                <button type="button" class="btn-quick" id="btn-select-drinkers">🍺 เฉพาะสายดื่ม</button>
+                <button type="button" class="btn-quick" id="btn-select-present"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>&nbsp;ทุกคนที่มา</button>
+                <button type="button" class="btn-quick" id="btn-select-drinkers"><svg class="ico" aria-hidden="true"><use href="#i-mug"/></svg>&nbsp;เฉพาะสายดื่ม</button>
                 <button type="button" class="btn-quick" id="btn-select-clear">ล้างทั้งหมด</button>
               </div>
 
               <div class="legend-bar">
-                <span class="legend-chip"><span class="legend-dot red"></span> สีแดง = ร่วมหาร</span>
+                <span class="legend-chip"><span class="legend-dot red"></span> สีส้ม = ร่วมหาร</span>
                 <span class="legend-chip"><span class="legend-dot white"></span> สีขาว = ไม่ร่วมหาร</span>
               </div>
 
@@ -1482,7 +1606,7 @@
               <span class="fw-bold" id="preview-split">ยอดต่อหัว ฿0 (ปัดขึ้น)</span>
             </div>
 
-            <button type="submit" class="btn btn-brand w-100 py-2 fs-6">💾 บันทึกรอบบิล</button>
+            <button type="submit" class="btn btn-brand w-100 py-2 fs-6"><svg class="ico" aria-hidden="true"><use href="#i-save"/></svg>&nbsp;บันทึกรอบบิล</button>
           </form>
         </div>
       </div>
@@ -1492,7 +1616,7 @@
         <!-- การ์ดสถานะกองกลาง -->
         <div class="pool-status-card" id="pool-status-card">
           <div class="d-flex justify-content-between align-items-center gap-2">
-            <div class="fw-bold">🏦 สถานะเงินกองกลาง</div>
+            <div class="fw-bold"><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;สถานะเงินกองกลาง</div>
             <span class="badge rounded-pill" id="pool-status-badge">พร้อมใช้</span>
           </div>
           <div class="pool-metrics">
@@ -1516,7 +1640,7 @@
         <!-- ตารางสรุปยอดสุทธิรายบุคคล -->
         <div class="card-custom">
           <div class="section-title">
-            <span>📊 สรุปยอดสุทธิรายบุคคล</span>
+            <span><svg class="ico" aria-hidden="true"><use href="#i-chart"/></svg>&nbsp;สรุปยอดสุทธิรายบุคคล</span>
             <span class="badge rounded-pill text-bg-light border" id="summary-total-spent">รวมบิล ฿0</span>
           </div>
           <div class="table-responsive">
@@ -1541,7 +1665,7 @@
         <!-- แจกแจงใครโอนให้ใคร (เคลียร์ผ่านกองกลาง / Debt Simplification) -->
         <div class="card-custom">
           <div class="section-title">
-            <span id="settlement-title">💸 สรุปการเคลียร์เงิน</span>
+            <span id="settlement-title"><svg class="ico" aria-hidden="true"><use href="#i-transfer"/></svg>&nbsp;สรุปการเคลียร์เงิน</span>
           </div>
           <div id="settlement-container">
             <div class="empty-state py-3">ยังไม่มียอดที่ต้องเคลียร์</div>
@@ -1551,7 +1675,7 @@
         <!-- ประวัติรอบบิลทั้งหมด -->
         <div class="card-custom">
           <div class="section-title">
-            <span>🧾 ประวัติรอบบิลทั้งหมด</span>
+            <span><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg>&nbsp;ประวัติรอบบิลทั้งหมด</span>
             <span class="badge rounded-pill text-bg-light border" id="history-count-badge">0 บิล</span>
           </div>
           <div id="history-container">
@@ -1562,7 +1686,7 @@
     </div>
   </div>
 
-  <div class="footnote-bar">คำนวณยอดต่อหัวด้วยการปัดขึ้น (Math.ceil) · รองรับหลายรอบ (Multi-Session PWA)</div>
+  <div class="footnote-bar">ยอดต่อหัวปัดขึ้นเป็นบาทเต็ม</div>
 </div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
@@ -1578,15 +1702,15 @@
   const STORAGE_ACTIVE_SESSION_KEY = 'beer_party_active_session_v1';
 
   const CATEGORY_META = {
-    drink: { label: 'เครื่องดื่ม', icon: '🍺', badgeClass: 'badge-cat-drink' },
-    food: { label: 'กับแกล้ม', icon: '🍟', badgeClass: 'badge-cat-food' },
-    mixer: { label: 'มิกเซอร์/น้ำแข็ง', icon: '🧊', badgeClass: 'badge-cat-mixer' }
+    drink: { label: 'เครื่องดื่ม', icon: 'glass', badgeClass: 'badge-cat-drink' },
+    food: { label: 'กับแกล้ม', icon: 'food', badgeClass: 'badge-cat-food' },
+    mixer: { label: 'มิกเซอร์/น้ำแข็ง', icon: 'ice', badgeClass: 'badge-cat-mixer' }
   };
 
   const SESSION_STATUS_META = {
-    open: { label: 'กำลังเปิดบิล', icon: '🟢', badgeClass: 'session-status-open' },
-    settling: { label: 'กำลังเคลียร์ยอด', icon: '🟡', badgeClass: 'session-status-settling' },
-    closed: { label: 'ปิดบิลแล้ว', icon: '⚫', badgeClass: 'session-status-closed' }
+    open: { label: 'กำลังเปิดบิล', badgeClass: 'session-status-open' },
+    settling: { label: 'กำลังเคลียร์ยอด', badgeClass: 'session-status-settling' },
+    closed: { label: 'ปิดบิลแล้ว', badgeClass: 'session-status-closed' }
   };
 
   const state = {
@@ -1607,6 +1731,18 @@
     selectedCategory: 'drink',
     secretaryPin: localStorage.getItem(STORAGE_PIN_KEY) || ''
   };
+
+  /** ไอคอนจากชุดที่ฝังไว้ด้านบนของหน้า */
+  function icon(name) {
+    return '<svg class="ico" aria-hidden="true"><use href="#i-' + name + '"/></svg>';
+  }
+
+  /** มาสคอตประจำตัวเพื่อน วนตามลำดับรายชื่อ: พี่ฟู น้องแว่น เจ้าหมวก */
+  const MASCOTS = ['gold', 'white', 'teal'];
+  function avatarHtml(name) {
+    const idx = state.members.findIndex(function (m) { return m.name === name; });
+    return '<svg class="mascot-avatar" aria-hidden="true"><use href="#m-' + MASCOTS[Math.max(idx, 0) % 3] + '"/></svg>';
+  }
 
   function isSecretaryMode() {
     return Boolean(state.secretaryPin);
@@ -1711,7 +1847,7 @@
 
   async function openSecretaryPinModal() {
     const result = await Swal.fire({
-      title: '🔐 เข้าสู่โหมดเลขา',
+      title: 'เข้าสู่โหมดเลขา',
       text: 'กรอกรหัส PIN ของเลขาเพื่อสร้างรอบบิล เพิ่มเพื่อน ตั้งกองกลาง และลงบิล',
       input: 'password',
       inputAttributes: {
@@ -1724,7 +1860,7 @@
       showCancelButton: true,
       confirmButtonText: 'ปลดล็อก',
       cancelButtonText: 'ยกเลิก',
-      confirmButtonColor: '#ef4444',
+      confirmButtonColor: '#cf460a',
       inputValidator: function (value) {
         if (!value || !String(value).trim()) {
           return 'กรุณากรอกรหัส PIN';
@@ -1767,7 +1903,7 @@
         showCancelButton: true,
         confirmButtonText: 'ล็อกออก',
         cancelButtonText: 'อยู่ต่อ',
-        confirmButtonColor: '#ef4444'
+        confirmButtonColor: '#cf460a'
       });
       if (!result.isConfirmed) return;
       setSecretaryPin('');
@@ -2077,7 +2213,7 @@
       const emptyCard = document.createElement('div');
       emptyCard.className = 'card-custom locked-card';
       emptyCard.innerHTML =
-        '<div class="locked-icon">🍻</div>' +
+        '<div class="mascot-scene is-trio"><svg aria-hidden="true"><use href="#m-trio"/></svg></div>' +
         '<h5 class="fw-bold mb-2">ยังไม่มีรอบบิลในระบบ</h5>' +
         '<p class="text-muted small mb-3">' +
         (unlocked
@@ -2086,7 +2222,7 @@
         '</p>' +
         (unlocked
           ? '<button type="button" class="btn btn-brand px-4" id="btn-empty-create-first">+ สร้างรอบบิลแรก</button>'
-          : '<button type="button" class="btn btn-outline-primary rounded-pill px-4" id="btn-empty-unlock">🔐 เข้าสู่โหมดเลขา</button>');
+          : '<button type="button" class="btn btn-outline-primary rounded-pill px-4" id="btn-empty-unlock"><svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>&nbsp;เข้าสู่โหมดเลขา</button>');
 
       const btnCreate = emptyCard.querySelector('#btn-empty-create-first');
       if (btnCreate) btnCreate.addEventListener('click', openCreateSessionModal);
@@ -2101,8 +2237,8 @@
       const sMeta = SESSION_STATUS_META[s.status] || SESSION_STATUS_META.open;
       const cleanDate = formatThaiDate(s.dateLabel);
       const metaParts = [];
-      if (cleanDate) metaParts.push('📅 ' + escapeHtml(cleanDate));
-      if (s.venue) metaParts.push('📍 ' + escapeHtml(s.venue));
+      if (cleanDate) metaParts.push('<svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>&nbsp;' + escapeHtml(cleanDate));
+      if (s.venue) metaParts.push('<svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>&nbsp;' + escapeHtml(s.venue));
 
       const card = document.createElement('button');
       card.type = 'button';
@@ -2110,13 +2246,13 @@
       card.innerHTML =
         '<div class="session-card-header">' +
         '<div class="session-card-title">' + escapeHtml(s.title || s.sessionId) + '</div>' +
-        '<span class="session-status-badge ' + sMeta.badgeClass + '">' + sMeta.icon + ' ' + sMeta.label + '</span>' +
+        '<span class="session-status-badge ' + sMeta.badgeClass + '">' + '<span class="status-dot"></span>' + sMeta.label + '</span>' +
         '</div>' +
         (metaParts.length > 0 ? '<div class="session-card-meta">' + metaParts.join(' · ') + '</div>' : '') +
         '<div class="session-card-footer">' +
         '<div class="session-card-stats">' +
-        '<span class="session-stat-pill">👥 ' + (Number(s.memberCount) || 0) + ' คน</span>' +
-        '<span class="session-stat-pill">🧾 ' + (Number(s.roundCount) || 0) + ' บิล</span>' +
+        '<span class="session-stat-pill"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>&nbsp;' + (Number(s.memberCount) || 0) + ' คน</span>' +
+        '<span class="session-stat-pill"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg>&nbsp;' + (Number(s.roundCount) || 0) + ' บิล</span>' +
         '<span class="session-stat-pill spent">รวม ' + formatMoney(s.totalSpent || 0) + '</span>' +
         '</div>' +
         '<span class="session-open-cue">เปิดดูรอบนี้ ›</span>' +
@@ -2140,13 +2276,13 @@
     document.getElementById('session-active-title-text').textContent = active.title || active.sessionId;
     const statusBadge = document.getElementById('session-active-status-badge');
     statusBadge.className = 'session-status-badge ' + statusMeta.badgeClass;
-    statusBadge.textContent = statusMeta.icon + ' ' + statusMeta.label;
+    statusBadge.innerHTML = '<span class="status-dot"></span>' + statusMeta.label;
 
     const metaParts = [];
-    if (cleanDate) metaParts.push('📅 ' + escapeHtml(cleanDate));
-    if (active.venue) metaParts.push('📍 ' + escapeHtml(active.venue));
-    metaParts.push('👥 ' + (Number(active.memberCount) || 0) + ' คน');
-    metaParts.push('🧾 ' + (Number(active.roundCount) || 0) + ' บิล');
+    if (cleanDate) metaParts.push('<svg class="ico" aria-hidden="true"><use href="#i-calendar"/></svg>&nbsp;' + escapeHtml(cleanDate));
+    if (active.venue) metaParts.push('<svg class="ico" aria-hidden="true"><use href="#i-pin"/></svg>&nbsp;' + escapeHtml(active.venue));
+    metaParts.push('<svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>&nbsp;' + (Number(active.memberCount) || 0) + ' คน');
+    metaParts.push('<svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg>&nbsp;' + (Number(active.roundCount) || 0) + ' บิล');
     if ((Number(active.carryoverAmount) || 0) > 0) {
       metaParts.push('↪ ยกยอด ' + formatMoney(active.carryoverAmount));
     }
@@ -2160,13 +2296,13 @@
       secActions.classList.remove('d-none');
       let btns = '';
       if (active.status === 'open') {
-        btns += '<button type="button" class="btn btn-outline-warning text-dark btn-session-action" data-status-target="settling">🟡 เริ่มเคลียร์ยอด</button>';
-        btns += '<button type="button" class="btn btn-outline-secondary btn-session-action" data-status-target="closed">🏁 ปิดบิล</button>';
+        btns += '<button type="button" class="btn btn-outline-warning text-dark btn-session-action" data-status-target="settling"><svg class="ico" aria-hidden="true"><use href="#i-transfer"/></svg>&nbsp;เริ่มเคลียร์ยอด</button>';
+        btns += '<button type="button" class="btn btn-outline-secondary btn-session-action" data-status-target="closed"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>&nbsp;ปิดบิล</button>';
       } else if (active.status === 'settling') {
-        btns += '<button type="button" class="btn btn-outline-success btn-session-action" data-status-target="open">🟢 เปิดแก้ไขใหม่</button>';
-        btns += '<button type="button" class="btn btn-outline-secondary btn-session-action" data-status-target="closed">🏁 ปิดบิล</button>';
+        btns += '<button type="button" class="btn btn-outline-success btn-session-action" data-status-target="open"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>&nbsp;เปิดแก้ไขใหม่</button>';
+        btns += '<button type="button" class="btn btn-outline-secondary btn-session-action" data-status-target="closed"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>&nbsp;ปิดบิล</button>';
       } else {
-        btns += '<button type="button" class="btn btn-outline-success btn-session-action" data-status-target="open">🔓 เปิดรอบใหม่</button>';
+        btns += '<button type="button" class="btn btn-outline-success btn-session-action" data-status-target="open"><svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg>&nbsp;เปิดรอบใหม่</button>';
       }
       secActions.innerHTML = btns;
       secActions.querySelectorAll('[data-status-target]').forEach(function (btn) {
@@ -2187,16 +2323,16 @@
     const editable = canEditSession();
 
     const toggleBtn = document.getElementById('btn-secretary-toggle');
-    toggleBtn.textContent = unlocked ? '🔓 โหมดเลขา' : '🔐 เลขา';
+    toggleBtn.innerHTML = icon(unlocked ? 'unlock' : 'lock') + (unlocked ? ' โหมดเลขา' : ' เลขา');
     toggleBtn.classList.toggle('is-secretary', unlocked);
 
     document.getElementById('members-viewer-banner').classList.toggle('d-none', unlocked);
     document.getElementById('members-secretary-banner').classList.toggle('d-none', !unlocked);
     const secBannerText = document.getElementById('members-secretary-banner-text');
     if (closed) {
-      secBannerText.innerHTML = '🔒 <strong>โหมดเลขา (รอบปิดแล้ว)</strong> — กด "เปิดใหม่" หากต้องการแก้ไขรายชื่อหรือเงินกองกลาง';
+      secBannerText.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-lock"/></svg>&nbsp;<strong>โหมดเลขา (รอบปิดแล้ว)</strong> — กด "เปิดใหม่" หากต้องการแก้ไขรายชื่อหรือเงินกองกลาง';
     } else {
-      secBannerText.innerHTML = '🔓 <strong>โหมดเลขา</strong> — เพิ่มชื่อเพื่อน ตั้งเงินกองกลาง และเปิดบิลได้แล้ว';
+      secBannerText.innerHTML = '<svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg>&nbsp;<strong>โหมดเลขา</strong> — เพิ่มชื่อเพื่อน ตั้งเงินกองกลาง และเปิดบิลได้แล้ว';
     }
     document.getElementById('secretary-add-card').classList.toggle('d-none', !editable);
 
@@ -2239,8 +2375,8 @@
     const container = document.getElementById('member-list-container');
     if (members.length === 0) {
       container.innerHTML = canEditSession()
-        ? '<div class="empty-state">ยังไม่มีรายชื่อเพื่อน กดเพิ่มเพื่อนคนแรกด้านบนได้เลย 🍻</div>'
-        : '<div class="empty-state">รอเลขาเพิ่มรายชื่อเพื่อนเข้าวงรอบนี้ 🍻</div>';
+        ? '<div class="empty-state"><div class="mascot-scene is-trio"><svg aria-hidden="true"><use href="#m-trio"/></svg></div>ยังไม่มีรายชื่อเพื่อน กดเพิ่มเพื่อนคนแรกด้านบนได้เลย</div>'
+        : '<div class="empty-state"><div class="mascot-scene is-trio"><svg aria-hidden="true"><use href="#m-trio"/></svg></div>รอเลขาเพิ่มรายชื่อเพื่อนเข้าวงรอบนี้</div>';
       return;
     }
 
@@ -2258,13 +2394,17 @@
       const nameEl = document.createElement('div');
       nameEl.className = 'member-name';
       nameEl.textContent = m.name;
-      header.appendChild(nameEl);
+      const who = document.createElement('div');
+      who.className = 'member-who';
+      who.innerHTML = avatarHtml(m.name);
+      who.appendChild(nameEl);
+      header.appendChild(who);
 
       if (canEdit) {
         const btnRemove = document.createElement('button');
         btnRemove.type = 'button';
         btnRemove.className = 'btn btn-remove-member';
-        btnRemove.textContent = '🗑️ ลบ';
+        btnRemove.innerHTML = icon('trash') + ' ลบ';
         btnRemove.setAttribute('aria-label', 'ลบ ' + m.name + ' ออกจากรอบนี้');
         btnRemove.addEventListener('click', function () {
           handleRemoveMember(m.name);
@@ -2287,7 +2427,7 @@
         const btnPresent = document.createElement('button');
         btnPresent.type = 'button';
         btnPresent.className = 'btn-toggle-status' + (flags.present ? ' present-on' : '');
-        btnPresent.textContent = flags.present ? '✅ มาแล้ว' : '⏳ ยังไม่มา';
+        btnPresent.innerHTML = flags.present ? icon('check') + ' มาแล้ว' : icon('clock') + ' ยังไม่มา';
         btnPresent.addEventListener('click', function () {
           handleUpdateMemberFlags(m.name, !flags.present, flags.drinker);
         });
@@ -2295,7 +2435,7 @@
         const btnDrinker = document.createElement('button');
         btnDrinker.type = 'button';
         btnDrinker.className = 'btn-toggle-status' + (flags.drinker ? ' drinker-on' : '');
-        btnDrinker.textContent = flags.drinker ? '🍺 สายดื่ม' : '🥤 ไม่ดื่ม';
+        btnDrinker.innerHTML = flags.drinker ? icon('mug') + ' สายดื่ม' : icon('glass') + ' ไม่ดื่ม';
         btnDrinker.addEventListener('click', function () {
           handleUpdateMemberFlags(m.name, flags.present, !flags.drinker);
         });
@@ -2364,7 +2504,7 @@
     if (poolRemaining > 0) {
       const optPool = document.createElement('option');
       optPool.value = POOL_PAYER_NAME;
-      optPool.textContent = '🏦 เงินกองกลาง (คงเหลือ ' + formatMoney(poolRemaining) + ')';
+      optPool.textContent = 'เงินกองกลาง (คงเหลือ ' + formatMoney(poolRemaining) + ')';
       payerSelect.appendChild(optPool);
       poolHint.classList.add('d-none');
     } else {
@@ -2462,7 +2602,7 @@
 
     const roundingSurplus = Number(summary.roundingSurplus) || 0;
     if (roundingSurplus > 0.005) {
-      creditors.push({ name: 'เศษปัดขึ้นกองกลาง (Math.ceil)', amount: roundingSurplus, isPool: true });
+      creditors.push({ name: 'เศษปัดขึ้นกองกลาง', amount: roundingSurplus, isPool: true });
     }
 
     const workDebtors = debtors
@@ -2541,7 +2681,7 @@
       poolBadge.className = 'badge rounded-pill text-bg-danger';
       poolBadge.textContent = 'กองกลางไม่พอ';
       noteEl.className = 'small mt-2 mb-0 text-danger fw-medium';
-      noteEl.textContent = '⚠️ ใช้กองกลางเกินไป ' + formatMoney(Math.abs(pool.remaining)) + ' กรุณาเคลียร์ยอดเพิ่มตามตารางด้านล่าง';
+      noteEl.innerHTML = icon('warn') + ' ใช้กองกลางเกินไป ' + formatMoney(Math.abs(pool.remaining)) + ' กรุณาเคลียร์ยอดเพิ่มตามตารางด้านล่าง';
     } else if (pool.remaining === 0 && pool.total === 0) {
       poolCard.classList.remove('is-negative');
       remEl.className = 'pool-metric-val text-muted';
@@ -2596,7 +2736,7 @@
     const surplus = Number(summary.roundingSurplus) || 0;
     if (surplus > 0.005) {
       roundingNote.style.display = 'block';
-      roundingNote.textContent = '* หมายเหตุ: ยอดรวมที่ต้องหารมากกว่าบิลจริง ' + formatMoney(surplus) + ' เนื่องจากปัดเศษขึ้นทุกบิลด้วย Math.ceil()';
+      roundingNote.textContent = '* หมายเหตุ: ยอดรวมที่ต้องหารมากกว่าบิลจริง ' + formatMoney(surplus) + ' เนื่องจากปัดเศษขึ้นทุกบิล';
     } else {
       roundingNote.style.display = 'none';
     }
@@ -2607,7 +2747,7 @@
     const hasPool = (Number(pool.total) || 0) > 0 || (Number(pool.used) || 0) > 0;
 
     if (hasPool) {
-      settlementTitle.textContent = '💸 สรุปการเคลียร์เงิน (ผ่านกองกลาง / เลขา)';
+      settlementTitle.innerHTML = icon('transfer') + ' สรุปการเคลียร์เงิน (ผ่านกองกลาง / เลขา)';
       const payList = [];
       const recList = [];
       let totalCollect = 0;
@@ -2631,20 +2771,20 @@
       const walletFinal = Math.round(((Number(pool.remaining) || 0) + totalCollect - totalRefund) * 100) / 100;
 
       if (payList.length === 0 && recList.length === 0 && carryover <= 0) {
-        settlementContainer.innerHTML = '<div class="empty-state py-3">เคลียร์ครบทุกยอดแล้ว ไม่มีใครค้างจ่าย 🎉</div>';
+        settlementContainer.innerHTML = '<div class="empty-state py-3"><div class="mascot-scene is-trio"><svg aria-hidden="true"><use href="#m-trio"/></svg></div>เคลียร์ครบทุกยอดแล้ว ไม่มีใครค้างจ่าย</div>';
       } else {
-        let html = '<div class="small text-muted mb-3">เคลียร์กับ <strong>🏦 กองกลาง (เลขา)</strong> คนเดียว — แต่ละคนโอนหรือรับคืนเพียง <strong>1 สลิปจบ</strong> ไม่ต้องโอนข้ามกันไปมา</div>';
+        let html = '<div class="small text-muted mb-3">เคลียร์กับ <strong><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;กองกลาง (เลขา)</strong> คนเดียว — แต่ละคนโอนหรือรับคืนเพียง <strong>1 สลิปจบ</strong> ไม่ต้องโอนข้ามกันไปมา</div>';
 
         if (payList.length > 0) {
           html += '<div class="small fw-semibold text-danger mb-2">ฝั่งต้องโอนเพิ่ม (' + payList.length + ' คน)</div>';
           payList.forEach(function (p) {
             html += '<div class="settlement-item pay">' +
               '<div class="d-flex justify-content-between align-items-center gap-2">' +
-              '<span class="fw-semibold">' + escapeHtml(p.name) + '</span>' +
+              '<span class="fw-semibold member-who">' + avatarHtml(p.name) + escapeHtml(p.name) + '</span>' +
               '<span class="net-badge-inline neg">ต้องโอนเพิ่ม ' + formatMoney(p.amount) + '</span>' +
               '</div>' +
               '<div class="settlement-detail">' +
-              '<div class="settlement-line">→ โอนเข้า <strong>🏦 กองกลาง (เลขา)</strong> จำนวน <strong>' + formatMoney(p.amount) + '</strong></div>' +
+              '<div class="settlement-line">→ โอนเข้า <strong><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;กองกลาง (เลขา)</strong> จำนวน <strong>' + formatMoney(p.amount) + '</strong></div>' +
               '</div>' +
               '</div>';
           });
@@ -2655,11 +2795,11 @@
           recList.forEach(function (r) {
             html += '<div class="settlement-item receive">' +
               '<div class="d-flex justify-content-between align-items-center gap-2">' +
-              '<span class="fw-semibold">' + escapeHtml(r.name) + '</span>' +
+              '<span class="fw-semibold member-who">' + avatarHtml(r.name) + escapeHtml(r.name) + '</span>' +
               '<span class="net-badge-inline pos">ได้รับคืน ' + formatMoney(r.amount) + '</span>' +
               '</div>' +
               '<div class="settlement-detail">' +
-              '<div class="settlement-line">← รับคืนจาก <strong>🏦 กองกลาง (เลขา)</strong> จำนวน <strong>' + formatMoney(r.amount) + '</strong></div>' +
+              '<div class="settlement-line">← รับคืนจาก <strong><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;กองกลาง (เลขา)</strong> จำนวน <strong>' + formatMoney(r.amount) + '</strong></div>' +
               '</div>' +
               '</div>';
           });
@@ -2669,13 +2809,13 @@
         if (walletFinal > 0.005) {
           finalNote = carryover > 0
             ? 'ประกอบด้วยเงินยกยอด ' + formatMoney(carryover) + ' + เศษปัดขึ้น ' + formatMoney(surplus) + ' (เก็บทบวงหน้าได้)'
-            : 'เศษปัดขึ้นจาก Math.ceil เก็บเป็นเงินทอน/ทิปร้าน/ทบวงหน้า';
+            : 'เศษปัดขึ้น เก็บเป็นเงินทอน/ทิปร้าน/ทบวงหน้า';
         } else if (walletFinal < -0.005) {
           finalNote = 'ยอดคงเหลือติดลบ กรุณาตรวจสอบรายการบิล';
         }
 
         html += '<div class="secretary-wallet-box">' +
-          '<div class="fw-bold text-primary-emphasis mb-2">👛 สรุปกระเป๋าเงินกองกลาง (เลขา)</div>' +
+          '<div class="fw-bold text-primary-emphasis mb-2"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>&nbsp;สรุปกระเป๋าเงินกองกลาง (เลขา)</div>' +
           (carryover > 0
             ? '<div class="wallet-row"><span>(รวมเงินยกยอดจากรอบก่อน)</span><span class="text-primary fw-medium">' + formatMoney(carryover) + '</span></div>'
             : '') +
@@ -2689,7 +2829,7 @@
         settlementContainer.innerHTML = html;
       }
     } else {
-      settlementTitle.textContent = '💸 สรุปการเคลียร์เงิน (โอนน้อยครั้งสุด)';
+      settlementTitle.innerHTML = icon('transfer') + ' สรุปการเคลียร์เงิน (โอนน้อยครั้งสุด)';
       const transfers = computeSettlements(summary);
       const payMap = {};
       const receiveMap = {};
@@ -2709,7 +2849,7 @@
       const receivers = Object.keys(receiveMap);
 
       if (payers.length === 0 && receivers.length === 0) {
-        settlementContainer.innerHTML = '<div class="empty-state py-3">เคลียร์ครบทุกยอดแล้ว ไม่มีใครค้างจ่าย 🎉</div>';
+        settlementContainer.innerHTML = '<div class="empty-state py-3"><div class="mascot-scene is-trio"><svg aria-hidden="true"><use href="#m-trio"/></svg></div>เคลียร์ครบทุกยอดแล้ว ไม่มีใครค้างจ่าย</div>';
       } else {
         let html = '';
 
@@ -2720,12 +2860,12 @@
             const totalPay = items.reduce(function (acc, t) { return acc + t.amount; }, 0);
             html += '<div class="settlement-item pay">' +
               '<div class="d-flex justify-content-between align-items-center gap-2">' +
-              '<span class="fw-semibold">' + escapeHtml(name) + '</span>' +
+              '<span class="fw-semibold member-who">' + avatarHtml(name) + escapeHtml(name) + '</span>' +
               '<span class="net-badge-inline neg">ต้องโอนเพิ่ม ' + formatMoney(totalPay) + '</span>' +
               '</div>' +
               '<div class="settlement-detail">' +
               items.map(function (t) {
-                const targetLabel = t.toIsPool ? '🏦 ' + t.to : '<strong>' + escapeHtml(t.to) + '</strong>';
+                const targetLabel = t.toIsPool ? icon('pool') + ' ' + t.to : '<strong>' + escapeHtml(t.to) + '</strong>';
                 return '<div class="settlement-line">→ โอนให้ ' + targetLabel + ' จำนวน <strong>' + formatMoney(t.amount) + '</strong></div>';
               }).join('') +
               '</div>' +
@@ -2740,12 +2880,12 @@
             const totalRec = items.reduce(function (acc, t) { return acc + t.amount; }, 0);
             html += '<div class="settlement-item receive">' +
               '<div class="d-flex justify-content-between align-items-center gap-2">' +
-              '<span class="fw-semibold">' + escapeHtml(name) + '</span>' +
+              '<span class="fw-semibold member-who">' + avatarHtml(name) + escapeHtml(name) + '</span>' +
               '<span class="net-badge-inline pos">ได้รับคืน ' + formatMoney(totalRec) + '</span>' +
               '</div>' +
               '<div class="settlement-detail">' +
               items.map(function (t) {
-                const srcLabel = t.fromIsPool ? '🏦 ' + t.from : '<strong>' + escapeHtml(t.from) + '</strong>';
+                const srcLabel = t.fromIsPool ? icon('pool') + ' ' + t.from : '<strong>' + escapeHtml(t.from) + '</strong>';
                 return '<div class="settlement-line">← รับจาก ' + srcLabel + ' จำนวน <strong>' + formatMoney(t.amount) + '</strong></div>';
               }).join('') +
               '</div>' +
@@ -2764,15 +2904,15 @@
     const historyContainer = document.getElementById('history-container');
 
     if (history.length === 0) {
-      historyContainer.innerHTML = '<div class="empty-state py-3">ยังไม่มีรายการบิลรอบนี้ เปิดบิลแรกที่แท็บ "เปิดรอบบิล" ได้เลย 🍻</div>';
+      historyContainer.innerHTML = '<div class="empty-state py-3"><div class="mascot-scene"><svg aria-hidden="true"><use href="#m-gold"/></svg><span class="mascot-badge"><svg class="ico" aria-hidden="true"><use href="#i-receipt"/></svg></span></div>ยังไม่มีรายการบิลรอบนี้ เปิดบิลแรกที่แท็บ "เปิดรอบบิล" ได้เลย</div>';
     } else {
       historyContainer.innerHTML = '';
       history.forEach(function (h) {
         const cat = CATEGORY_META[h.category] || CATEGORY_META.drink;
         const isPoolPayer = h.payer === POOL_PAYER_NAME;
         const payerBadge = isPoolPayer
-          ? '<span class="badge rounded-pill badge-payer-pool">🏦 จ่ายจากกองกลาง</span>'
-          : '<span class="badge rounded-pill badge-payer-person">👤 ' + escapeHtml(h.payer || '-') + ' สำรอง</span>';
+          ? '<span class="badge rounded-pill badge-payer-pool"><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;จ่ายจากกองกลาง</span>'
+          : '<span class="badge rounded-pill badge-payer-person"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>&nbsp;' + escapeHtml(h.payer || '-') + ' สำรอง</span>';
         const participantsList = Array.isArray(h.participants) ? h.participants : [];
         const pCount = Number(h.participantsCount) || participantsList.length;
         const roundId = h.roundId || h.id || '';
@@ -2787,17 +2927,17 @@
           '<div>' +
           '<div class="history-title">' + escapeHtml(h.description) + '</div>' +
           '<div class="mt-1 d-flex flex-wrap gap-1 align-items-center">' +
-          '<span class="badge rounded-pill ' + cat.badgeClass + '">' + cat.icon + ' ' + cat.label + '</span>' +
+          '<span class="badge rounded-pill ' + cat.badgeClass + '">' + icon(cat.icon) + ' ' + cat.label + '</span>' +
           payerBadge +
           '</div>' +
           '</div>' +
           '<div class="history-right">' +
           '<div class="history-amount">' + formatMoney(h.totalAmount) + '</div>' +
-          (canDelete && roundId ? '<button type="button" class="btn-delete-round" data-round-id="' + escapeHtml(roundId) + '">🗑️ ลบ</button>' : '') +
+          (canDelete && roundId ? '<button type="button" class="btn-delete-round" data-round-id="' + escapeHtml(roundId) + '"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>&nbsp;ลบ</button>' : '') +
           '</div>' +
           '</div>' +
           '<div class="history-meta">' +
-          '<span>🕒 ' + escapeHtml(timeLabel) + '</span>' +
+          '<span><svg class="ico" aria-hidden="true"><use href="#i-clock"/></svg>&nbsp;' + escapeHtml(timeLabel) + '</span>' +
           '<span>·</span>' +
           '<span>หาร ' + pCount + ' คน</span>' +
           '<span>·</span>' +
@@ -2824,7 +2964,7 @@
 
     const suggestedPool = getActiveDefaultPool();
     const result = await Swal.fire({
-      title: '➕ สร้างรอบสังสรรค์ใหม่',
+      title: 'สร้างรอบสังสรรค์ใหม่',
       html:
         '<div class="swal-session-form">' +
         '<label class="form-label" for="swal-ses-title">ชื่อรอบ <span class="text-danger">*</span></label>' +
@@ -2842,7 +2982,7 @@
       showCancelButton: true,
       confirmButtonText: 'สร้างรอบใหม่',
       cancelButtonText: 'ยกเลิก',
-      confirmButtonColor: '#ef4444',
+      confirmButtonColor: '#cf460a',
       focusConfirm: false,
       preConfirm: function () {
         const title = document.getElementById('swal-ses-title').value.trim();
@@ -2892,7 +3032,7 @@
       Swal.fire({
         icon: 'success',
         title: 'สร้างรอบใหม่สำเร็จ!',
-        text: res.message || ('พร้อมเริ่มรอบ "' + result.value.title + '" แล้ว 🍻'),
+        text: res.message || ('พร้อมเริ่มรอบ "' + result.value.title + '" แล้ว'),
         timer: 1500,
         showConfirmButton: false
       });
@@ -2922,7 +3062,7 @@
       showCancelButton: true,
       confirmButtonText: 'ยืนยัน',
       cancelButtonText: 'ยกเลิก',
-      confirmButtonColor: '#ef4444'
+      confirmButtonColor: '#cf460a'
     });
     if (!confirm.isConfirmed) return;
 
@@ -3084,7 +3224,7 @@
       showCancelButton: true,
       confirmButtonText: 'ยืนยัน',
       cancelButtonText: 'ยกเลิก',
-      confirmButtonColor: '#ef4444'
+      confirmButtonColor: '#cf460a'
     });
     if (!confirm.isConfirmed) return;
 
@@ -3205,9 +3345,9 @@
 
       applyBootstrapData(res.data);
 
+      setLoading(false);
       await Swal.fire({
-        icon: 'success',
-        title: 'ลงบิลเรียบร้อย! 🍻',
+        title: '<div class="mascot-scene is-trio"><svg aria-hidden="true"><use href="#m-trio"/></svg></div>ลงบิลเรียบร้อย!',
         text: res.message || 'บันทึกข้อมูลสำเร็จแล้ว',
         timer: 1500,
         showConfirmButton: false
