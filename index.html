@@ -592,8 +592,8 @@
 
     .member-row {
       border: 1px solid var(--border-soft);
-      border-radius: 14px;
-      padding: 12px;
+      border-radius: 15px;
+      padding: 13px 14px;
       margin-bottom: 10px;
       background: #fafaf9;
       transition: background 0.2s ease, border-color 0.2s ease;
@@ -608,39 +608,42 @@
       margin-bottom: 0;
     }
 
-    .member-top {
+    .member-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
+      margin-bottom: 10px;
     }
 
-    .member-top.no-mb {
+    .member-header.no-mb {
       margin-bottom: 0;
     }
 
     .member-name {
       font-weight: 600;
-      font-size: 0.98rem;
+      font-size: 1rem;
       color: var(--text-main);
+      min-width: 0;
+      word-break: break-word;
     }
 
-    .toggle-group {
+    .member-toggles {
       display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
     }
 
     .btn-toggle-status {
-      font-size: 0.78rem;
+      flex: 1;
+      font-size: 0.8rem;
       font-weight: 500;
       border-radius: 999px;
-      padding: 5px 11px;
+      padding: 6px 12px;
       border: 1px solid #d6d3d1;
       background: #ffffff;
       color: #6b7280;
+      text-align: center;
       transition: all 0.15s ease;
     }
 
@@ -659,61 +662,83 @@
     .pool-edit-row {
       display: flex;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 6px 8px;
+      flex-wrap: nowrap;
+      gap: 8px;
     }
 
     .pool-edit-label {
-      font-size: 0.78rem;
+      font-size: 0.8rem;
       color: var(--text-muted);
       white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .pool-input-wrap {
-      min-width: 108px;
-      max-width: 150px;
       flex: 1;
+      min-width: 0;
+      max-width: none;
     }
 
     .pool-input-wrap .input-group-text {
+      height: 36px;
       border-radius: 10px 0 0 10px;
       background: #f5f5f4;
       font-size: 0.85rem;
       border-color: #d6d3d1;
-      padding: 5px 8px;
+      padding: 0 9px;
     }
 
     .pool-input-wrap .form-control {
+      height: 36px;
       min-width: 0;
       border-radius: 0 10px 10px 0;
-      padding: 5px 8px;
-      font-size: 0.88rem;
+      padding: 0 10px;
+      font-size: 0.92rem;
+      font-weight: 500;
       text-align: right;
     }
 
     .btn-save-pool {
+      height: 36px;
       border-radius: 10px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      padding: 6px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0 14px;
       white-space: nowrap;
+      flex-shrink: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .btn-remove-member {
-      border-radius: 10px;
-      font-size: 0.78rem;
+      height: 30px;
+      border-radius: 999px;
+      font-size: 0.74rem;
       font-weight: 500;
-      padding: 6px 10px;
+      padding: 0 10px;
       white-space: nowrap;
-      margin-left: auto;
+      flex-shrink: 0;
       border: 1px solid #fecaca;
       background: #fef2f2;
       color: #b91c1c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
     }
 
     .btn-remove-member:hover {
       background: #fee2e2;
       color: #991b1b;
+    }
+
+    #form-add-member .form-control,
+    #form-add-member .btn-brand {
+      height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
     }
 
     .category-grid {
@@ -2167,18 +2192,38 @@
       const row = document.createElement('div');
       row.className = 'member-row' + (flags.present ? ' is-present' : '');
 
-      const top = document.createElement('div');
-      top.className = 'member-top' + (canEdit ? '' : ' no-mb');
+      // Row 1: Name + Remove (secretary) / Pool badge (viewer)
+      const header = document.createElement('div');
+      header.className = 'member-header' + (canEdit ? '' : ' no-mb');
 
       const nameEl = document.createElement('div');
       nameEl.className = 'member-name';
       nameEl.textContent = m.name;
-
-      top.appendChild(nameEl);
+      header.appendChild(nameEl);
 
       if (canEdit) {
+        const btnRemove = document.createElement('button');
+        btnRemove.type = 'button';
+        btnRemove.className = 'btn btn-remove-member';
+        btnRemove.textContent = '🗑️ ลบ';
+        btnRemove.setAttribute('aria-label', 'ลบ ' + m.name + ' ออกจากรอบนี้');
+        btnRemove.addEventListener('click', function () {
+          handleRemoveMember(m.name);
+        });
+        header.appendChild(btnRemove);
+      } else {
+        const poolBadge = document.createElement('span');
+        poolBadge.className = 'pool-readonly-badge';
+        poolBadge.textContent = 'กองกลาง ' + formatMoney(m.initialPool);
+        header.appendChild(poolBadge);
+      }
+
+      row.appendChild(header);
+
+      if (canEdit) {
+        // Row 2: Status toggles side-by-side
         const toggles = document.createElement('div');
-        toggles.className = 'toggle-group';
+        toggles.className = 'member-toggles';
 
         const btnPresent = document.createElement('button');
         btnPresent.type = 'button';
@@ -2198,23 +2243,15 @@
 
         toggles.appendChild(btnPresent);
         toggles.appendChild(btnDrinker);
-        top.appendChild(toggles);
-      } else {
-        const poolBadge = document.createElement('span');
-        poolBadge.className = 'pool-readonly-badge';
-        poolBadge.textContent = 'กองกลาง ' + formatMoney(m.initialPool);
-        top.appendChild(poolBadge);
-      }
+        row.appendChild(toggles);
 
-      row.appendChild(top);
-
-      if (canEdit) {
+        // Row 3: Pool input + Save (single never-wrapping row)
         const poolRow = document.createElement('div');
         poolRow.className = 'pool-edit-row';
 
         const poolLabel = document.createElement('span');
         poolLabel.className = 'pool-edit-label';
-        poolLabel.textContent = 'เงินกองกลาง:';
+        poolLabel.textContent = 'กองกลาง';
 
         const inputGroup = document.createElement('div');
         inputGroup.className = 'input-group input-group-sm pool-input-wrap';
@@ -2241,19 +2278,9 @@
           handleUpdatePool(m.name, inputPool.value);
         });
 
-        const btnRemove = document.createElement('button');
-        btnRemove.type = 'button';
-        btnRemove.className = 'btn btn-remove-member';
-        btnRemove.textContent = '− ลบ';
-        btnRemove.setAttribute('aria-label', 'ลบ ' + m.name + ' ออกจากรอบนี้');
-        btnRemove.addEventListener('click', function () {
-          handleRemoveMember(m.name);
-        });
-
         poolRow.appendChild(poolLabel);
         poolRow.appendChild(inputGroup);
         poolRow.appendChild(btnSavePool);
-        poolRow.appendChild(btnRemove);
         row.appendChild(poolRow);
       }
 
