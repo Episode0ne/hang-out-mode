@@ -1,0 +1,2342 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>วงดื่มเบียร์ &amp; หารบิลกับเพื่อน 🍻</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <style>
+    :root {
+      --brand-primary: #ef4444;
+      --brand-secondary: #f97316;
+      --brand-gradient: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+      --bg-page: #f5f3f0;
+      --card-bg: #ffffff;
+      --text-main: #1f2937;
+      --text-muted: #6b7280;
+      --border-soft: #e7e5e4;
+      --pool-bg: #eff6ff;
+      --pool-border: #bfdbfe;
+      --pool-text: #1d4ed8;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Prompt', sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+      padding: 14px 0 42px;
+      margin: 0;
+    }
+
+    .app-container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 12px;
+    }
+
+    .hero-header {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border-radius: 20px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 10px 24px rgba(239, 68, 68, 0.24);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .hero-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin: 0;
+      line-height: 1.25;
+    }
+
+    .hero-subtitle {
+      font-size: 0.8rem;
+      opacity: 0.92;
+      margin: 3px 0 0;
+      font-weight: 300;
+    }
+
+    .btn-header-icon {
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border-radius: 12px;
+      padding: 7px 11px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      white-space: nowrap;
+      transition: all 0.2s ease;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .btn-header-icon.is-secretary {
+      background: #fef3c7;
+      border-color: #fde68a;
+      color: #92400e;
+      font-weight: 600;
+    }
+
+    .btn-header-icon.is-secretary:hover {
+      background: #fde68a;
+      color: #78350f;
+    }
+
+    .viewer-banner {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      font-size: 0.83rem;
+      color: #334155;
+    }
+
+    .secretary-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      color: #92400e;
+    }
+
+    .locked-card {
+      text-align: center;
+      padding: 36px 20px;
+    }
+
+    .locked-icon {
+      font-size: 2.6rem;
+      margin-bottom: 10px;
+    }
+
+    .pool-readonly-badge {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .equal-pool-bar {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+
+    .btn-header-icon:hover {
+      background: rgba(255, 255, 255, 0.28);
+      color: #ffffff;
+    }
+
+    .nav-pills.main-tabs {
+      background: #ffffff;
+      padding: 6px;
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border-soft);
+      margin-bottom: 16px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      position: sticky;
+      top: 8px;
+      z-index: 20;
+    }
+
+    .nav-pills.main-tabs .nav-item {
+      min-width: 0;
+      display: flex;
+    }
+
+    .nav-pills.main-tabs .nav-link {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-weight: 600;
+      font-size: 0.83rem;
+      border-radius: 13px;
+      padding: 10px 8px;
+      text-align: center;
+      transition: all 0.2s ease;
+      line-height: 1.25;
+      white-space: normal;
+    }
+
+    .tab-label-break {
+      display: block;
+    }
+
+    @media (min-width: 520px) {
+      .nav-pills.main-tabs .nav-link {
+        font-size: 0.88rem;
+        padding: 11px 10px;
+      }
+
+      .tab-label-break {
+        display: inline;
+      }
+    }
+
+    .nav-pills.main-tabs .nav-link:hover {
+      background: #fff5f5;
+      color: var(--brand-primary);
+    }
+
+    .nav-pills.main-tabs .nav-link.active {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+    }
+
+    .card-custom {
+      background: var(--card-bg);
+      border: 1px solid var(--border-soft);
+      border-radius: 18px;
+      box-shadow: 0 6px 18px rgba(15, 23, 42, 0.05);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin: 0 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+
+    .stat-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .stat-value {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .stat-box.pool-box {
+      background: var(--pool-bg);
+      border-color: var(--pool-border);
+    }
+
+    .stat-box.pool-box .stat-value {
+      color: var(--pool-text);
+    }
+
+    .stat-box.pool-danger {
+      background: #fef2f2;
+      border-color: #fecaca;
+    }
+
+    .stat-box.pool-danger .stat-value {
+      color: #dc2626;
+    }
+
+    .stat-box.pool-ok {
+      background: #f0fdf4;
+      border-color: #bbf7d0;
+    }
+
+    .stat-box.pool-ok .stat-value {
+      color: #15803d;
+    }
+
+    .form-label {
+      font-size: 0.86rem;
+      font-weight: 500;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .form-control, .form-select {
+      border-radius: 12px;
+      border-color: #d6d3d1;
+      font-size: 0.94rem;
+      padding: 9px 12px;
+    }
+
+    .form-control:focus, .form-select:focus {
+      border-color: #f97316;
+      box-shadow: 0 0 0 0.2rem rgba(249, 115, 22, 0.18);
+    }
+
+    .btn-brand {
+      background: var(--brand-gradient);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      font-weight: 600;
+      padding: 10px 16px;
+      box-shadow: 0 4px 12px rgba(239, 68, 68, 0.28);
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn-brand:hover {
+      color: #ffffff;
+      opacity: 0.95;
+    }
+
+    .btn-brand:active {
+      transform: scale(0.98);
+    }
+
+    .member-row {
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fafaf9;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .member-row.is-present {
+      background: #ffffff;
+      border-color: #d6d3d1;
+    }
+
+    .member-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .member-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .member-name {
+      font-weight: 600;
+      font-size: 0.98rem;
+      color: var(--text-main);
+    }
+
+    .toggle-group {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .btn-toggle-status {
+      font-size: 0.78rem;
+      font-weight: 500;
+      border-radius: 999px;
+      padding: 5px 11px;
+      border: 1px solid #d6d3d1;
+      background: #ffffff;
+      color: #6b7280;
+      transition: all 0.15s ease;
+    }
+
+    .btn-toggle-status.present-on {
+      background: #dcfce7;
+      border-color: #86efac;
+      color: #166534;
+    }
+
+    .btn-toggle-status.drinker-on {
+      background: #ffedd5;
+      border-color: #fdba74;
+      color: #9a3412;
+    }
+
+    .pool-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pool-edit-label {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .pool-input-wrap {
+      max-width: 140px;
+      flex: 1;
+    }
+
+    .pool-input-wrap .input-group-text {
+      border-radius: 10px 0 0 10px;
+      background: #f5f5f4;
+      font-size: 0.85rem;
+      border-color: #d6d3d1;
+      padding: 5px 9px;
+    }
+
+    .pool-input-wrap .form-control {
+      border-radius: 0 10px 10px 0;
+      padding: 5px 9px;
+      font-size: 0.88rem;
+      text-align: right;
+    }
+
+    .btn-save-pool {
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 12px;
+      white-space: nowrap;
+    }
+
+    .category-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .cat-option {
+      border: 1.5px solid #e5e7eb;
+      border-radius: 12px;
+      background: #ffffff;
+      color: #374151;
+      font-size: 0.83rem;
+      font-weight: 500;
+      padding: 9px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .cat-option.active {
+      border-color: var(--brand-primary);
+      background: #fff1f2;
+      color: #be123c;
+      font-weight: 600;
+    }
+
+    .quick-select-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .btn-quick {
+      font-size: 0.78rem;
+      font-weight: 500;
+      border-radius: 999px;
+      padding: 5px 11px;
+      border: 1px solid #d6d3d1;
+      background: #ffffff;
+      color: #374151;
+    }
+
+    .btn-quick:hover {
+      background: #f5f5f4;
+    }
+
+    .member-pills-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .member-pill {
+      cursor: pointer;
+      user-select: none;
+      border: 1.5px solid #d6d3d1;
+      background: #ffffff;
+      color: #374151;
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: all 0.15s ease;
+    }
+
+    .member-pill.selected {
+      background: #ef4444;
+      border-color: #dc2626;
+      color: #ffffff;
+      box-shadow: 0 3px 8px rgba(239, 68, 68, 0.28);
+    }
+
+    .legend-bar {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.79rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .legend-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .legend-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .legend-dot.red {
+      background: #ef4444;
+    }
+
+    .legend-dot.white {
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+    }
+
+    .split-preview {
+      background: #fff7ed;
+      border: 1px dashed #fdba74;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.86rem;
+      color: #9a3412;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .pool-status-card {
+      border-radius: 18px;
+      padding: 16px;
+      margin-bottom: 14px;
+      border: 1px solid var(--pool-border);
+      background: linear-gradient(135deg, #eff6ff 0%, #f8fafc 100%);
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.08);
+    }
+
+    .pool-status-card.is-negative {
+      border-color: #fca5a5;
+      background: linear-gradient(135deg, #fef2f2 0%, #fff1f2 100%);
+      box-shadow: 0 6px 18px rgba(220, 38, 38, 0.1);
+    }
+
+    .pool-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .pool-metric-item {
+      background: rgba(255, 255, 255, 0.88);
+      border-radius: 12px;
+      padding: 9px 6px;
+      text-align: center;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+    }
+
+    .pool-metric-label {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+
+    .pool-metric-val {
+      font-size: 1rem;
+      font-weight: 700;
+      margin-top: 2px;
+    }
+
+    .form-select {
+      -webkit-appearance: none;
+      -moz-appearance: none;
+      appearance: none;
+    }
+
+    .summary-table {
+      width: 100%;
+      table-layout: auto;
+    }
+
+    .summary-table th {
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-bottom: 1px solid #e7e5e4;
+      white-space: nowrap;
+      padding: 7px 3px;
+    }
+
+    .summary-table td {
+      font-size: 0.76rem;
+      padding: 8px 3px;
+      vertical-align: middle;
+      border-bottom: 1px solid #f5f5f4;
+      white-space: nowrap;
+    }
+
+    .summary-table td.col-name {
+      white-space: normal;
+      word-break: break-word;
+      max-width: 72px;
+      line-height: 1.25;
+    }
+
+    .net-badge {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 3px 7px;
+      border-radius: 10px;
+      font-size: 0.68rem;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .net-badge .net-amt {
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .net-badge-inline {
+      display: inline-block;
+      padding: 4px 9px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .net-badge.pos, .net-badge-inline.pos {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .net-badge.neg, .net-badge-inline.neg {
+      background: #fee2e2;
+      color: #b91c1c;
+    }
+
+    .net-badge.zero, .net-badge-inline.zero {
+      background: #f3f4f6;
+      color: #4b5563;
+    }
+
+    .settlement-item {
+      border: 1px solid var(--border-soft);
+      border-radius: 13px;
+      padding: 11px 12px;
+      margin-bottom: 9px;
+      background: #ffffff;
+    }
+
+    .settlement-item.pay {
+      border-left: 4px solid #ef4444;
+    }
+
+    .settlement-item.receive {
+      border-left: 4px solid #16a34a;
+    }
+
+    .settlement-detail {
+      font-size: 0.82rem;
+      color: #4b5563;
+      margin-top: 5px;
+      padding-left: 4px;
+    }
+
+    .settlement-line {
+      margin-top: 3px;
+    }
+
+    .history-card {
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #fafaf9;
+    }
+
+    .history-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .history-title {
+      font-weight: 600;
+      font-size: 0.94rem;
+      color: var(--text-main);
+    }
+
+    .history-amount {
+      font-weight: 700;
+      font-size: 0.98rem;
+      color: #b91c1c;
+      white-space: nowrap;
+    }
+
+    .badge-cat-drink {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .badge-cat-food {
+      background: #ffedd5;
+      color: #9a3412;
+    }
+
+    .badge-cat-mixer {
+      background: #e0f2fe;
+      color: #075985;
+    }
+
+    .badge-payer-pool {
+      background: #dbeafe;
+      color: #1e40af;
+    }
+
+    .badge-payer-person {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .history-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 6px;
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .history-participants {
+      margin-top: 6px;
+      font-size: 0.79rem;
+      color: #4b5563;
+      line-height: 1.4;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 26px 12px;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    .config-banner {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.84rem;
+      margin-bottom: 14px;
+    }
+
+    .loading-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(2px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 2000;
+      flex-direction: column;
+      gap: 10px;
+      font-weight: 500;
+      color: #374151;
+    }
+
+    .loading-overlay.show {
+      display: flex;
+    }
+
+    .secretary-wallet-box {
+      background: linear-gradient(135deg, #f0fdf4 0%, #eff6ff 100%);
+      border: 1px solid #bfdbfe;
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 14px;
+      font-size: 0.83rem;
+    }
+
+    .wallet-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 0;
+      gap: 8px;
+    }
+
+    .wallet-row.total {
+      border-top: 1px dashed #93c5fd;
+      margin-top: 6px;
+      padding-top: 8px;
+      font-weight: 700;
+      color: #1e3a8a;
+      font-size: 0.9rem;
+    }
+
+    .footnote-bar {
+      text-align: center;
+      font-size: 0.74rem;
+      color: #9ca3af;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="loading-overlay" id="loading-overlay">
+  <div class="spinner-border text-danger" role="status"></div>
+  <div id="loading-text">กำลังโหลดข้อมูล...</div>
+</div>
+
+<div class="app-container">
+  <div class="hero-header">
+    <div>
+      <h1 class="hero-title">🍻 เปิดวงดื่ม &amp; หารบิลเพื่อน</h1>
+      <p class="hero-subtitle">เช็กชื่อ เก็บกองกลาง ลงรอบบิล สรุปยอดอัตโนมัติ</p>
+    </div>
+    <div class="header-actions">
+      <button type="button" class="btn-header-icon" id="btn-secretary-toggle">🔐 เลขา</button>
+      <button type="button" class="btn-header-icon" id="btn-refresh-top">🔄 รีเฟรช</button>
+    </div>
+  </div>
+
+  <!-- แจ้งเตือนเฉพาะกรณีเปิดบน GitHub Pages แต่ยังไม่ได้ตั้งค่า GAS_WEB_APP_URL -->
+  <div class="config-banner d-none" id="config-banner">
+    <div class="fw-semibold mb-1">⚙️ ยังไม่ได้เชื่อมต่อ Google Apps Script API</div>
+    <div class="mb-2">วางลิงก์ Web App <code>/exec</code> ที่ Deploy แล้ว (สิทธิ์: Anyone) ด้านล่าง หรือใส่ในตัวแปร <code>GAS_WEB_APP_URL</code> ในไฟล์นี้ก่อนอัปโหลดขึ้น GitHub</div>
+    <div class="input-group input-group-sm">
+      <input type="url" class="form-control" id="api-url-input" placeholder="https://script.google.com/macros/s/.../exec">
+      <button class="btn btn-warning fw-semibold" type="button" id="btn-save-api-url">เชื่อมต่อ</button>
+    </div>
+  </div>
+
+  <!-- เมนูหลัก 3 แท็บ -->
+  <ul class="nav nav-pills main-tabs" id="main-tabs" role="tablist">
+    <li class="nav-item" role="presentation">
+      <button class="nav-link active" id="tab-btn-members" data-bs-toggle="pill" data-bs-target="#tab-members" type="button" role="tab">
+        <span>🍻 สมาชิก<span class="tab-label-break"> &amp; กองกลาง</span></span>
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-btn-order" data-bs-toggle="pill" data-bs-target="#tab-order" type="button" role="tab">
+        <span>📝 เปิด<span class="tab-label-break">รอบบิล</span></span>
+      </button>
+    </li>
+    <li class="nav-item" role="presentation">
+      <button class="nav-link" id="tab-btn-summary" data-bs-toggle="pill" data-bs-target="#tab-summary" type="button" role="tab">
+        <span>💸 เช็กบิล<span class="tab-label-break"> &amp; ประวัติ</span></span>
+      </button>
+    </li>
+  </ul>
+
+  <div class="tab-content">
+    <!-- แท็บ 1: สมาชิก & กองกลาง -->
+    <div class="tab-pane fade show active" id="tab-members" role="tabpanel">
+      <div class="stat-grid">
+        <div class="stat-box">
+          <div class="stat-label">สมาชิกทั้งหมด</div>
+          <div class="stat-value" id="stat-total-members">0 คน</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label">มาแล้ว / สายดื่ม</div>
+          <div class="stat-value" id="stat-present-drinker">0 / 0</div>
+        </div>
+        <div class="stat-box pool-box">
+          <div class="stat-label">กองกลางตั้งต้น</div>
+          <div class="stat-value" id="stat-pool-start">฿0</div>
+        </div>
+      </div>
+
+      <!-- แถบแจ้งสถานะโหมดดูอย่างเดียว / โหมดเลขา -->
+      <div class="viewer-banner" id="members-viewer-banner">
+        <span>👀 <strong>โหมดดูอย่างเดียว</strong> — เฉพาะเลขาที่ใส่ PIN จึงจะเพิ่มชื่อ/แก้เงินกองกลางได้</span>
+        <button type="button" class="btn btn-sm btn-outline-primary rounded-pill px-3" id="btn-unlock-from-members">🔐 ใส่ PIN เลขา</button>
+      </div>
+      <div class="secretary-banner d-none" id="members-secretary-banner">
+        <span>🔓 <strong>โหมดเลขา</strong> — เพิ่มชื่อเพื่อน ตั้งเงินกองกลาง และเปิดบิลได้แล้ว</span>
+      </div>
+
+      <div class="card-custom d-none" id="secretary-add-card">
+        <div class="section-title">
+          <span>➕ เพิ่มเพื่อนเข้าวงคืนนี้</span>
+        </div>
+        <div class="equal-pool-bar">
+          <div class="small fw-semibold text-primary-emphasis mb-2">🏦 ตั้งยอดกองกลางต่อคน (จ่ายเท่ากันทุกคน)</div>
+          <div class="input-group input-group-sm">
+            <span class="input-group-text">฿</span>
+            <input type="number" id="equal-pool-amount" class="form-control" placeholder="500" min="0" step="1" value="500" inputmode="decimal">
+            <button type="button" class="btn btn-primary fw-medium" id="btn-apply-equal-pool">ตั้งเท่ากันทุกคน</button>
+          </div>
+          <div class="form-text mt-1 mb-0">ยอดนี้จะถูกเติมเป็นค่าเริ่มต้นให้อัตโนมัติตอนเพิ่มเพื่อนคนถัดไป (หากบางคนยังไม่จ่าย แก้รายคนเป็น 0 ได้)</div>
+        </div>
+        <form id="form-add-member" class="row g-2 align-items-end">
+          <div class="col-12 col-sm-6">
+            <label for="new-member-name" class="form-label">ชื่อเพื่อน</label>
+            <input type="text" id="new-member-name" class="form-control" placeholder="เช่น ต้น, แนน, โบ๊ท" required>
+          </div>
+          <div class="col-7 col-sm-3">
+            <label for="new-member-pool" class="form-label">กองกลาง (฿)</label>
+            <input type="number" id="new-member-pool" class="form-control" placeholder="500" min="0" step="1" value="500">
+          </div>
+          <div class="col-5 col-sm-3 d-grid">
+            <button type="submit" class="btn btn-brand">+ เพิ่มเพื่อน</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="card-custom">
+        <div class="section-title">
+          <span>👥 รายชื่อเพื่อน &amp; สถานะคืนนี้</span>
+          <span class="badge rounded-pill text-bg-light border" id="member-count-badge">0 คน</span>
+        </div>
+        <div id="member-list-container">
+          <div class="empty-state">ยังไม่มีรายชื่อเพื่อน กดเพิ่มเพื่อนคนแรกด้านบนได้เลย 🍻</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- แท็บ 2: เปิดรอบบิล -->
+    <div class="tab-pane fade" id="tab-order" role="tabpanel">
+      <div class="card-custom locked-card" id="order-locked-card">
+        <div class="locked-icon">🔒</div>
+        <h5 class="fw-bold mb-2">เฉพาะเลขาเท่านั้นที่เปิดรอบบิลได้</h5>
+        <p class="text-muted small mb-3">เพื่อนในกลุ่มสามารถดูสรุปยอดและประวัติบิลได้ที่แท็บ "เช็กบิล &amp; ประวัติ" โดยไม่ต้องใส่รหัส</p>
+        <button type="button" class="btn btn-brand px-4" id="btn-unlock-from-order">🔐 ปลดล็อกโหมดเลขา</button>
+      </div>
+
+      <div class="card-custom d-none" id="order-form-card">
+        <div class="section-title">
+          <span>📝 เปิดรอบบิลใหม่</span>
+          <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary" id="order-pool-chip">กองกลางเหลือ ฿0</span>
+        </div>
+
+        <form id="form-save-round">
+          <div class="mb-3">
+            <label for="bill-desc" class="form-label">รายการ</label>
+            <input type="text" id="bill-desc" class="form-control" placeholder="เช่น เบียร์ช้าง 1 ลัง, เอ็นไก่ทอด, น้ำแข็ง" required>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">หมวดหมู่</label>
+            <div class="category-grid" id="category-selector">
+              <button type="button" class="cat-option active" data-category="drink">🍺 เครื่องดื่ม</button>
+              <button type="button" class="cat-option" data-category="food">🍟 กับแกล้ม</button>
+              <button type="button" class="cat-option" data-category="mixer">🧊 มิกเซอร์/น้ำแข็ง</button>
+            </div>
+            <input type="hidden" id="bill-category" value="drink">
+          </div>
+
+          <div class="mb-3">
+            <label for="bill-amount" class="form-label">ยอดเงินรวม (บาท)</label>
+            <input type="number" id="bill-amount" class="form-control" placeholder="0" min="1" step="0.01" inputmode="decimal" required>
+          </div>
+
+          <div class="mb-3">
+            <label for="bill-payer" class="form-label">ใครสำรองจ่ายก่อน?</label>
+            <select id="bill-payer" class="form-select" required></select>
+            <div class="form-text text-danger d-none" id="pool-empty-hint">
+              เงินกองกลางไม่พอ/หมดแล้ว — เลือกชื่อเพื่อนที่สำรองจ่ายรอบนี้แทน
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label d-block">ใครหารรอบนี้บ้าง?</label>
+            <div class="quick-select-bar">
+              <button type="button" class="btn-quick" id="btn-select-present">👥 ทุกคนที่มา</button>
+              <button type="button" class="btn-quick" id="btn-select-drinkers">🍺 เฉพาะสายดื่ม</button>
+              <button type="button" class="btn-quick" id="btn-select-clear">ล้างทั้งหมด</button>
+            </div>
+
+            <div class="legend-bar">
+              <span class="legend-chip"><span class="legend-dot red"></span> สีแดง = ร่วมหาร</span>
+              <span class="legend-chip"><span class="legend-dot white"></span> สีขาว = ไม่ร่วมหาร</span>
+            </div>
+
+            <div id="order-participants-wrap" class="member-pills-wrap">
+              <div class="empty-state w-100 py-2">กรุณาเพิ่มรายชื่อเพื่อนในแท็บแรกก่อนลงบิล</div>
+            </div>
+          </div>
+
+          <div class="split-preview mb-3">
+            <span id="preview-count">เลือกคนหาร 0 คน</span>
+            <span class="fw-bold" id="preview-split">ยอดต่อหัว ฿0 (ปัดขึ้น)</span>
+          </div>
+
+          <button type="submit" class="btn btn-brand w-100 py-2 fs-6">💾 บันทึกรอบบิล</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- แท็บ 3: เช็กบิล & ประวัติ -->
+    <div class="tab-pane fade" id="tab-summary" role="tabpanel">
+      <!-- การ์ดสถานะกองกลาง -->
+      <div class="pool-status-card" id="pool-status-card">
+        <div class="d-flex justify-content-between align-items-center gap-2">
+          <div class="fw-bold">🏦 สถานะเงินกองกลาง</div>
+          <span class="badge rounded-pill" id="pool-status-badge">พร้อมใช้</span>
+        </div>
+        <div class="pool-metrics">
+          <div class="pool-metric-item">
+            <div class="pool-metric-label">กองกลางตั้งต้น</div>
+            <div class="pool-metric-val text-primary" id="summary-pool-total">฿0</div>
+          </div>
+          <div class="pool-metric-item">
+            <div class="pool-metric-label">ใช้ไปแล้ว</div>
+            <div class="pool-metric-val text-warning-emphasis" id="summary-pool-used">฿0</div>
+          </div>
+          <div class="pool-metric-item">
+            <div class="pool-metric-label">คงเหลือ</div>
+            <div class="pool-metric-val" id="summary-pool-remaining">฿0</div>
+          </div>
+        </div>
+        <div class="small mt-2 mb-0" id="pool-status-note"></div>
+      </div>
+
+      <!-- ตารางสรุปยอดสุทธิรายบุคคล -->
+      <div class="card-custom">
+        <div class="section-title">
+          <span>📊 สรุปยอดสุทธิรายบุคคล</span>
+          <span class="badge rounded-pill text-bg-light border" id="summary-total-spent">รวมบิล ฿0</span>
+        </div>
+        <div class="table-responsive">
+          <table class="table summary-table mb-0 align-middle">
+            <thead>
+              <tr>
+                <th>เพื่อน</th>
+                <th class="text-end">กองกลาง</th>
+                <th class="text-end">สำรอง</th>
+                <th class="text-end">ต้องหาร</th>
+                <th class="text-end">สุทธิ</th>
+              </tr>
+            </thead>
+            <tbody id="summary-table-body">
+              <tr><td colspan="5" class="text-center text-muted py-3">ยังไม่มีข้อมูล</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="small text-muted mt-2" id="rounding-note" style="display:none;"></div>
+      </div>
+
+      <!-- แจกแจงใครโอนให้ใคร (เคลียร์ผ่านกองกลาง / Debt Simplification) -->
+      <div class="card-custom">
+        <div class="section-title">
+          <span id="settlement-title">💸 สรุปการเคลียร์เงิน</span>
+        </div>
+        <div id="settlement-container">
+          <div class="empty-state py-3">ยังไม่มียอดที่ต้องเคลียร์</div>
+        </div>
+      </div>
+
+      <!-- ประวัติรอบบิลทั้งหมด -->
+      <div class="card-custom">
+        <div class="section-title">
+          <span>🧾 ประวัติรอบบิลทั้งหมด</span>
+          <span class="badge rounded-pill text-bg-light border" id="history-count-badge">0 บิล</span>
+        </div>
+        <div id="history-container">
+          <div class="empty-state py-3">ยังไม่มีรายการบิลคืนนี้</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="footnote-bar">คำนวณยอดต่อหัวด้วยการปัดขึ้น (Math.ceil) · สถานะมาแล้ว/สายดื่มบันทึกไว้ในเครื่องนี้</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  /**
+   * ตั้งค่า URL ของ Google Apps Script Web App (/exec) เมื่อนำไฟล์นี้ไปโฮสต์บน GitHub Pages
+   * (หากเปิดผ่าน GAS โดยตรง ระบบจะใช้ google.script.run อัตโนมัติ)
+   */
+  const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxB79M0Rgh8mDXwd-rVYL3LhSexcMCMncOA1F8Azq8FbZgCAHRS8n_tJy0IcJW4n9k/exec';
+  const POOL_PAYER_NAME = 'กองกลาง';
+  const STORAGE_STATUS_KEY = 'beer_party_member_status_v1';
+  const STORAGE_API_KEY = 'beer_party_gas_api_url_v1';
+  const STORAGE_PIN_KEY = 'beer_party_secretary_pin_v1';
+  const STORAGE_DEFAULT_POOL_KEY = 'beer_party_default_pool_v1';
+
+  const CATEGORY_META = {
+    drink: { label: 'เครื่องดื่ม', icon: '🍺', badgeClass: 'badge-cat-drink' },
+    food: { label: 'กับแกล้ม', icon: '🍟', badgeClass: 'badge-cat-food' },
+    mixer: { label: 'มิกเซอร์/น้ำแข็ง', icon: '🧊', badgeClass: 'badge-cat-mixer' }
+  };
+
+  const state = {
+    members: [],
+    summary: {
+      pool: { total: 0, used: 0, remaining: 0 },
+      totalSpent: 0,
+      totalOwed: 0,
+      roundingSurplus: 0,
+      members: []
+    },
+    history: [],
+    memberStatus: loadMemberStatus(),
+    selectedParticipants: new Set(),
+    selectedCategory: 'drink',
+    secretaryPin: localStorage.getItem(STORAGE_PIN_KEY) || '',
+    defaultPoolAmount: loadDefaultPoolAmount()
+  };
+
+  function isSecretaryMode() {
+    return Boolean(state.secretaryPin);
+  }
+
+  function loadDefaultPoolAmount() {
+    const raw = localStorage.getItem(STORAGE_DEFAULT_POOL_KEY);
+    if (raw === null || raw === '') return 500;
+    const num = parseFloat(raw);
+    return isFinite(num) && num >= 0 ? num : 500;
+  }
+
+  function saveDefaultPoolAmount(amount) {
+    const clean = isFinite(amount) && amount >= 0 ? amount : 0;
+    state.defaultPoolAmount = clean;
+    try {
+      localStorage.setItem(STORAGE_DEFAULT_POOL_KEY, String(clean));
+    } catch (_) {}
+  }
+
+  function setSecretaryPin(pin) {
+    state.secretaryPin = pin ? String(pin).trim() : '';
+    try {
+      if (state.secretaryPin) {
+        localStorage.setItem(STORAGE_PIN_KEY, state.secretaryPin);
+      } else {
+        localStorage.removeItem(STORAGE_PIN_KEY);
+      }
+    } catch (_) {}
+  }
+
+  async function openSecretaryPinModal() {
+    const result = await Swal.fire({
+      title: '🔐 เข้าสู่โหมดเลขา',
+      text: 'กรอกรหัส PIN ของเลขาเพื่อเพิ่มเพื่อน ตั้งกองกลาง และเปิดรอบบิล',
+      input: 'password',
+      inputAttributes: {
+        inputmode: 'numeric',
+        maxlength: '8',
+        autocapitalize: 'off',
+        autocorrect: 'off',
+        placeholder: 'รหัส PIN'
+      },
+      showCancelButton: true,
+      confirmButtonText: 'ปลดล็อก',
+      cancelButtonText: 'ยกเลิก',
+      confirmButtonColor: '#ef4444',
+      inputValidator: function (value) {
+        if (!value || !String(value).trim()) {
+          return 'กรุณากรอกรหัส PIN';
+        }
+      }
+    });
+
+    if (!result.isConfirmed) return;
+    const pin = String(result.value).trim();
+
+    setLoading(true, 'กำลังตรวจสอบรหัส PIN...');
+    try {
+      const res = await apiCall('verifyPin', { pin: pin });
+      setSecretaryPin(pin);
+      renderAll();
+      Swal.fire({
+        icon: 'success',
+        title: 'ปลดล็อกสำเร็จ!',
+        text: res.message || 'เข้าสู่โหมดเลขาเรียบร้อยแล้ว',
+        timer: 1300,
+        showConfirmButton: false
+      });
+    } catch (err) {
+      Swal.fire({
+        icon: 'error',
+        title: 'รหัส PIN ไม่ถูกต้อง',
+        text: err.message
+      });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleSecretaryToggle() {
+    if (isSecretaryMode()) {
+      const result = await Swal.fire({
+        title: 'ออกจากโหมดเลขา?',
+        text: 'หลังล็อกออก หน้านี้จะกลับเป็นโหมดดูอย่างเดียวจนกว่าจะใส่ PIN ใหม่',
+        icon: 'question',
+        showCancelButton: true,
+        confirmButtonText: 'ล็อกออก',
+        cancelButtonText: 'อยู่ต่อ',
+        confirmButtonColor: '#ef4444'
+      });
+      if (!result.isConfirmed) return;
+      setSecretaryPin('');
+      renderAll();
+      Swal.fire({
+        icon: 'info',
+        title: 'ล็อกออกแล้ว',
+        timer: 1100,
+        showConfirmButton: false
+      });
+      return;
+    }
+    openSecretaryPinModal();
+  }
+
+  function handlePinAuthError(err) {
+    const msg = err && err.message ? err.message : '';
+    if (msg.indexOf('รหัส PIN เลขาไม่ถูกต้อง') !== -1) {
+      setSecretaryPin('');
+      renderAll();
+    }
+  }
+
+  function isGasRuntime() {
+    return typeof google !== 'undefined' && google.script && google.script.run;
+  }
+
+  function isValidExecUrl(url) {
+    return typeof url === 'string' &&
+      url.startsWith('https://script.google.com/') &&
+      url.indexOf('YOUR_GAS_EXEC_URL_HERE') === -1;
+  }
+
+  function getApiEndpoint() {
+    const params = new URLSearchParams(window.location.search);
+    const fromQuery = params.get('api');
+    if (isValidExecUrl(fromQuery)) {
+      localStorage.setItem(STORAGE_API_KEY, fromQuery.trim());
+      return fromQuery.trim();
+    }
+    if (isValidExecUrl(GAS_WEB_APP_URL)) {
+      return GAS_WEB_APP_URL.trim();
+    }
+    const fromStorage = localStorage.getItem(STORAGE_API_KEY);
+    if (isValidExecUrl(fromStorage)) {
+      return fromStorage.trim();
+    }
+    return '';
+  }
+
+  function loadMemberStatus() {
+    try {
+      const raw = localStorage.getItem(STORAGE_STATUS_KEY);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch (_) {
+      return {};
+    }
+  }
+
+  function saveMemberStatus() {
+    try {
+      localStorage.setItem(STORAGE_STATUS_KEY, JSON.stringify(state.memberStatus));
+    } catch (_) {
+      // ignore storage errors
+    }
+  }
+
+  function getMemberMeta(name) {
+    if (!state.memberStatus[name]) {
+      state.memberStatus[name] = { present: true, drinker: true };
+    }
+    return state.memberStatus[name];
+  }
+
+  function escapeHtml(text) {
+    return String(text === null || text === undefined ? '' : text)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function formatMoney(num) {
+    const n = Number(num) || 0;
+    const abs = Math.abs(n);
+    const isWhole = Math.abs(abs - Math.round(abs)) < 0.005;
+    const formatted = isWhole
+      ? Math.round(abs).toLocaleString('en-US')
+      : abs.toLocaleString('en-US', {
+          minimumFractionDigits: 2,
+          maximumFractionDigits: 2
+        });
+    return (n < -0.005 ? '-฿' : '฿') + formatted;
+  }
+
+  function setLoading(show, text) {
+    const overlay = document.getElementById('loading-overlay');
+    const textEl = document.getElementById('loading-text');
+    if (text) textEl.textContent = text;
+    overlay.classList.toggle('show', Boolean(show));
+  }
+
+  function apiCall(action, payload) {
+    if (isGasRuntime()) {
+      return new Promise(function (resolve, reject) {
+        function handleErr(err) {
+          reject(new Error(err && err.message ? err.message : String(err)));
+        }
+
+        if (action === 'bootstrap') {
+          google.script.run
+            .withSuccessHandler(function (res) { resolve({ ok: true, data: res }); })
+            .withFailureHandler(handleErr)
+            .getAppBootstrapData();
+        } else if (action === 'verifyPin') {
+          google.script.run
+            .withSuccessHandler(function (msg) { resolve({ ok: true, message: msg }); })
+            .withFailureHandler(handleErr)
+            .verifyPin(payload);
+        } else if (action === 'addMember' || action === 'updateMemberPool' || action === 'setEqualPoolAll' || action === 'saveRound') {
+          google.script.run
+            .withSuccessHandler(function (msg) {
+              google.script.run
+                .withSuccessHandler(function (boot) { resolve({ ok: true, message: msg, data: boot }); })
+                .withFailureHandler(handleErr)
+                .getAppBootstrapData();
+            })
+            .withFailureHandler(handleErr)[action](payload);
+        } else {
+          google.script.run
+            .withSuccessHandler(function (res) { resolve({ ok: true, data: res }); })
+            .withFailureHandler(handleErr)
+            .getAppBootstrapData();
+        }
+      });
+    }
+
+    const endpoint = getApiEndpoint();
+    if (!endpoint) {
+      document.getElementById('config-banner').classList.remove('d-none');
+      return Promise.reject(new Error('กรุณาตั้งค่า Google Apps Script Web App URL (/exec) ก่อนใช้งาน'));
+    }
+
+    return fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: action, payload: payload || {} }),
+      redirect: 'follow'
+    })
+      .then(function (resp) {
+        return resp.text().then(function (text) {
+          let json;
+          try {
+            json = JSON.parse(text);
+          } catch (_) {
+            throw new Error('เซิร์ฟเวอร์ตอบกลับไม่เป็น JSON กรุณาตรวจสอบสิทธิ์ Deploy (Anyone)');
+          }
+          if (!resp.ok || !json.ok) {
+            throw new Error(json && json.error ? json.error : 'เชื่อมต่อไม่สำเร็จ');
+          }
+          return json;
+        });
+      });
+  }
+
+  function applyBootstrapData(boot) {
+    if (!boot) return;
+    state.members = Array.isArray(boot.members) ? boot.members : [];
+    state.summary = boot.summary || state.summary;
+    state.history = Array.isArray(boot.history) ? boot.history : [];
+
+    // เก็บเฉพาะรายชื่อที่ยังอยู่ในระบบไว้ใน selectedParticipants
+    const validNames = new Set(state.members.map(function (m) { return m.name; }));
+    state.selectedParticipants.forEach(function (name) {
+      if (!validNames.has(name)) state.selectedParticipants.delete(name);
+    });
+
+    // กำหนดค่าเริ่มต้นให้สมาชิกใหม่ที่มาอยู่ในระบบ
+    let statusChanged = false;
+    state.members.forEach(function (m) {
+      if (!state.memberStatus[m.name]) {
+        state.memberStatus[m.name] = { present: true, drinker: true };
+        statusChanged = true;
+      }
+    });
+    if (statusChanged) saveMemberStatus();
+
+    renderAll();
+  }
+
+  async function refreshData(showLoader) {
+    if (showLoader) setLoading(true, 'กำลังโหลดข้อมูลล่าสุด...');
+    try {
+      const res = await apiCall('bootstrap');
+      document.getElementById('config-banner').classList.add('d-none');
+      applyBootstrapData(res.data);
+    } catch (err) {
+      if (!getApiEndpoint() && !isGasRuntime()) {
+        document.getElementById('config-banner').classList.remove('d-none');
+      } else {
+        Swal.fire({
+          icon: 'error',
+          title: 'โหลดข้อมูลไม่สำเร็จ',
+          text: err.message
+        });
+      }
+    } finally {
+      if (showLoader) setLoading(false);
+    }
+  }
+
+  function renderAll() {
+    renderRoleUI();
+    renderMembersTab();
+    renderOrderTab();
+    renderSummaryTab();
+  }
+
+  function renderRoleUI() {
+    const unlocked = isSecretaryMode();
+    const toggleBtn = document.getElementById('btn-secretary-toggle');
+    toggleBtn.textContent = unlocked ? '🔓 โหมดเลขา' : '🔐 เลขา';
+    toggleBtn.classList.toggle('is-secretary', unlocked);
+
+    document.getElementById('members-viewer-banner').classList.toggle('d-none', unlocked);
+    document.getElementById('members-secretary-banner').classList.toggle('d-none', !unlocked);
+    document.getElementById('secretary-add-card').classList.toggle('d-none', !unlocked);
+
+    document.getElementById('order-locked-card').classList.toggle('d-none', unlocked);
+    document.getElementById('order-form-card').classList.toggle('d-none', !unlocked);
+
+    const equalInput = document.getElementById('equal-pool-amount');
+    if (document.activeElement !== equalInput) {
+      equalInput.value = state.defaultPoolAmount;
+    }
+    const newPoolInput = document.getElementById('new-member-pool');
+    if (document.activeElement !== newPoolInput && !document.getElementById('new-member-name').value.trim()) {
+      newPoolInput.value = state.defaultPoolAmount;
+    }
+  }
+
+  function renderMembersTab() {
+    const members = state.members;
+    let presentCount = 0;
+    let drinkerCount = 0;
+    let poolTotal = 0;
+
+    members.forEach(function (m) {
+      const meta = getMemberMeta(m.name);
+      if (meta.present) presentCount += 1;
+      if (meta.drinker) drinkerCount += 1;
+      poolTotal += Number(m.initialPool) || 0;
+    });
+
+    document.getElementById('stat-total-members').textContent = members.length + ' คน';
+    document.getElementById('stat-present-drinker').textContent = presentCount + ' / ' + drinkerCount;
+    document.getElementById('stat-pool-start').textContent = formatMoney(poolTotal);
+    document.getElementById('member-count-badge').textContent = members.length + ' คน';
+
+    const container = document.getElementById('member-list-container');
+    if (members.length === 0) {
+      container.innerHTML = isSecretaryMode()
+        ? '<div class="empty-state">ยังไม่มีรายชื่อเพื่อน กดเพิ่มเพื่อนคนแรกด้านบนได้เลย 🍻</div>'
+        : '<div class="empty-state">รอเลขาเพิ่มรายชื่อเพื่อนเข้าวงคืนนี้ 🍻</div>';
+      return;
+    }
+
+    const canEdit = isSecretaryMode();
+    container.innerHTML = '';
+    members.forEach(function (m) {
+      const meta = getMemberMeta(m.name);
+      const row = document.createElement('div');
+      row.className = 'member-row' + (meta.present ? ' is-present' : '');
+
+      const top = document.createElement('div');
+      top.className = 'member-top';
+
+      const nameEl = document.createElement('div');
+      nameEl.className = 'member-name';
+      nameEl.textContent = m.name;
+
+      top.appendChild(nameEl);
+
+      if (canEdit) {
+        const toggles = document.createElement('div');
+        toggles.className = 'toggle-group';
+
+        const btnPresent = document.createElement('button');
+        btnPresent.type = 'button';
+        btnPresent.className = 'btn-toggle-status' + (meta.present ? ' present-on' : '');
+        btnPresent.textContent = meta.present ? '✅ มาแล้ว' : '⏳ ยังไม่มา';
+        btnPresent.addEventListener('click', function () {
+          const cur = getMemberMeta(m.name);
+          cur.present = !cur.present;
+          saveMemberStatus();
+          renderMembersTab();
+          renderOrderTab();
+        });
+
+        const btnDrinker = document.createElement('button');
+        btnDrinker.type = 'button';
+        btnDrinker.className = 'btn-toggle-status' + (meta.drinker ? ' drinker-on' : '');
+        btnDrinker.textContent = meta.drinker ? '🍺 สายดื่ม' : '🥤 ไม่ดื่ม';
+        btnDrinker.addEventListener('click', function () {
+          const cur = getMemberMeta(m.name);
+          cur.drinker = !cur.drinker;
+          saveMemberStatus();
+          renderMembersTab();
+          renderOrderTab();
+        });
+
+        toggles.appendChild(btnPresent);
+        toggles.appendChild(btnDrinker);
+        top.appendChild(toggles);
+      } else {
+        const poolBadge = document.createElement('span');
+        poolBadge.className = 'pool-readonly-badge';
+        poolBadge.textContent = 'กองกลาง ' + formatMoney(m.initialPool);
+        top.appendChild(poolBadge);
+      }
+
+      row.appendChild(top);
+
+      if (canEdit) {
+        const poolRow = document.createElement('div');
+        poolRow.className = 'pool-edit-row';
+
+        const poolLabel = document.createElement('span');
+        poolLabel.className = 'pool-edit-label';
+        poolLabel.textContent = 'เงินกองกลาง:';
+
+        const inputGroup = document.createElement('div');
+        inputGroup.className = 'input-group input-group-sm pool-input-wrap';
+        const bahtSpan = document.createElement('span');
+        bahtSpan.className = 'input-group-text';
+        bahtSpan.textContent = '฿';
+
+        const inputPool = document.createElement('input');
+        inputPool.type = 'number';
+        inputPool.className = 'form-control';
+        inputPool.min = '0';
+        inputPool.step = '1';
+        inputPool.value = Number(m.initialPool) || 0;
+        inputPool.inputMode = 'decimal';
+
+        inputGroup.appendChild(bahtSpan);
+        inputGroup.appendChild(inputPool);
+
+        const btnSavePool = document.createElement('button');
+        btnSavePool.type = 'button';
+        btnSavePool.className = 'btn btn-outline-primary btn-save-pool';
+        btnSavePool.textContent = 'บันทึก';
+        btnSavePool.addEventListener('click', function () {
+          handleUpdatePool(m.name, inputPool.value);
+        });
+
+        poolRow.appendChild(poolLabel);
+        poolRow.appendChild(inputGroup);
+        poolRow.appendChild(btnSavePool);
+        row.appendChild(poolRow);
+      }
+
+      container.appendChild(row);
+    });
+  }
+
+  function renderOrderTab() {
+    const poolRemaining = Number(state.summary && state.summary.pool ? state.summary.pool.remaining : 0) || 0;
+    const poolChip = document.getElementById('order-pool-chip');
+    poolChip.textContent = 'กองกลางเหลือ ' + formatMoney(poolRemaining);
+    poolChip.className = poolRemaining > 0
+      ? 'badge rounded-pill text-bg-primary bg-opacity-10 text-primary'
+      : 'badge rounded-pill text-bg-danger bg-opacity-10 text-danger';
+
+    const payerSelect = document.getElementById('bill-payer');
+    const prevValue = payerSelect.value;
+    payerSelect.innerHTML = '';
+
+    const poolHint = document.getElementById('pool-empty-hint');
+    if (poolRemaining > 0) {
+      const optPool = document.createElement('option');
+      optPool.value = POOL_PAYER_NAME;
+      optPool.textContent = '🏦 เงินกองกลาง (คงเหลือ ' + formatMoney(poolRemaining) + ')';
+      payerSelect.appendChild(optPool);
+      poolHint.classList.add('d-none');
+    } else {
+      poolHint.classList.remove('d-none');
+    }
+
+    if (state.members.length === 0 && poolRemaining <= 0) {
+      const optEmpty = document.createElement('option');
+      optEmpty.value = '';
+      optEmpty.textContent = '-- กรุณาเพิ่มสมาชิกก่อน --';
+      payerSelect.appendChild(optEmpty);
+    } else {
+      state.members.forEach(function (m) {
+        const opt = document.createElement('option');
+        opt.value = m.name;
+        opt.textContent = m.name;
+        payerSelect.appendChild(opt);
+      });
+    }
+
+    // คงค่าเดิมที่เลือกไว้ถ้ายังมีอยู่ใน dropdown
+    const hasPrev = Array.prototype.some.call(payerSelect.options, function (o) { return o.value === prevValue; });
+    if (hasPrev && prevValue) {
+      payerSelect.value = prevValue;
+    }
+
+    const wrap = document.getElementById('order-participants-wrap');
+    if (state.members.length === 0) {
+      wrap.innerHTML = '<div class="empty-state w-100 py-2">กรุณาเพิ่มรายชื่อเพื่อนในแท็บแรกก่อนลงบิล</div>';
+      updateSplitPreview();
+      return;
+    }
+
+    wrap.innerHTML = '';
+    state.members.forEach(function (m) {
+      const meta = getMemberMeta(m.name);
+      const pill = document.createElement('div');
+      const isSelected = state.selectedParticipants.has(m.name);
+      pill.className = 'member-pill' + (isSelected ? ' selected' : '');
+      const statusHint = !meta.present ? ' (ยังไม่มา)' : (!meta.drinker ? ' (ไม่ดื่ม)' : '');
+      pill.textContent = m.name + statusHint;
+      pill.addEventListener('click', function () {
+        if (state.selectedParticipants.has(m.name)) {
+          state.selectedParticipants.delete(m.name);
+        } else {
+          state.selectedParticipants.add(m.name);
+        }
+        pill.classList.toggle('selected');
+        updateSplitPreview();
+      });
+      wrap.appendChild(pill);
+    });
+
+    updateSplitPreview();
+  }
+
+  function updateSplitPreview() {
+    const count = state.selectedParticipants.size;
+    const total = parseFloat(document.getElementById('bill-amount').value) || 0;
+    const perHead = count > 0 && total > 0 ? Math.ceil(total / count) : 0;
+
+    document.getElementById('preview-count').textContent = 'เลือกคนหาร ' + count + ' คน';
+    document.getElementById('preview-split').textContent = 'ยอดต่อหัว ' + formatMoney(perHead) + ' (ปัดขึ้น)';
+  }
+
+  /**
+   * คำนวณ Debt Simplification พร้อมรวมสถานะเงินกองกลาง
+   */
+  function computeSettlements(summary) {
+    const poolRemaining = Number(summary.pool && summary.pool.remaining) || 0;
+    const members = Array.isArray(summary.members) ? summary.members : [];
+
+    const debtors = [];
+    const creditors = [];
+
+    members.forEach(function (m) {
+      const net = Number(m.net) || 0;
+      if (net < -0.005) {
+        debtors.push({ name: m.name, amount: Math.abs(net), isPool: false });
+      } else if (net > 0.005) {
+        creditors.push({ name: m.name, amount: net, isPool: false });
+      }
+    });
+
+    // หากมีเงินกองกลางเหลือ ให้ถือเป็นแหล่งจ่ายคืนให้เจ้าหนี้ก่อน
+    if (poolRemaining > 0.005) {
+      debtors.push({ name: 'เงินกองกลางคงเหลือ', amount: poolRemaining, isPool: true });
+    } else if (poolRemaining < -0.005) {
+      // หากใช้กองกลางเกิน ให้ถือว่าต้องโอนชดเชยเข้ากองกลาง
+      creditors.push({ name: 'ชดเชยยอดกองกลางติดลบ', amount: Math.abs(poolRemaining), isPool: true });
+    }
+
+    // รวมเศษปัดขึ้นจาก Math.ceil() เข้าฝั่งรับเพื่อให้ยอดโอนของทุกคนตรงกับตารางสุทธิ 100%
+    const roundingSurplus = Number(summary.roundingSurplus) || 0;
+    if (roundingSurplus > 0.005) {
+      creditors.push({ name: 'เศษปัดขึ้นกองกลาง (Math.ceil)', amount: roundingSurplus, isPool: true });
+    }
+
+    const workDebtors = debtors
+      .map(function (d) { return { name: d.name, remaining: d.amount, isPool: d.isPool }; })
+      .sort(function (a, b) {
+        // ให้กองกลางคืนก่อน (ถ้ามี) เพื่อลดการโอนข้ามระหว่างเพื่อน หรือจับคู่จากยอดมากไปน้อย
+        if (a.isPool !== b.isPool) return a.isPool ? -1 : 1;
+        return b.remaining - a.remaining;
+      });
+
+    const workCreditors = creditors
+      .map(function (c) { return { name: c.name, remaining: c.amount, isPool: c.isPool }; })
+      .sort(function (a, b) {
+        if (a.isPool !== b.isPool) return a.isPool ? 1 : -1;
+        return b.remaining - a.remaining;
+      });
+
+    const transfers = [];
+    let i = 0;
+    let j = 0;
+
+    while (i < workDebtors.length && j < workCreditors.length) {
+      const d = workDebtors[i];
+      const c = workCreditors[j];
+      const amt = Math.min(d.remaining, c.remaining);
+
+      if (amt > 0.005) {
+        transfers.push({
+          from: d.name,
+          fromIsPool: d.isPool,
+          to: c.name,
+          toIsPool: c.isPool,
+          amount: Math.round(amt * 100) / 100
+        });
+      }
+
+      d.remaining -= amt;
+      c.remaining -= amt;
+      if (d.remaining <= 0.005) i += 1;
+      if (c.remaining <= 0.005) j += 1;
+    }
+
+    return transfers;
+  }
+
+  function renderSummaryTab() {
+    const summary = state.summary || { pool: { total: 0, used: 0, remaining: 0 }, totalSpent: 0, roundingSurplus: 0, members: [] };
+    const pool = summary.pool || { total: 0, used: 0, remaining: 0 };
+
+    const poolCard = document.getElementById('pool-status-card');
+    const poolBadge = document.getElementById('pool-status-badge');
+    const remEl = document.getElementById('summary-pool-remaining');
+    const noteEl = document.getElementById('pool-status-note');
+
+    document.getElementById('summary-pool-total').textContent = formatMoney(pool.total);
+    document.getElementById('summary-pool-used').textContent = formatMoney(pool.used);
+    remEl.textContent = formatMoney(pool.remaining);
+
+    if (pool.remaining < 0) {
+      poolCard.classList.add('is-negative');
+      remEl.className = 'pool-metric-val text-danger';
+      poolBadge.className = 'badge rounded-pill text-bg-danger';
+      poolBadge.textContent = 'กองกลางไม่พอ';
+      noteEl.className = 'small mt-2 mb-0 text-danger fw-medium';
+      noteEl.textContent = '⚠️ ใช้กองกลางเกินไป ' + formatMoney(Math.abs(pool.remaining)) + ' กรุณาเคลียร์ยอดเพิ่มตามตารางด้านล่าง';
+    } else if (pool.remaining === 0 && pool.total === 0) {
+      poolCard.classList.remove('is-negative');
+      remEl.className = 'pool-metric-val text-muted';
+      poolBadge.className = 'badge rounded-pill text-bg-secondary';
+      poolBadge.textContent = 'ยังไม่ตั้งกองกลาง';
+      noteEl.className = 'small mt-2 mb-0 text-muted';
+      noteEl.textContent = 'ยังไม่ได้เก็บเงินกองกลาง สามารถเพิ่มได้ที่แท็บแรก';
+    } else if (pool.remaining === 0) {
+      poolCard.classList.remove('is-negative');
+      remEl.className = 'pool-metric-val text-dark';
+      poolBadge.className = 'badge rounded-pill text-bg-secondary';
+      poolBadge.textContent = 'ใช้ครบพอดี';
+      noteEl.className = 'small mt-2 mb-0 text-muted';
+      noteEl.textContent = 'ใช้เงินกองกลางหมดพอดีแล้ว';
+    } else {
+      poolCard.classList.remove('is-negative');
+      remEl.className = 'pool-metric-val text-success';
+      poolBadge.className = 'badge rounded-pill text-bg-success';
+      poolBadge.textContent = 'คงเหลือพร้อมใช้';
+      noteEl.className = 'small mt-2 mb-0 text-success-emphasis';
+      noteEl.textContent = 'ยังมีเงินกองกลางเหลือ ' + formatMoney(pool.remaining) + ' ใช้จ่ายรอบถัดไปหรือคืนเพื่อนตอนปิดวงได้';
+    }
+
+    document.getElementById('summary-total-spent').textContent = 'รวมบิล ' + formatMoney(summary.totalSpent || 0);
+
+    // ตารางสรุปยอดสุทธิรายบุคคล
+    const tbody = document.getElementById('summary-table-body');
+    const memberSummaries = Array.isArray(summary.members) ? summary.members : [];
+    if (memberSummaries.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">ยังไม่มีรายชื่อเพื่อน</td></tr>';
+    } else {
+      tbody.innerHTML = memberSummaries.map(function (m) {
+        const net = Number(m.net) || 0;
+        let badgeHtml = '<span class="net-badge zero"><span>พอดี</span><span class="net-amt">฿0</span></span>';
+        if (net > 0.005) {
+          badgeHtml = '<span class="net-badge pos"><span>ได้รับคืน</span><span class="net-amt">' + formatMoney(net) + '</span></span>';
+        } else if (net < -0.005) {
+          badgeHtml = '<span class="net-badge neg"><span>ต้องโอนเพิ่ม</span><span class="net-amt">' + formatMoney(Math.abs(net)) + '</span></span>';
+        }
+
+        return '<tr>' +
+          '<td class="fw-medium col-name">' + escapeHtml(m.name) + '</td>' +
+          '<td class="text-end">' + formatMoney(m.initialPool) + '</td>' +
+          '<td class="text-end">' + formatMoney(m.personalPaid) + '</td>' +
+          '<td class="text-end">' + formatMoney(m.owed) + '</td>' +
+          '<td class="text-end">' + badgeHtml + '</td>' +
+          '</tr>';
+      }).join('');
+    }
+
+    const roundingNote = document.getElementById('rounding-note');
+    const surplus = Number(summary.roundingSurplus) || 0;
+    if (surplus > 0.005) {
+      roundingNote.style.display = 'block';
+      roundingNote.textContent = '* หมายเหตุ: ยอดรวมที่ต้องหารมากกว่าบิลจริง ' + formatMoney(surplus) + ' เนื่องจากปัดเศษขึ้นทุกบิลด้วย Math.ceil()';
+    } else {
+      roundingNote.style.display = 'none';
+    }
+
+    // แจกแจงโอนเงิน: ถ้ามีเงินกองกลาง -> เคลียร์ผ่านกองกลาง (เลขา) คนเดียว (1 คน = 1 สลิป ไม่มีโอนเศษ ฿3 แยก)
+    const settlementContainer = document.getElementById('settlement-container');
+    const settlementTitle = document.getElementById('settlement-title');
+    const hasPool = (Number(pool.total) || 0) > 0 || (Number(pool.used) || 0) > 0;
+
+    if (hasPool) {
+      settlementTitle.textContent = '💸 สรุปการเคลียร์เงิน (ผ่านกองกลาง / เลขา)';
+      const payList = [];
+      const recList = [];
+      let totalCollect = 0;
+      let totalRefund = 0;
+
+      memberSummaries.forEach(function (m) {
+        const net = Number(m.net) || 0;
+        if (net < -0.005) {
+          const amt = Math.round(Math.abs(net) * 100) / 100;
+          payList.push({ name: m.name, amount: amt });
+          totalCollect += amt;
+        } else if (net > 0.005) {
+          const amt = Math.round(net * 100) / 100;
+          recList.push({ name: m.name, amount: amt });
+          totalRefund += amt;
+        }
+      });
+
+      totalCollect = Math.round(totalCollect * 100) / 100;
+      totalRefund = Math.round(totalRefund * 100) / 100;
+      const walletFinal = Math.round(((Number(pool.remaining) || 0) + totalCollect - totalRefund) * 100) / 100;
+
+      if (payList.length === 0 && recList.length === 0) {
+        settlementContainer.innerHTML = '<div class="empty-state py-3">เคลียร์ครบทุกยอดแล้ว ไม่มีใครค้างจ่าย 🎉</div>';
+      } else {
+        let html = '<div class="small text-muted mb-3">เคลียร์กับ <strong>🏦 กองกลาง (เลขา)</strong> คนเดียว — แต่ละคนโอนหรือรับคืนเพียง <strong>1 สลิปจบ</strong> ไม่ต้องโอนข้ามกันไปมา</div>';
+
+        if (payList.length > 0) {
+          html += '<div class="small fw-semibold text-danger mb-2">ฝั่งต้องโอนเพิ่ม (' + payList.length + ' คน)</div>';
+          payList.forEach(function (p) {
+            html += '<div class="settlement-item pay">' +
+              '<div class="d-flex justify-content-between align-items-center gap-2">' +
+              '<span class="fw-semibold">' + escapeHtml(p.name) + '</span>' +
+              '<span class="net-badge-inline neg">ต้องโอนเพิ่ม ' + formatMoney(p.amount) + '</span>' +
+              '</div>' +
+              '<div class="settlement-detail">' +
+              '<div class="settlement-line">→ โอนเข้า <strong>🏦 กองกลาง (เลขา)</strong> จำนวน <strong>' + formatMoney(p.amount) + '</strong></div>' +
+              '</div>' +
+              '</div>';
+          });
+        }
+
+        if (recList.length > 0) {
+          html += '<div class="small fw-semibold text-success ' + (payList.length > 0 ? 'mt-3 ' : '') + 'mb-2">ฝั่งได้รับคืน (' + recList.length + ' คน)</div>';
+          recList.forEach(function (r) {
+            html += '<div class="settlement-item receive">' +
+              '<div class="d-flex justify-content-between align-items-center gap-2">' +
+              '<span class="fw-semibold">' + escapeHtml(r.name) + '</span>' +
+              '<span class="net-badge-inline pos">ได้รับคืน ' + formatMoney(r.amount) + '</span>' +
+              '</div>' +
+              '<div class="settlement-detail">' +
+              '<div class="settlement-line">← รับคืนจาก <strong>🏦 กองกลาง (เลขา)</strong> จำนวน <strong>' + formatMoney(r.amount) + '</strong></div>' +
+              '</div>' +
+              '</div>';
+          });
+        }
+
+        const finalNote = walletFinal > 0.005
+          ? 'เศษปัดขึ้นจาก Math.ceil เก็บเป็นเงินทอน/ทิปร้าน/ทบวงหน้า'
+          : (walletFinal < -0.005 ? 'ยอดคงเหลือติดลบ กรุณาตรวจสอบรายการบิล' : 'เคลียร์ลงตัวพอดี ไม่มีเศษค้าง');
+
+        html += '<div class="secretary-wallet-box">' +
+          '<div class="fw-bold text-primary-emphasis mb-2">👛 สรุปกระเป๋าเงินกองกลาง (เลขา)</div>' +
+          '<div class="wallet-row"><span>กองกลางคงเหลือก่อนเคลียร์</span><span class="fw-medium">' + formatMoney(pool.remaining) + '</span></div>' +
+          '<div class="wallet-row"><span>+ รับเพิ่มจากเพื่อนที่ติดลบ</span><span class="text-success fw-medium">' + formatMoney(totalCollect) + '</span></div>' +
+          '<div class="wallet-row"><span>− โอนคืนเพื่อนที่ได้เครดิต</span><span class="text-danger fw-medium">' + formatMoney(totalRefund) + '</span></div>' +
+          '<div class="wallet-row total"><span>คงเหลือสุทธิในกองกลาง</span><span>' + formatMoney(walletFinal) + '</span></div>' +
+          '<div class="small text-muted mt-1">' + finalNote + '</div>' +
+          '</div>';
+
+        settlementContainer.innerHTML = html;
+      }
+    } else {
+      settlementTitle.textContent = '💸 สรุปการเคลียร์เงิน (โอนน้อยครั้งสุด)';
+      const transfers = computeSettlements(summary);
+      const payMap = {};
+      const receiveMap = {};
+
+      transfers.forEach(function (t) {
+        if (!t.fromIsPool) {
+          if (!payMap[t.from]) payMap[t.from] = [];
+          payMap[t.from].push(t);
+        }
+        if (!t.toIsPool) {
+          if (!receiveMap[t.to]) receiveMap[t.to] = [];
+          receiveMap[t.to].push(t);
+        }
+      });
+
+      const payers = Object.keys(payMap);
+      const receivers = Object.keys(receiveMap);
+
+      if (payers.length === 0 && receivers.length === 0) {
+        settlementContainer.innerHTML = '<div class="empty-state py-3">เคลียร์ครบทุกยอดแล้ว ไม่มีใครค้างจ่าย 🎉</div>';
+      } else {
+        let html = '';
+
+        if (payers.length > 0) {
+          html += '<div class="small fw-semibold text-danger mb-2">ฝั่งต้องโอนเพิ่ม</div>';
+          payers.forEach(function (name) {
+            const items = payMap[name];
+            const totalPay = items.reduce(function (acc, t) { return acc + t.amount; }, 0);
+            html += '<div class="settlement-item pay">' +
+              '<div class="d-flex justify-content-between align-items-center gap-2">' +
+              '<span class="fw-semibold">' + escapeHtml(name) + '</span>' +
+              '<span class="net-badge-inline neg">ต้องโอนเพิ่ม ' + formatMoney(totalPay) + '</span>' +
+              '</div>' +
+              '<div class="settlement-detail">' +
+              items.map(function (t) {
+                const targetLabel = t.toIsPool ? '🏦 ' + t.to : '<strong>' + escapeHtml(t.to) + '</strong>';
+                return '<div class="settlement-line">→ โอนให้ ' + targetLabel + ' จำนวน <strong>' + formatMoney(t.amount) + '</strong></div>';
+              }).join('') +
+              '</div>' +
+              '</div>';
+          });
+        }
+
+        if (receivers.length > 0) {
+          html += '<div class="small fw-semibold text-success mt-3 mb-2">ฝั่งได้รับคืน</div>';
+          receivers.forEach(function (name) {
+            const items = receiveMap[name];
+            const totalRec = items.reduce(function (acc, t) { return acc + t.amount; }, 0);
+            html += '<div class="settlement-item receive">' +
+              '<div class="d-flex justify-content-between align-items-center gap-2">' +
+              '<span class="fw-semibold">' + escapeHtml(name) + '</span>' +
+              '<span class="net-badge-inline pos">ได้รับคืน ' + formatMoney(totalRec) + '</span>' +
+              '</div>' +
+              '<div class="settlement-detail">' +
+              items.map(function (t) {
+                const srcLabel = t.fromIsPool ? '🏦 ' + t.from : '<strong>' + escapeHtml(t.from) + '</strong>';
+                return '<div class="settlement-line">← รับจาก ' + srcLabel + ' จำนวน <strong>' + formatMoney(t.amount) + '</strong></div>';
+              }).join('') +
+              '</div>' +
+              '</div>';
+          });
+        }
+
+        settlementContainer.innerHTML = html;
+      }
+    }
+
+    // ประวัติรอบบิลทั้งหมด
+    const history = state.history || [];
+    document.getElementById('history-count-badge').textContent = history.length + ' บิล';
+    const historyContainer = document.getElementById('history-container');
+
+    if (history.length === 0) {
+      historyContainer.innerHTML = '<div class="empty-state py-3">ยังไม่มีรายการบิลคืนนี้ เปิดบิลแรกที่แท็บ "เปิดรอบบิล" ได้เลย 🍻</div>';
+    } else {
+      historyContainer.innerHTML = history.map(function (h) {
+        const cat = CATEGORY_META[h.category] || CATEGORY_META.drink;
+        const isPoolPayer = h.payer === POOL_PAYER_NAME;
+        const payerBadge = isPoolPayer
+          ? '<span class="badge rounded-pill badge-payer-pool">🏦 จ่ายจากกองกลาง</span>'
+          : '<span class="badge rounded-pill badge-payer-person">👤 ' + escapeHtml(h.payer || '-') + ' สำรอง</span>';
+        const participantsList = Array.isArray(h.participants) ? h.participants : [];
+        const pCount = Number(h.participantsCount) || participantsList.length;
+
+        return '<div class="history-card">' +
+          '<div class="history-top">' +
+          '<div>' +
+          '<div class="history-title">' + escapeHtml(h.description) + '</div>' +
+          '<div class="mt-1 d-flex flex-wrap gap-1 align-items-center">' +
+          '<span class="badge rounded-pill ' + cat.badgeClass + '">' + cat.icon + ' ' + cat.label + '</span>' +
+          payerBadge +
+          '</div>' +
+          '</div>' +
+          '<div class="history-amount">' + formatMoney(h.totalAmount) + '</div>' +
+          '</div>' +
+          '<div class="history-meta">' +
+          '<span>🕒 ' + escapeHtml(h.time || '-') + '</span>' +
+          '<span>·</span>' +
+          '<span>หาร ' + pCount + ' คน</span>' +
+          '<span>·</span>' +
+          '<span class="fw-semibold text-dark">คนละ ' + formatMoney(h.splitAmount) + '</span>' +
+          '</div>' +
+          '<div class="history-participants">คนหาร: ' + escapeHtml(participantsList.join(', ') || '-') + '</div>' +
+          '</div>';
+      }).join('');
+    }
+  }
+
+  async function handleAddMember(e) {
+    e.preventDefault();
+    if (!isSecretaryMode()) {
+      openSecretaryPinModal();
+      return;
+    }
+    const nameInput = document.getElementById('new-member-name');
+    const poolInput = document.getElementById('new-member-pool');
+    const name = nameInput.value.trim();
+    const initialPool = poolInput.value === '' ? 0 : parseFloat(poolInput.value);
+
+    if (!name) {
+      Swal.fire({ icon: 'warning', title: 'กรุณากรอกชื่อเพื่อน' });
+      return;
+    }
+    if (isNaN(initialPool) || initialPool < 0) {
+      Swal.fire({ icon: 'warning', title: 'เงินกองกลางต้องมากกว่าหรือเท่ากับ 0' });
+      return;
+    }
+
+    setLoading(true, 'กำลังเพิ่มเพื่อนเข้าวง...');
+    try {
+      const res = await apiCall('addMember', {
+        name: name,
+        initialPool: initialPool,
+        pin: state.secretaryPin
+      });
+      state.memberStatus[name] = { present: true, drinker: true };
+      saveMemberStatus();
+
+      nameInput.value = '';
+      poolInput.value = String(state.defaultPoolAmount);
+      applyBootstrapData(res.data);
+
+      Swal.fire({
+        icon: 'success',
+        title: 'เพิ่มสำเร็จ!',
+        text: res.message || ('เพิ่ม ' + name + ' เข้าวงเรียบร้อย'),
+        timer: 1500,
+        showConfirmButton: false
+      });
+    } catch (err) {
+      handlePinAuthError(err);
+      Swal.fire({ icon: 'error', title: 'เพิ่มไม่สำเร็จ', text: err.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleApplyEqualPool() {
+    if (!isSecretaryMode()) {
+      openSecretaryPinModal();
+      return;
+    }
+    const raw = document.getElementById('equal-pool-amount').value;
+    const amount = raw === '' ? 0 : parseFloat(raw);
+    if (isNaN(amount) || amount < 0) {
+      Swal.fire({ icon: 'warning', title: 'กรุณากรอกยอดเงินตั้งแต่ 0 ขึ้นไป' });
+      return;
+    }
+
+    saveDefaultPoolAmount(amount);
+    document.getElementById('new-member-pool').value = String(amount);
+
+    if (state.members.length === 0) {
+      Swal.fire({
+        icon: 'success',
+        title: 'บันทึกค่าเริ่มต้นแล้ว',
+        text: 'เพื่อนที่เพิ่มถัดไปจะตั้งกองกลางเป็น ' + formatMoney(amount) + ' ให้อัตโนมัติ',
+        timer: 1500,
+        showConfirmButton: false
+      });
+      return;
+    }
+
+    const confirm = await Swal.fire({
+      title: 'ตั้งกองกลางเท่ากันทุกคน?',
+      text: 'จะปรับยอดเงินกองกลางเริ่มต้นของสมาชิกทั้ง ' + state.members.length + ' คนเป็นคนละ ' + formatMoney(amount),
+      icon: 'question',
+      showCancelButton: true,
+      confirmButtonText: 'ยืนยัน',
+      cancelButtonText: 'ยกเลิก',
+      confirmButtonColor: '#ef4444'
+    });
+    if (!confirm.isConfirmed) return;
+
+    setLoading(true, 'กำลังอัปเดตเงินกองกลางทุกคน...');
+    try {
+      const res = await apiCall('setEqualPoolAll', {
+        initialPool: amount,
+        pin: state.secretaryPin
+      });
+      applyBootstrapData(res.data);
+      Swal.fire({
+        icon: 'success',
+        title: 'อัปเดตเรียบร้อย!',
+        text: res.message || ('ตั้งกองกลางคนละ ' + formatMoney(amount) + ' แล้ว'),
+        timer: 1500,
+        showConfirmButton: false
+      });
+    } catch (err) {
+      handlePinAuthError(err);
+      Swal.fire({ icon: 'error', title: 'อัปเดตไม่สำเร็จ', text: err.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleUpdatePool(name, rawValue) {
+    if (!isSecretaryMode()) {
+      openSecretaryPinModal();
+      return;
+    }
+    const amount = rawValue === '' ? 0 : parseFloat(rawValue);
+    if (isNaN(amount) || amount < 0) {
+      Swal.fire({ icon: 'warning', title: 'กรุณากรอกยอดเงินตั้งแต่ 0 ขึ้นไป' });
+      return;
+    }
+
+    setLoading(true, 'กำลังอัปเดตเงินกองกลาง...');
+    try {
+      const res = await apiCall('updateMemberPool', {
+        name: name,
+        initialPool: amount,
+        pin: state.secretaryPin
+      });
+      applyBootstrapData(res.data);
+      Swal.fire({
+        icon: 'success',
+        title: 'อัปเดตแล้ว',
+        text: res.message || ('อัปเดตกองกลางของ ' + name + ' แล้ว'),
+        timer: 1300,
+        showConfirmButton: false
+      });
+    } catch (err) {
+      handlePinAuthError(err);
+      Swal.fire({ icon: 'error', title: 'อัปเดตไม่สำเร็จ', text: err.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleSaveRound(e) {
+    e.preventDefault();
+    if (!isSecretaryMode()) {
+      openSecretaryPinModal();
+      return;
+    }
+    const desc = document.getElementById('bill-desc').value.trim();
+    const category = document.getElementById('bill-category').value || 'drink';
+    const totalAmount = parseFloat(document.getElementById('bill-amount').value);
+    const payer = document.getElementById('bill-payer').value;
+    const participants = Array.from(state.selectedParticipants);
+
+    if (!desc) {
+      Swal.fire({ icon: 'warning', title: 'กรุณาระบุชื่อรายการ' });
+      return;
+    }
+    if (isNaN(totalAmount) || totalAmount <= 0) {
+      Swal.fire({ icon: 'warning', title: 'กรุณาระบุยอดเงินรวมให้ถูกต้อง' });
+      return;
+    }
+    if (!payer) {
+      Swal.fire({ icon: 'warning', title: 'กรุณาเลือกคนสำรองจ่าย' });
+      return;
+    }
+    if (participants.length === 0) {
+      Swal.fire({ icon: 'warning', title: 'กรุณาเลือกคนหารอย่างน้อย 1 คน' });
+      return;
+    }
+
+    setLoading(true, 'กำลังบันทึกรอบบิล...');
+    try {
+      const res = await apiCall('saveRound', {
+        description: desc,
+        category: category,
+        totalAmount: totalAmount,
+        payer: payer,
+        participants: participants,
+        pin: state.secretaryPin
+      });
+
+      // ล้างฟอร์ม
+      document.getElementById('bill-desc').value = '';
+      document.getElementById('bill-amount').value = '';
+      state.selectedParticipants.clear();
+      state.selectedCategory = 'drink';
+      document.getElementById('bill-category').value = 'drink';
+      document.querySelectorAll('#category-selector .cat-option').forEach(function (btn) {
+        btn.classList.toggle('active', btn.dataset.category === 'drink');
+      });
+
+      applyBootstrapData(res.data);
+
+      await Swal.fire({
+        icon: 'success',
+        title: 'ลงบิลเรียบร้อย! 🍻',
+        text: res.message || 'บันทึกข้อมูลสำเร็จแล้ว',
+        timer: 1500,
+        showConfirmButton: false
+      });
+
+      // สลับไปแท็บเช็กบิลอัตโนมัติ
+      const summaryTabBtn = document.getElementById('tab-btn-summary');
+      bootstrap.Tab.getOrCreateInstance(summaryTabBtn).show();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } catch (err) {
+      handlePinAuthError(err);
+      Swal.fire({ icon: 'error', title: 'บันทึกบิลไม่สำเร็จ', text: err.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  function bindEvents() {
+    document.getElementById('form-add-member').addEventListener('submit', handleAddMember);
+    document.getElementById('form-save-round').addEventListener('submit', handleSaveRound);
+    document.getElementById('bill-amount').addEventListener('input', updateSplitPreview);
+    document.getElementById('btn-secretary-toggle').addEventListener('click', handleSecretaryToggle);
+    document.getElementById('btn-unlock-from-members').addEventListener('click', openSecretaryPinModal);
+    document.getElementById('btn-unlock-from-order').addEventListener('click', openSecretaryPinModal);
+    document.getElementById('btn-apply-equal-pool').addEventListener('click', handleApplyEqualPool);
+
+    document.getElementById('btn-refresh-top').addEventListener('click', function () {
+      refreshData(true);
+    });
+
+    document.getElementById('btn-save-api-url').addEventListener('click', function () {
+      const val = document.getElementById('api-url-input').value.trim();
+      if (!isValidExecUrl(val)) {
+        Swal.fire({
+          icon: 'warning',
+          title: 'ลิงก์ไม่ถูกต้อง',
+          text: 'กรุณาวางลิงก์ที่ขึ้นต้นด้วย https://script.google.com/...'
+        });
+        return;
+      }
+      localStorage.setItem(STORAGE_API_KEY, val);
+      document.getElementById('config-banner').classList.add('d-none');
+      refreshData(true);
+    });
+
+    document.querySelectorAll('#category-selector .cat-option').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        const cat = btn.dataset.category;
+        state.selectedCategory = cat;
+        document.getElementById('bill-category').value = cat;
+        document.querySelectorAll('#category-selector .cat-option').forEach(function (b) {
+          b.classList.toggle('active', b === btn);
+        });
+      });
+    });
+
+    document.getElementById('btn-select-present').addEventListener('click', function () {
+      state.selectedParticipants.clear();
+      state.members.forEach(function (m) {
+        if (getMemberMeta(m.name).present) {
+          state.selectedParticipants.add(m.name);
+        }
+      });
+      renderOrderTab();
+    });
+
+    document.getElementById('btn-select-drinkers').addEventListener('click', function () {
+      state.selectedParticipants.clear();
+      state.members.forEach(function (m) {
+        const meta = getMemberMeta(m.name);
+        if (meta.present && meta.drinker) {
+          state.selectedParticipants.add(m.name);
+        }
+      });
+      renderOrderTab();
+    });
+
+    document.getElementById('btn-select-clear').addEventListener('click', function () {
+      state.selectedParticipants.clear();
+      renderOrderTab();
+    });
+
+    // อัปเดตมุมมองแท็บเมื่อสลับแท็บ
+    document.getElementById('tab-btn-order').addEventListener('shown.bs.tab', function () {
+      renderOrderTab();
+    });
+    document.getElementById('tab-btn-summary').addEventListener('shown.bs.tab', function () {
+      renderSummaryTab();
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    bindEvents();
+    renderRoleUI();
+    // เพื่อนที่เปิดเข้ามาในโหมดดูอย่างเดียว ให้เปิดหน้าเช็กบิล & ประวัติก่อนทันที (สลับทันทีไม่รอ fade)
+    if (!isSecretaryMode()) {
+      document.getElementById('tab-btn-members').classList.remove('active');
+      document.getElementById('tab-btn-members').setAttribute('aria-selected', 'false');
+      document.getElementById('tab-members').classList.remove('show', 'active');
+
+      document.getElementById('tab-btn-summary').classList.add('active');
+      document.getElementById('tab-btn-summary').setAttribute('aria-selected', 'true');
+      document.getElementById('tab-summary').classList.add('show', 'active');
+    }
+    if (!isGasRuntime() && !getApiEndpoint()) {
+      document.getElementById('config-banner').classList.remove('d-none');
+      renderAll();
+      return;
+    }
+    refreshData(true);
+  });
+</script>
+</body>
+</html>
