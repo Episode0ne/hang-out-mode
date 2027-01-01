@@ -1112,6 +1112,30 @@
       white-space: nowrap;
     }
 
+    .history-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .btn-edit-round {
+      border: 1px solid #a5e0d6;
+      background: #e8f8f5;
+      color: #12594f;
+      border-radius: 9px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      padding: 3px 8px;
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .btn-edit-round:hover {
+      background: #d3f1ec;
+    }
+
     .btn-delete-round {
       border: 1px solid #fecaca;
       background: #fef2f2;
@@ -1121,10 +1145,56 @@
       font-weight: 500;
       padding: 3px 8px;
       line-height: 1.2;
+      white-space: nowrap;
     }
 
     .btn-delete-round:hover {
       background: #fee2e2;
+    }
+
+    .swal-edit-round-modal .swal2-html-container {
+      margin: 0.6em 0.9em 0.3em;
+    }
+
+    .swal-edit-round-modal .category-grid {
+      gap: 6px;
+    }
+
+    .swal-edit-round-modal .cat-option {
+      font-size: 0.76rem;
+      padding: 7px 6px;
+    }
+
+    .swal-edit-round-modal .quick-select-bar {
+      margin-bottom: 8px;
+      gap: 5px;
+    }
+
+    .swal-edit-round-modal .btn-quick {
+      font-size: 0.72rem;
+      padding: 4px 8px;
+    }
+
+    .swal-edit-round-modal .member-pills-wrap {
+      max-height: 200px;
+      overflow-y: auto;
+      padding: 2px;
+      gap: 6px;
+    }
+
+    .swal-edit-round-modal .member-pill {
+      font-size: 0.8rem;
+      padding: 6px 10px;
+    }
+
+    .swal-edit-round-modal .split-preview {
+      font-size: 0.8rem;
+      padding: 9px 11px;
+    }
+
+    .swal-edit-round-modal .form-control,
+    .swal-edit-round-modal .form-select {
+      font-size: 16px;
     }
 
     .badge-cat-drink {
@@ -2071,6 +2141,7 @@
           action === 'updateMemberFlags' ||
           action === 'setEqualPoolAll' ||
           action === 'saveRound' ||
+          action === 'updateRound' ||
           action === 'deleteRound' ||
           action === 'syncSummary'
         ) {
@@ -2942,7 +3013,7 @@
 
     // ประวัติรอบบิลทั้งหมด
     const history = state.history || [];
-    const canDelete = canEditSession();
+    const canModify = canEditSession();
     document.getElementById('history-count-badge').textContent = history.length + ' บิล';
     const historyContainer = document.getElementById('history-container');
 
@@ -2963,6 +3034,13 @@
       const dateClean = formatThaiDate(h.date || '');
       const timeLabel = (dateClean ? dateClean + ' ' : '') + (h.time || '-');
 
+      const actionButtons = (canModify && roundId)
+        ? '<div class="history-actions">' +
+          '<button type="button" class="btn-edit-round" data-round-id="' + escapeHtml(roundId) + '" aria-label="แก้ไขบิล ' + escapeHtml(h.description) + '"><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>&nbsp;แก้ไข</button>' +
+          '<button type="button" class="btn-delete-round" data-round-id="' + escapeHtml(roundId) + '" aria-label="ลบบิล ' + escapeHtml(h.description) + '"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>&nbsp;ลบ</button>' +
+          '</div>'
+        : '';
+
       const card = document.createElement('div');
         card.className = 'history-card';
         card.innerHTML =
@@ -2976,7 +3054,7 @@
           '</div>' +
           '<div class="history-right">' +
           '<div class="history-amount">' + formatMoney(h.totalAmount) + '</div>' +
-          (canDelete && roundId ? '<button type="button" class="btn-delete-round" data-round-id="' + escapeHtml(roundId) + '"><svg class="ico" aria-hidden="true"><use href="#i-trash"/></svg>&nbsp;ลบ</button>' : '') +
+          actionButtons +
           '</div>' +
           '</div>' +
           '<div class="history-meta">' +
@@ -2988,6 +3066,12 @@
           '</div>' +
           '<div class="history-participants">คนหาร: ' + escapeHtml(participantsList.join(', ') || '-') + '</div>';
 
+        const editBtn = card.querySelector('.btn-edit-round');
+        if (editBtn) {
+          editBtn.addEventListener('click', function () {
+            openEditRoundModal(h);
+          });
+        }
         const delBtn = card.querySelector('.btn-delete-round');
         if (delBtn) {
           delBtn.addEventListener('click', function () {
@@ -3402,6 +3486,256 @@
     } catch (err) {
       handlePinAuthError(err);
       Swal.fire({ icon: 'error', title: 'บันทึกบิลไม่สำเร็จ', text: err.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function openEditRoundModal(round) {
+    if (!isSecretaryMode()) {
+      openSecretaryPinModal();
+      return;
+    }
+    if (!state.activeSessionId) return;
+    if (isSessionClosed()) {
+      Swal.fire({ icon: 'warning', title: 'รอบนี้ปิดบิลแล้ว', text: 'กดเปิดรอบใหม่ก่อนแก้ไขบิล' });
+      return;
+    }
+    const roundId = round && (round.roundId || round.id) ? String(round.roundId || round.id).trim() : '';
+    if (!roundId) return;
+
+    const currentDesc = String(round.description || '');
+    const currentCat = CATEGORY_META[round.category] ? round.category : 'drink';
+    const currentAmount = Number(round.totalAmount) || 0;
+    const currentPayer = String(round.payer || '');
+    const originalParticipants = Array.isArray(round.participants)
+      ? round.participants.map(function (n) { return String(n || '').trim(); }).filter(Boolean)
+      : [];
+
+    const selectedSet = new Set(originalParticipants);
+    let selectedCat = currentCat;
+
+    const poolRemaining = Number(state.summary && state.summary.pool ? state.summary.pool.remaining : 0) || 0;
+    const memberNamesSet = new Set(state.members.map(function (m) { return m.name; }));
+    const payerOptions = [];
+    if (poolRemaining > 0 || currentPayer === POOL_PAYER_NAME) {
+      const poolText = currentPayer === POOL_PAYER_NAME
+        ? 'เงินกองกลาง (บิลนี้จ่ายจากกองกลาง · คงเหลือ ' + formatMoney(poolRemaining) + ')'
+        : 'เงินกองกลาง (คงเหลือ ' + formatMoney(poolRemaining) + ')';
+      payerOptions.push({ value: POOL_PAYER_NAME, label: poolText });
+    }
+    state.members.forEach(function (m) {
+      payerOptions.push({ value: m.name, label: m.name });
+    });
+    if (currentPayer && currentPayer !== POOL_PAYER_NAME && !memberNamesSet.has(currentPayer)) {
+      payerOptions.push({ value: currentPayer, label: currentPayer + ' (ลบจากรอบแล้ว)' });
+    }
+
+    const extraParticipants = [];
+    originalParticipants.forEach(function (name) {
+      if (!memberNamesSet.has(name) && extraParticipants.indexOf(name) === -1) {
+        extraParticipants.push(name);
+      }
+    });
+
+    const allChoiceItems = state.members.map(function (m) {
+      const flags = getMemberFlags(m);
+      const hint = !flags.present ? ' (ยังไม่มา)' : (!flags.drinker ? ' (ไม่หารเครื่องดื่ม)' : '');
+      return { name: m.name, hint: hint, present: flags.present, drinker: flags.drinker, isLegacy: false };
+    }).concat(extraParticipants.map(function (name) {
+      return { name: name, hint: ' (ลบจากรอบแล้ว)', present: false, drinker: false, isLegacy: true };
+    }));
+
+    const payerSelectHtml = payerOptions.map(function (opt) {
+      const sel = opt.value === currentPayer ? ' selected' : '';
+      return '<option value="' + escapeHtml(opt.value) + '"' + sel + '>' + escapeHtml(opt.label) + '</option>';
+    }).join('');
+
+    const catButtonsHtml = ['drink', 'food', 'mixer'].map(function (catKey) {
+      const meta = CATEGORY_META[catKey];
+      const activeCls = catKey === currentCat ? ' active' : '';
+      return '<button type="button" class="cat-option' + activeCls + '" data-edit-cat="' + catKey + '">' + icon(meta.icon) + ' ' + meta.label + '</button>';
+    }).join('');
+
+    const modalHtml =
+      '<div class="swal-session-form">' +
+      '<label class="form-label" for="swal-edit-desc">รายการ <span class="text-danger">*</span></label>' +
+      '<input id="swal-edit-desc" class="form-control" value="' + escapeHtml(currentDesc) + '" placeholder="เช่น หมูกระทะ, กาแฟ, น้ำแข็ง">' +
+      '<label class="form-label">หมวดหมู่</label>' +
+      '<div class="category-grid" id="swal-edit-cat-grid">' + catButtonsHtml + '</div>' +
+      '<label class="form-label" for="swal-edit-amount">ยอดเงินรวม (บาท) <span class="text-danger">*</span></label>' +
+      '<input id="swal-edit-amount" type="number" min="0.01" step="0.01" inputmode="decimal" class="form-control" value="' + escapeHtml(currentAmount) + '">' +
+      '<label class="form-label" for="swal-edit-payer">ใครสำรองจ่ายก่อน? <span class="text-danger">*</span></label>' +
+      '<select id="swal-edit-payer" class="form-select">' + payerSelectHtml + '</select>' +
+      '<label class="form-label d-block">ใครหารบิลนี้บ้าง? <span class="text-danger">*</span></label>' +
+      '<div class="quick-select-bar">' +
+      '<button type="button" class="btn-quick" id="swal-edit-sel-present">' + icon('users') + '&nbsp;ทุกคนที่มา</button>' +
+      '<button type="button" class="btn-quick" id="swal-edit-sel-drinkers">' + icon('glass') + '&nbsp;เฉพาะคนหารเครื่องดื่ม</button>' +
+      '<button type="button" class="btn-quick" id="swal-edit-sel-all">เลือกทั้งหมด</button>' +
+      '<button type="button" class="btn-quick" id="swal-edit-sel-clear">ล้างทั้งหมด</button>' +
+      '</div>' +
+      '<div class="member-pills-wrap" id="swal-edit-participants-wrap"></div>' +
+      '<div class="split-preview mt-2">' +
+      '<span id="swal-edit-preview-count">เลือกคนหาร 0 คน</span>' +
+      '<span class="fw-bold" id="swal-edit-preview-split">ยอดต่อหัว ฿0 (ปัดขึ้น)</span>' +
+      '</div>' +
+      '</div>';
+
+    function renderEditPills() {
+      const wrap = document.getElementById('swal-edit-participants-wrap');
+      if (!wrap) return;
+      if (allChoiceItems.length === 0) {
+        wrap.innerHTML = '<div class="empty-state w-100 py-2">ยังไม่มีรายชื่อเพื่อนในรอบนี้</div>';
+      } else {
+        wrap.innerHTML = '';
+        allChoiceItems.forEach(function (item) {
+          const pill = document.createElement('button');
+          pill.type = 'button';
+          const isSelected = selectedSet.has(item.name);
+          pill.className = 'member-pill' + (isSelected ? ' selected' : '');
+          pill.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+          pill.textContent = item.name + item.hint;
+          pill.addEventListener('click', function () {
+            let nextSelected;
+            if (selectedSet.has(item.name)) {
+              selectedSet.delete(item.name);
+              nextSelected = false;
+            } else {
+              selectedSet.add(item.name);
+              nextSelected = true;
+            }
+            pill.classList.toggle('selected', nextSelected);
+            pill.setAttribute('aria-pressed', nextSelected ? 'true' : 'false');
+            updateEditPreview();
+          });
+          wrap.appendChild(pill);
+        });
+      }
+      updateEditPreview();
+    }
+
+    function updateEditPreview() {
+      const amountEl = document.getElementById('swal-edit-amount');
+      const countEl = document.getElementById('swal-edit-preview-count');
+      const splitEl = document.getElementById('swal-edit-preview-split');
+      if (!amountEl || !countEl || !splitEl) return;
+      const count = selectedSet.size;
+      const total = parseFloat(amountEl.value) || 0;
+      const perHead = count > 0 && total > 0 ? Math.ceil(total / count) : 0;
+      countEl.textContent = 'เลือกคนหาร ' + count + ' คน';
+      splitEl.textContent = 'ยอดต่อหัว ' + formatMoney(perHead) + ' (ปัดขึ้น)';
+    }
+
+    const result = await Swal.fire({
+      title: 'แก้ไขรายการบิล',
+      html: modalHtml,
+      customClass: { popup: 'swal-edit-round-modal' },
+      showCancelButton: true,
+      confirmButtonText: 'บันทึกการแก้ไข',
+      cancelButtonText: 'ยกเลิก',
+      confirmButtonColor: '#cf460a',
+      focusConfirm: false,
+      didOpen: function () {
+        document.querySelectorAll('#swal-edit-cat-grid .cat-option').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            selectedCat = btn.getAttribute('data-edit-cat') || 'drink';
+            document.querySelectorAll('#swal-edit-cat-grid .cat-option').forEach(function (b) {
+              b.classList.toggle('active', b === btn);
+            });
+          });
+        });
+
+        const amtInput = document.getElementById('swal-edit-amount');
+        if (amtInput) amtInput.addEventListener('input', updateEditPreview);
+
+        document.getElementById('swal-edit-sel-present').addEventListener('click', function () {
+          selectedSet.clear();
+          allChoiceItems.forEach(function (item) {
+            if (!item.isLegacy && item.present) selectedSet.add(item.name);
+          });
+          renderEditPills();
+        });
+
+        document.getElementById('swal-edit-sel-drinkers').addEventListener('click', function () {
+          selectedSet.clear();
+          allChoiceItems.forEach(function (item) {
+            if (!item.isLegacy && item.present && item.drinker) selectedSet.add(item.name);
+          });
+          renderEditPills();
+        });
+
+        document.getElementById('swal-edit-sel-all').addEventListener('click', function () {
+          selectedSet.clear();
+          allChoiceItems.forEach(function (item) {
+            if (!item.isLegacy) selectedSet.add(item.name);
+          });
+          renderEditPills();
+        });
+
+        document.getElementById('swal-edit-sel-clear').addEventListener('click', function () {
+          selectedSet.clear();
+          renderEditPills();
+        });
+
+        renderEditPills();
+      },
+      preConfirm: function () {
+        const description = document.getElementById('swal-edit-desc').value.trim();
+        const totalAmount = parseFloat(document.getElementById('swal-edit-amount').value);
+        const payer = document.getElementById('swal-edit-payer').value;
+        const participants = Array.from(selectedSet);
+
+        if (!description) {
+          Swal.showValidationMessage('กรุณาระบุชื่อรายการ');
+          return false;
+        }
+        if (isNaN(totalAmount) || totalAmount <= 0) {
+          Swal.showValidationMessage('กรุณาระบุยอดเงินรวมให้ถูกต้อง');
+          return false;
+        }
+        if (!payer) {
+          Swal.showValidationMessage('กรุณาเลือกคนสำรองจ่าย');
+          return false;
+        }
+        if (participants.length === 0) {
+          Swal.showValidationMessage('กรุณาเลือกคนหารอย่างน้อย 1 คน');
+          return false;
+        }
+        return {
+          description: description,
+          category: selectedCat,
+          totalAmount: totalAmount,
+          payer: payer,
+          participants: participants
+        };
+      }
+    });
+
+    if (!result.isConfirmed || !result.value) return;
+
+    setLoading(true, 'กำลังบันทึกการแก้ไขบิล...');
+    try {
+      const res = await apiCall('updateRound', {
+        sessionId: state.activeSessionId,
+        roundId: roundId,
+        description: result.value.description,
+        category: result.value.category,
+        totalAmount: result.value.totalAmount,
+        payer: result.value.payer,
+        participants: result.value.participants,
+        pin: state.secretaryPin
+      });
+      applyBootstrapData(res.data);
+      Swal.fire({
+        icon: 'success',
+        title: 'แก้ไขบิลเรียบร้อย!',
+        text: res.message || 'คำนวณยอดใหม่ทั้งหมดแล้ว',
+        timer: 1400,
+        showConfirmButton: false
+      });
+    } catch (err) {
+      handlePinAuthError(err);
+      Swal.fire({ icon: 'error', title: 'แก้ไขบิลไม่สำเร็จ', text: err.message });
     } finally {
       setLoading(false);
     }
