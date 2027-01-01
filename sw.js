@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'hangout-pwa-v4';
+const CACHE_VERSION = 'hangout-pwa-v6';
 const STATIC_CACHE = CACHE_VERSION + '-static';
 const PRECACHE_URLS = [
   './',
