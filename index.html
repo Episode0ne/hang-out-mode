@@ -973,6 +973,7 @@
     }
 
     .form-select {
+      padding-right: 36px;
       -webkit-appearance: none;
       -moz-appearance: none;
       appearance: none;
@@ -1310,6 +1311,9 @@
 
     .swal-session-form {
       text-align: left;
+      max-height: 62vh;
+      overflow-y: auto;
+      padding-right: 4px;
     }
 
     .swal-session-form .form-label {
@@ -1390,6 +1394,389 @@
     .session-stat-pill { gap: 0; }
     @media (max-width: 359px) { .hero-logo { display: none; } }
     .swal2-popup { font-family: 'Prompt', sans-serif; border-radius: 20px !important; }
+    /* ===== Multi-Pool (Phase 1: Teal A / Indigo B / Stone Shared) ===== */
+    :root {
+      --pool-a-bg: #e8f8f5;
+      --pool-a-border: #a5e0d6;
+      --pool-a-text: #12594f;
+      --pool-b-bg: #eef2ff;
+      --pool-b-border: #c7d2fe;
+      --pool-b-text: #3730a3;
+      --pool-shared-bg: #f5f5f4;
+      --pool-shared-border: #d6d3d1;
+      --pool-shared-text: #57534e;
+    }
+    .stat-sub {
+      font-size: 0.65rem;
+      color: var(--pool-text);
+      margin-top: 2px;
+      line-height: 1.25;
+      font-variant-numeric: tabular-nums;
+      word-break: break-word;
+    }
+    .pool-switch-bar {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .btn-pool-seg {
+      flex: 1;
+      min-width: 0;
+      border: 1.5px solid #d6d3d1;
+      background: #ffffff;
+      color: #57534e;
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      transition: all 0.15s ease;
+    }
+    .btn-pool-seg.is-pool-a.active {
+      background: var(--pool-a-bg);
+      border-color: var(--pool-a-text);
+      color: var(--pool-a-text);
+      font-weight: 600;
+    }
+    .btn-pool-seg.is-pool-b.active {
+      background: var(--pool-b-bg);
+      border-color: var(--pool-b-text);
+      color: var(--pool-b-text);
+      font-weight: 600;
+    }
+    .btn-pool-seg.is-pool-shared.active {
+      background: var(--pool-shared-bg);
+      border-color: var(--pool-shared-text);
+      color: var(--pool-shared-text);
+      font-weight: 600;
+    }
+    .pool-readonly-group {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      flex-shrink: 0;
+      max-width: 58%;
+    }
+    .pool-readonly-pill {
+      border-radius: 999px;
+      padding: 3px 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
+    }
+    .pool-readonly-pill.pool-a {
+      background: var(--pool-a-bg);
+      border-color: var(--pool-a-border);
+      color: var(--pool-a-text);
+    }
+    .pool-readonly-pill.pool-b {
+      background: var(--pool-b-bg);
+      border-color: var(--pool-b-border);
+      color: var(--pool-b-text);
+    }
+    .btn-toggle-status.pool-a-on {
+      background: var(--pool-a-bg);
+      border-color: var(--pool-a-border);
+      color: var(--pool-a-text);
+      font-weight: 600;
+    }
+    .btn-toggle-status.pool-b-on {
+      background: var(--pool-b-bg);
+      border-color: var(--pool-b-border);
+      color: var(--pool-b-text);
+      font-weight: 600;
+    }
+    .member-toggles.is-multi {
+      gap: 6px;
+    }
+    .member-toggles.is-multi .btn-toggle-status {
+      padding: 6px 6px;
+      font-size: 0.74rem;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .pool-multi-edit {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .pool-multi-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      flex: 1;
+      min-width: 0;
+    }
+    .pool-mini-group {
+      min-width: 0;
+    }
+    .pool-mini-group .input-group-text {
+      height: 36px;
+      border-radius: 10px 0 0 10px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 0 7px;
+      max-width: 66px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .pool-mini-group.pool-a .input-group-text {
+      background: var(--pool-a-bg);
+      border-color: var(--pool-a-border);
+      color: var(--pool-a-text);
+    }
+    .pool-mini-group.pool-b .input-group-text {
+      background: var(--pool-b-bg);
+      border-color: var(--pool-b-border);
+      color: var(--pool-b-text);
+    }
+    .pool-mini-group .form-control {
+      height: 36px;
+      min-width: 0;
+      border-radius: 0 10px 10px 0;
+      padding: 0 7px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-align: right;
+    }
+    @media (max-width: 359px) {
+      .pool-multi-edit {
+        flex-wrap: wrap;
+      }
+      .pool-multi-inputs {
+        width: 100%;
+        flex: none;
+      }
+      .pool-multi-edit .btn-save-pool {
+        width: 100%;
+      }
+    }
+    .pool-chip-group {
+      display: flex;
+      gap: 5px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+    .pool-chip-item {
+      border-radius: 999px;
+      padding: 3px 9px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+      border: 1px solid transparent;
+    }
+    .pool-chip-item.pool-a {
+      background: var(--pool-a-bg);
+      border-color: var(--pool-a-border);
+      color: var(--pool-a-text);
+    }
+    .pool-chip-item.pool-b {
+      background: var(--pool-b-bg);
+      border-color: var(--pool-b-border);
+      color: var(--pool-b-text);
+    }
+    .pool-chip-item.is-empty {
+      background: #fee2e2;
+      border-color: #fca5a5;
+      color: #b91c1c;
+    }
+    .pool-warn-hint {
+      background: #fffbeb;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      border-radius: 10px;
+      padding: 7px 10px;
+      font-size: 0.76rem;
+      margin-top: 8px;
+      line-height: 1.35;
+    }
+    .pools-status-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    @media (min-width: 520px) {
+      .pools-status-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+    .pools-status-grid .pool-status-card {
+      margin-bottom: 0;
+    }
+    .pool-status-card.pool-theme-a {
+      background: var(--pool-a-bg);
+      border-color: var(--pool-a-border);
+    }
+    .pool-status-card.pool-theme-a .pool-metric-item {
+      border-color: var(--pool-a-border);
+    }
+    .pool-status-card.pool-theme-b {
+      background: var(--pool-b-bg);
+      border-color: var(--pool-b-border);
+    }
+    .pool-status-card.pool-theme-b .pool-metric-item {
+      border-color: var(--pool-b-border);
+    }
+    .pool-status-card.pool-theme-b .carryover-chip {
+      background: #e0e7ff;
+      color: var(--pool-b-text);
+    }
+    .pool-status-card.pool-theme-a.is-negative,
+    .pool-status-card.pool-theme-b.is-negative {
+      background: #fef2f2;
+      border-color: #fca5a5;
+    }
+    .pool-treasurer-chip {
+      display: inline-block;
+      margin-top: 5px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: #334155;
+      border-radius: 999px;
+      padding: 2px 8px;
+      font-size: 0.7rem;
+      font-weight: 500;
+    }
+    .btn-toggle-breakdown {
+      border: 1px solid #d6d3d1;
+      background: #fffaf4;
+      color: var(--text-main);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.76rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-toggle-breakdown:hover {
+      background: #f5ebe0;
+    }
+    .summary-breakdown-row td {
+      background: #fffcf8;
+      font-size: 0.7rem;
+      color: #57534e;
+      padding: 4px 3px;
+      border-bottom: 1px dashed #e7e5e4;
+    }
+    .summary-breakdown-label {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 1px 6px;
+      font-size: 0.66rem;
+      font-weight: 600;
+      margin-left: 6px;
+    }
+    .summary-breakdown-label.pool-a {
+      background: var(--pool-a-bg);
+      color: var(--pool-a-text);
+    }
+    .summary-breakdown-label.pool-b {
+      background: var(--pool-b-bg);
+      color: var(--pool-b-text);
+    }
+    .summary-breakdown-label.pool-shared {
+      background: var(--pool-shared-bg);
+      color: var(--pool-shared-text);
+    }
+    .settlement-breakdown-line {
+      font-size: 0.74rem;
+      color: #57534e;
+      margin-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+    .settlement-section-card {
+      border: 1px solid var(--border-soft);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #fffcf8;
+    }
+    .settlement-section-card:last-child {
+      margin-bottom: 0;
+    }
+    .settlement-section-card.pool-a {
+      border-color: var(--pool-a-border);
+      background: #f4fcfa;
+    }
+    .settlement-section-card.pool-b {
+      border-color: var(--pool-b-border);
+      background: #f6f8ff;
+    }
+    .settlement-section-card.pool-shared {
+      border-color: var(--pool-shared-border);
+      background: #fafaf9;
+    }
+    .settlement-section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+    .settlement-section-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .settlement-section-card.pool-a .settlement-section-title { color: var(--pool-a-text); }
+    .settlement-section-card.pool-b .settlement-section-title { color: var(--pool-b-text); }
+    .settlement-section-card.pool-shared .settlement-section-title { color: var(--pool-shared-text); }
+    .secretary-wallet-box.pool-b {
+      background: var(--pool-b-bg);
+      border-color: var(--pool-b-border);
+    }
+    .secretary-wallet-box.pool-b .wallet-row.total {
+      color: var(--pool-b-text);
+      border-top-color: #a5b4fc;
+    }
+    .badge-pool-a {
+      background: var(--pool-a-bg);
+      color: var(--pool-a-text);
+      border: 1px solid var(--pool-a-border);
+    }
+    .badge-pool-b {
+      background: var(--pool-b-bg);
+      color: var(--pool-b-text);
+      border: 1px solid var(--pool-b-border);
+    }
+    .badge-pool-shared {
+      background: var(--pool-shared-bg);
+      color: var(--pool-shared-text);
+      border: 1px solid var(--pool-shared-border);
+    }
+    .swal-pool-box {
+      border-radius: 12px;
+      padding: 10px;
+      margin-top: 8px;
+      border: 1px solid var(--border-soft);
+      background: #fafaf9;
+    }
+    .swal-pool-box.pool-a {
+      background: var(--pool-a-bg);
+      border-color: var(--pool-a-border);
+    }
+    .swal-pool-box.pool-b {
+      background: var(--pool-b-bg);
+      border-color: var(--pool-b-border);
+    }
+    .swal-pool-title {
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .swal-pool-box.pool-a .swal-pool-title { color: var(--pool-a-text); }
+    .swal-pool-box.pool-b .swal-pool-title { color: var(--pool-b-text); }
     @media (max-width: 420px) {
       .hero-logo { width: 46px; height: 46px; }
       .hero-title { font-size: 1.12rem; }
@@ -1673,12 +2060,13 @@
             <div class="stat-value" id="stat-total-members">0 คน</div>
           </div>
           <div class="stat-box">
-            <div class="stat-label">มาแล้ว / หารเครื่องดื่ม</div>
+            <div class="stat-label" id="stat-present-drinker-label">มาแล้ว / หารเครื่องดื่ม</div>
             <div class="stat-value" id="stat-present-drinker">0 / 0</div>
           </div>
           <div class="stat-box pool-box">
             <div class="stat-label">กองกลางตั้งต้น</div>
             <div class="stat-value" id="stat-pool-start">฿0</div>
+            <div class="stat-sub d-none" id="stat-pool-start-sub"></div>
           </div>
         </div>
 
@@ -1697,23 +2085,36 @@
           </div>
           <div class="equal-pool-bar">
             <div class="small fw-semibold text-primary-emphasis mb-2"><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;ตั้งยอดกองกลางต่อคน (จ่ายเท่ากันทุกคน)</div>
+            <div class="pool-switch-bar d-none mb-2" id="equal-pool-selector"></div>
             <div class="input-group input-group-sm">
               <span class="input-group-text">฿</span>
               <input type="number" id="equal-pool-amount" class="form-control" placeholder="500" min="0" step="1" value="500" inputmode="decimal">
               <button type="button" class="btn btn-primary fw-medium" id="btn-apply-equal-pool">ตั้งเท่ากันทุกคน</button>
             </div>
-            <div class="form-text mt-1 mb-0">ยอดนี้จะถูกเติมเป็นค่าเริ่มต้นให้อัตโนมัติตอนเพิ่มเพื่อนคนถัดไป (หากบางคนยังไม่จ่าย แก้รายคนเป็น 0 ได้)</div>
+            <div class="form-text mt-1 mb-0" id="equal-pool-help">ยอดนี้จะถูกเติมเป็นค่าเริ่มต้นให้อัตโนมัติตอนเพิ่มเพื่อนคนถัดไป (หากบางคนยังไม่จ่าย แก้รายคนเป็น 0 ได้)</div>
           </div>
           <form id="form-add-member" class="row g-2 align-items-end">
-            <div class="col-12 col-sm-6">
+            <div class="col-12 col-sm-6" id="add-member-name-col">
               <label for="new-member-name" class="form-label">ชื่อเพื่อน</label>
               <input type="text" id="new-member-name" class="form-control" placeholder="เช่น ต้น, แนน, โบ๊ท" required>
             </div>
-            <div class="col-7 col-sm-3">
+            <div class="col-7 col-sm-3" id="add-member-single-pool-wrap">
               <label for="new-member-pool" class="form-label">กองกลาง (฿)</label>
               <input type="number" id="new-member-pool" class="form-control" placeholder="500" min="0" step="1" value="500">
             </div>
-            <div class="col-5 col-sm-3 d-grid">
+            <div class="col-12 col-sm-6 d-none" id="add-member-multi-pool-wrap">
+              <div class="row g-2">
+                <div class="col-6">
+                  <label for="new-member-pool-a" class="form-label text-truncate d-block" id="new-member-pool-a-label">กอง A (฿)</label>
+                  <input type="number" id="new-member-pool-a" class="form-control" placeholder="0" min="0" step="1" value="0" inputmode="decimal">
+                </div>
+                <div class="col-6">
+                  <label for="new-member-pool-b" class="form-label text-truncate d-block" id="new-member-pool-b-label">กอง B (฿)</label>
+                  <input type="number" id="new-member-pool-b" class="form-control" placeholder="0" min="0" step="1" value="0" inputmode="decimal">
+                </div>
+              </div>
+            </div>
+            <div class="col-5 col-sm-3 d-grid" id="add-member-submit-col">
               <button type="submit" class="btn btn-brand">+ เพิ่มเพื่อน</button>
             </div>
           </form>
@@ -1750,6 +2151,7 @@
           <div class="section-title">
             <span><svg class="ico" aria-hidden="true"><use href="#i-edit"/></svg>&nbsp;เปิดรอบบิลใหม่</span>
             <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary" id="order-pool-chip">กองกลางเหลือ ฿0</span>
+            <div class="pool-chip-group d-none" id="order-pool-chips-multi"></div>
           </div>
 
           <form id="form-save-round">
@@ -1779,11 +2181,15 @@
               <div class="form-text text-danger d-none" id="pool-empty-hint">
                 เงินกองกลางไม่พอ/หมดแล้ว — เลือกชื่อเพื่อนที่สำรองจ่ายรอบนี้แทน
               </div>
+              <div class="mt-2 d-none" id="bill-personal-pool-wrap">
+                <div class="form-label mb-1">บิลนี้ลงกองไหน?</div>
+                <div class="pool-switch-bar" id="bill-personal-pool-selector"></div>
+              </div>
             </div>
 
             <div class="mb-3">
               <label class="form-label d-block">ใครหารรอบนี้บ้าง?</label>
-              <div class="quick-select-bar">
+              <div class="quick-select-bar" id="order-quick-select-bar">
                 <button type="button" class="btn-quick" id="btn-select-present"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg>&nbsp;ทุกคนที่มา</button>
                 <button type="button" class="btn-quick" id="btn-select-drinkers"><svg class="ico" aria-hidden="true"><use href="#i-glass"/></svg>&nbsp;เฉพาะคนหารเครื่องดื่ม</button>
                 <button type="button" class="btn-quick" id="btn-select-clear">ล้างทั้งหมด</button>
@@ -1797,6 +2203,7 @@
               <div id="order-participants-wrap" class="member-pills-wrap">
                 <div class="empty-state w-100 py-2">กรุณาเพิ่มรายชื่อเพื่อนในแท็บแรกก่อนลงบิล</div>
               </div>
+              <div class="pool-warn-hint d-none" id="order-cross-pool-warn"></div>
             </div>
 
             <div class="split-preview mb-3">
@@ -1835,6 +2242,9 @@
           <div class="small mt-2 mb-0" id="pool-status-note"></div>
         </div>
 
+        <!-- การ์ดสถานะกองกลาง (2 กอง) -->
+        <div id="multi-pool-status-cards" class="pools-status-grid d-none"></div>
+
         <!-- ตารางสรุปยอดสุทธิรายบุคคล -->
         <div class="card-custom">
           <div class="section-title">
@@ -1856,6 +2266,9 @@
                 <tr><td colspan="5" class="text-center text-muted py-3">ยังไม่มีข้อมูล</td></tr>
               </tbody>
             </table>
+          </div>
+          <div class="mt-2 d-none" id="summary-breakdown-toggle-wrap">
+            <button type="button" class="btn-toggle-breakdown" id="btn-toggle-pool-breakdown">ดูแยกกอง A / B</button>
           </div>
           <div class="small text-muted mt-2" id="rounding-note" style="display:none;"></div>
         </div>
@@ -1915,9 +2328,17 @@
     activeSessionId: loadStoredSessionId(),
     activeSession: null,
     inSessionView: false,
+    pools: [],
+    isMultiPool: false,
+    hasSeparateTreasurers: false,
+    selectedEqualPoolId: '',
+    selectedOrderPoolId: '',
+    showPoolBreakdown: false,
     members: [],
     summary: {
       pool: { total: 0, carryover: 0, membersTotal: 0, used: 0, remaining: 0 },
+      pools: [],
+      shared: { totalSpent: 0, totalOwed: 0, roundingSurplus: 0, members: [] },
       totalSpent: 0,
       totalOwed: 0,
       roundingSurplus: 0,
@@ -1928,6 +2349,106 @@
     selectedCategory: 'drink',
     secretaryPin: localStorage.getItem(STORAGE_PIN_KEY) || ''
   };
+
+  const POOL_OPTION_PREFIX = '__POOL__:';
+
+  function getActivePools() {
+    return Array.isArray(state.pools) ? state.pools : [];
+  }
+
+  function getPoolIndex(poolId) {
+    if (!poolId) return -1;
+    const pools = getActivePools();
+    for (let i = 0; i < pools.length; i++) {
+      if (pools[i].poolId === poolId) return i;
+    }
+    return -1;
+  }
+
+  function formatShortPoolName(name, maxLen) {
+    const raw = String(name || '').trim();
+    if (!raw) return 'กอง';
+    const stripped = raw.replace(/^กองกลาง\s+/, '').trim();
+    const label = stripped && stripped !== raw ? ('กอง ' + stripped) : raw;
+    const limit = maxLen || 10;
+    return label.length > limit ? label.slice(0, limit - 1) + '…' : label;
+  }
+
+  function getPoolTheme(poolId) {
+    const idx = getPoolIndex(poolId);
+    if (idx === 0) return 'a';
+    if (idx === 1) return 'b';
+    return 'shared';
+  }
+
+  function getPoolById(poolId) {
+    if (!poolId) return null;
+    return getActivePools().find(function (p) { return p.poolId === poolId; }) || null;
+  }
+
+  function getPoolSummaryById(poolId) {
+    const list = state.summary && Array.isArray(state.summary.pools) ? state.summary.pools : [];
+    return list.find(function (p) { return p.poolId === poolId; }) || null;
+  }
+
+  function getMemberPoolInfo(member, poolId) {
+    if (!member) return { initialPool: 0, joined: false };
+    if (member.pools && member.pools[poolId]) {
+      return {
+        initialPool: Number(member.pools[poolId].initialPool) || 0,
+        joined: Boolean(member.pools[poolId].joined)
+      };
+    }
+    if (!state.isMultiPool) {
+      const flags = getMemberFlags(member);
+      return { initialPool: Number(member.initialPool) || 0, joined: flags.drinker };
+    }
+    return { initialPool: 0, joined: false };
+  }
+
+  function encodePayerSelection(payer, poolId, isMulti) {
+    if (payer === POOL_PAYER_NAME) {
+      if (isMulti && poolId) return POOL_OPTION_PREFIX + poolId;
+      return POOL_PAYER_NAME;
+    }
+    return payer || '';
+  }
+
+  function parsePayerSelection(selectVal, personalPoolId, isMulti) {
+    const raw = String(selectVal || '');
+    if (raw.indexOf(POOL_OPTION_PREFIX) === 0) {
+      return {
+        payer: POOL_PAYER_NAME,
+        poolId: raw.slice(POOL_OPTION_PREFIX.length)
+      };
+    }
+    if (raw === POOL_PAYER_NAME) {
+      const firstPool = getActivePools()[0];
+      return {
+        payer: POOL_PAYER_NAME,
+        poolId: isMulti && firstPool ? firstPool.poolId : ''
+      };
+    }
+    return {
+      payer: raw,
+      poolId: isMulti ? String(personalPoolId || '') : ''
+    };
+  }
+
+  function getNonJoinedWarningText(poolId, participantNames) {
+    if (!state.isMultiPool || !poolId) return '';
+    const pool = getPoolById(poolId);
+    if (!pool) return '';
+    const outsiders = [];
+    participantNames.forEach(function (name) {
+      const m = getMemberByName(name);
+      if (!m) return;
+      const info = getMemberPoolInfo(m, poolId);
+      if (!info.joined) outsiders.push(name);
+    });
+    if (outsiders.length === 0) return '';
+    return 'หมายเหตุ: มีคนหารที่ไม่ได้อยู่ใน "' + pool.name + '" (' + outsiders.join(', ') + ') — ระบบจะคิดยอดหารตามที่เลือกให้ปกติ';
+  }
 
   /** ไอคอนจากชุดที่ฝังไว้ด้านบนของหน้า */
   function icon(name) {
@@ -2237,6 +2758,7 @@
             .createSession(bodyPayload);
         } else if (
           action === 'updateSessionStatus' ||
+          action === 'saveSessionPools' ||
           action === 'addMember' ||
           action === 'removeMember' ||
           action === 'updateMemberPool' ||
@@ -2299,9 +2821,27 @@
     state.activeSession = boot.activeSession || null;
     saveStoredSessionId(state.activeSessionId);
 
+    state.pools = Array.isArray(boot.pools) ? boot.pools : [];
+    state.isMultiPool = Boolean(boot.isMultiPool) || state.pools.length > 1;
+    state.hasSeparateTreasurers = Boolean(boot.hasSeparateTreasurers);
+
+    if (state.isMultiPool && state.pools.length > 0) {
+      const hasEqualPool = state.pools.some(function (p) { return p.poolId === state.selectedEqualPoolId; });
+      if (!hasEqualPool) state.selectedEqualPoolId = state.pools[0].poolId;
+      if (state.selectedOrderPoolId && !state.pools.some(function (p) { return p.poolId === state.selectedOrderPoolId; })) {
+        state.selectedOrderPoolId = '';
+      }
+    } else {
+      state.selectedEqualPoolId = '';
+      state.selectedOrderPoolId = '';
+      state.showPoolBreakdown = false;
+    }
+
     state.members = Array.isArray(boot.members) ? boot.members : [];
     state.summary = boot.summary || {
       pool: { total: 0, carryover: 0, membersTotal: 0, used: 0, remaining: 0 },
+      pools: [],
+      shared: { totalSpent: 0, totalOwed: 0, roundingSurplus: 0, members: [] },
       totalSpent: 0,
       totalOwed: 0,
       roundingSurplus: 0,
@@ -2511,6 +3051,9 @@
     } else {
       secActions.classList.remove('d-none');
       let btns = '';
+      if (active.status !== 'closed') {
+        btns += '<button type="button" class="btn btn-outline-primary btn-session-action" id="btn-open-pool-settings"><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;ตั้งค่ากองกลาง</button>';
+      }
       if (active.status === 'open') {
         btns += '<button type="button" class="btn btn-outline-warning text-dark btn-session-action" data-status-target="settling"><svg class="ico" aria-hidden="true"><use href="#i-transfer"/></svg>&nbsp;เริ่มเคลียร์ยอด</button>';
         btns += '<button type="button" class="btn btn-outline-secondary btn-session-action" data-status-target="closed"><svg class="ico" aria-hidden="true"><use href="#i-flag"/></svg>&nbsp;ปิดบิล</button>';
@@ -2521,6 +3064,10 @@
         btns += '<button type="button" class="btn btn-outline-success btn-session-action" data-status-target="open"><svg class="ico" aria-hidden="true"><use href="#i-unlock"/></svg>&nbsp;เปิดรอบใหม่</button>';
       }
       secActions.innerHTML = btns;
+      const poolSettingsBtn = secActions.querySelector('#btn-open-pool-settings');
+      if (poolSettingsBtn) {
+        poolSettingsBtn.addEventListener('click', openPoolSettingsModal);
+      }
       secActions.querySelectorAll('[data-status-target]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           handleUpdateSessionStatus(btn.dataset.statusTarget);
@@ -2569,6 +3116,8 @@
 
   function renderMembersTab() {
     const members = state.members;
+    const isMulti = state.isMultiPool;
+    const pools = getActivePools();
     let presentCount = 0;
     let drinkerCount = 0;
     let membersPoolTotal = 0;
@@ -2584,9 +3133,80 @@
     const totalStartPool = membersPoolTotal + carryover;
 
     document.getElementById('stat-total-members').textContent = members.length + ' คน';
+    document.getElementById('stat-present-drinker-label').textContent = isMulti ? 'มาแล้ว / เข้ากอง' : 'มาแล้ว / หารเครื่องดื่ม';
     document.getElementById('stat-present-drinker').textContent = presentCount + ' / ' + drinkerCount;
     document.getElementById('stat-pool-start').textContent = formatMoney(totalStartPool);
     document.getElementById('member-count-badge').textContent = members.length + ' คน';
+
+    const poolSubEl = document.getElementById('stat-pool-start-sub');
+    if (isMulti && pools.length > 1) {
+      const subParts = pools.map(function (p) {
+        const ps = getPoolSummaryById(p.poolId);
+        const total = ps ? (Number(ps.total) || 0) : 0;
+        const shortName = formatShortPoolName(p.name, 10);
+        return shortName + ' ' + formatMoney(total);
+      });
+      poolSubEl.textContent = subParts.join(' · ');
+      poolSubEl.classList.remove('d-none');
+    } else {
+      poolSubEl.classList.add('d-none');
+      poolSubEl.textContent = '';
+    }
+
+    // Equal pool bar + Add member form toggling for 1-pool vs 2-pool
+    const equalSelector = document.getElementById('equal-pool-selector');
+    const equalHelp = document.getElementById('equal-pool-help');
+    const equalInput = document.getElementById('equal-pool-amount');
+    const singlePoolWrap = document.getElementById('add-member-single-pool-wrap');
+    const multiPoolWrap = document.getElementById('add-member-multi-pool-wrap');
+    const nameCol = document.getElementById('add-member-name-col');
+    const submitCol = document.getElementById('add-member-submit-col');
+
+    if (isMulti && pools.length >= 2) {
+      equalSelector.classList.remove('d-none');
+      equalSelector.innerHTML = '';
+      pools.forEach(function (p, idx) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        const isActive = p.poolId === state.selectedEqualPoolId;
+        btn.className = 'btn-pool-seg is-pool-' + (idx === 0 ? 'a' : 'b') + (isActive ? ' active' : '');
+        btn.textContent = p.name;
+        btn.addEventListener('click', function () {
+          state.selectedEqualPoolId = p.poolId;
+          equalInput.value = Number(p.defaultPool) || 0;
+          renderMembersTab();
+        });
+        equalSelector.appendChild(btn);
+      });
+      const selPool = getPoolById(state.selectedEqualPoolId) || pools[0];
+      if (document.activeElement !== equalInput) {
+        equalInput.value = Number(selPool.defaultPool) || 0;
+      }
+      equalHelp.textContent = 'ตั้งยอดเท่ากันเฉพาะสมาชิกที่เลือกเข้า "' + selPool.name + '" (ไม่กระทบอีกกอง)';
+
+      singlePoolWrap.classList.add('d-none');
+      multiPoolWrap.classList.remove('d-none');
+      nameCol.className = 'col-12';
+      submitCol.className = 'col-12 d-grid';
+      document.getElementById('new-member-pool-a-label').textContent = pools[0].name + ' (฿)';
+      document.getElementById('new-member-pool-b-label').textContent = pools[1].name + ' (฿)';
+      const inpA = document.getElementById('new-member-pool-a');
+      const inpB = document.getElementById('new-member-pool-b');
+      if (document.activeElement !== inpA && !document.getElementById('new-member-name').value.trim()) {
+        inpA.value = Number(pools[0].defaultPool) || 0;
+      }
+      if (document.activeElement !== inpB && !document.getElementById('new-member-name').value.trim()) {
+        inpB.value = Number(pools[1].defaultPool) || 0;
+      }
+    } else {
+      equalSelector.classList.add('d-none');
+      equalSelector.innerHTML = '';
+      equalHelp.textContent = 'ยอดนี้จะถูกเติมเป็นค่าเริ่มต้นให้อัตโนมัติตอนเพิ่มเพื่อนคนถัดไป (หากบางคนยังไม่จ่าย แก้รายคนเป็น 0 ได้)';
+      singlePoolWrap.classList.remove('d-none');
+      multiPoolWrap.classList.add('d-none');
+      nameCol.className = 'col-12 col-sm-6';
+      submitCol.className = 'col-5 col-sm-3 d-grid';
+    }
 
     const container = document.getElementById('member-list-container');
     if (members.length === 0) {
@@ -2603,7 +3223,7 @@
       const row = document.createElement('div');
       row.className = 'member-row' + (flags.present ? ' is-present' : '');
 
-      // Row 1: Name + Remove (secretary) / Pool badge (viewer)
+      // Row 1: Name + Remove (secretary) / Pool badge(s) (viewer)
       const header = document.createElement('div');
       header.className = 'member-header' + (canEdit ? '' : ' no-mb');
 
@@ -2626,6 +3246,18 @@
           handleRemoveMember(m.name);
         });
         header.appendChild(btnRemove);
+      } else if (isMulti && pools.length >= 2) {
+        const group = document.createElement('div');
+        group.className = 'pool-readonly-group';
+        pools.slice(0, 2).forEach(function (p, idx) {
+          const info = getMemberPoolInfo(m, p.poolId);
+          const pill = document.createElement('span');
+          pill.className = 'pool-readonly-pill pool-' + (idx === 0 ? 'a' : 'b');
+          const shortName = formatShortPoolName(p.name, 8);
+          pill.textContent = shortName + ' ' + formatMoney(info.initialPool);
+          group.appendChild(pill);
+        });
+        header.appendChild(group);
       } else {
         const poolBadge = document.createElement('span');
         poolBadge.className = 'pool-readonly-badge';
@@ -2635,7 +3267,109 @@
 
       row.appendChild(header);
 
-      if (canEdit) {
+      if (canEdit && isMulti && pools.length >= 2) {
+        const pA = pools[0];
+        const pB = pools[1];
+        const infoA = getMemberPoolInfo(m, pA.poolId);
+        const infoB = getMemberPoolInfo(m, pB.poolId);
+
+        // Row 2: [มาแล้ว] + [กอง A] + [กอง B]
+        const toggles = document.createElement('div');
+        toggles.className = 'member-toggles is-multi';
+
+        const btnPresent = document.createElement('button');
+        btnPresent.type = 'button';
+        btnPresent.className = 'btn-toggle-status' + (flags.present ? ' present-on' : '');
+        btnPresent.innerHTML = flags.present ? icon('check') + ' มาแล้ว' : icon('clock') + ' ยังไม่มา';
+        btnPresent.addEventListener('click', function () {
+          handleUpdateMemberFlags(m.name, !flags.present, flags.drinker);
+        });
+
+        const btnPoolA = document.createElement('button');
+        btnPoolA.type = 'button';
+        btnPoolA.className = 'btn-toggle-status' + (infoA.joined ? ' pool-a-on' : '');
+        btnPoolA.title = pA.name;
+        btnPoolA.innerHTML = (infoA.joined ? icon('check') + ' ' : '') + escapeHtml(pA.name);
+        btnPoolA.addEventListener('click', function () {
+          handleUpdateMemberFlags(m.name, flags.present, flags.drinker, pA.poolId, !infoA.joined);
+        });
+
+        const btnPoolB = document.createElement('button');
+        btnPoolB.type = 'button';
+        btnPoolB.className = 'btn-toggle-status' + (infoB.joined ? ' pool-b-on' : '');
+        btnPoolB.title = pB.name;
+        btnPoolB.innerHTML = (infoB.joined ? icon('check') + ' ' : '') + escapeHtml(pB.name);
+        btnPoolB.addEventListener('click', function () {
+          handleUpdateMemberFlags(m.name, flags.present, flags.drinker, pB.poolId, !infoB.joined);
+        });
+
+        toggles.appendChild(btnPresent);
+        toggles.appendChild(btnPoolA);
+        toggles.appendChild(btnPoolB);
+        row.appendChild(toggles);
+
+        // Row 3: Dual inputs A/B + ONE Save button
+        const multiEdit = document.createElement('div');
+        multiEdit.className = 'pool-multi-edit';
+
+        const inputsWrap = document.createElement('div');
+        inputsWrap.className = 'pool-multi-inputs';
+
+        const shortA = formatShortPoolName(pA.name, 7);
+        const shortB = formatShortPoolName(pB.name, 7);
+
+        const grpA = document.createElement('div');
+        grpA.className = 'input-group input-group-sm pool-mini-group pool-a';
+        const lblA = document.createElement('span');
+        lblA.className = 'input-group-text';
+        lblA.title = pA.name;
+        lblA.textContent = shortA;
+        const inputA = document.createElement('input');
+        inputA.type = 'number';
+        inputA.className = 'form-control';
+        inputA.min = '0';
+        inputA.step = '1';
+        inputA.value = infoA.initialPool;
+        inputA.inputMode = 'decimal';
+        inputA.setAttribute('aria-label', pA.name + ' ของ ' + m.name);
+        grpA.appendChild(lblA);
+        grpA.appendChild(inputA);
+
+        const grpB = document.createElement('div');
+        grpB.className = 'input-group input-group-sm pool-mini-group pool-b';
+        const lblB = document.createElement('span');
+        lblB.className = 'input-group-text';
+        lblB.title = pB.name;
+        lblB.textContent = shortB;
+        const inputB = document.createElement('input');
+        inputB.type = 'number';
+        inputB.className = 'form-control';
+        inputB.min = '0';
+        inputB.step = '1';
+        inputB.value = infoB.initialPool;
+        inputB.inputMode = 'decimal';
+        inputB.setAttribute('aria-label', pB.name + ' ของ ' + m.name);
+        grpB.appendChild(lblB);
+        grpB.appendChild(inputB);
+
+        inputsWrap.appendChild(grpA);
+        inputsWrap.appendChild(grpB);
+
+        const btnSavePool = document.createElement('button');
+        btnSavePool.type = 'button';
+        btnSavePool.className = 'btn btn-outline-primary btn-save-pool';
+        btnSavePool.textContent = 'บันทึก';
+        btnSavePool.addEventListener('click', function () {
+          const allocations = {};
+          allocations[pA.poolId] = inputA.value === '' ? 0 : parseFloat(inputA.value);
+          allocations[pB.poolId] = inputB.value === '' ? 0 : parseFloat(inputB.value);
+          handleUpdateMultiPool(m.name, allocations);
+        });
+
+        multiEdit.appendChild(inputsWrap);
+        multiEdit.appendChild(btnSavePool);
+        row.appendChild(multiEdit);
+      } else if (canEdit) {
         // Row 2: Status toggles side-by-side
         const toggles = document.createElement('div');
         toggles.className = 'member-toggles';
@@ -2704,30 +3438,119 @@
     });
   }
 
+  function renderOrderPersonalPoolSelector() {
+    const wrap = document.getElementById('bill-personal-pool-wrap');
+    const bar = document.getElementById('bill-personal-pool-selector');
+    const payerVal = document.getElementById('bill-payer').value || '';
+    const isPoolPayer = payerVal === POOL_PAYER_NAME || payerVal.indexOf(POOL_OPTION_PREFIX) === 0;
+
+    if (!state.isMultiPool || isPoolPayer || !payerVal) {
+      wrap.classList.add('d-none');
+      bar.innerHTML = '';
+      return;
+    }
+
+    wrap.classList.remove('d-none');
+    bar.innerHTML = '';
+    const pools = getActivePools();
+    const choices = [{ poolId: '', label: 'ไม่ผูกกอง (กลาง)', cls: 'shared' }].concat(
+      pools.slice(0, 2).map(function (p, idx) {
+        return { poolId: p.poolId, label: p.name, cls: idx === 0 ? 'a' : 'b' };
+      })
+    );
+
+    choices.forEach(function (ch) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const active = (state.selectedOrderPoolId || '') === ch.poolId;
+      btn.className = 'btn-pool-seg is-pool-' + ch.cls + (active ? ' active' : '');
+      btn.textContent = ch.label;
+      btn.addEventListener('click', function () {
+        state.selectedOrderPoolId = ch.poolId;
+        renderOrderPersonalPoolSelector();
+        updateCrossPoolWarning();
+      });
+      bar.appendChild(btn);
+    });
+  }
+
+  function updateCrossPoolWarning() {
+    const warnEl = document.getElementById('order-cross-pool-warn');
+    if (!warnEl) return;
+    if (!state.isMultiPool) {
+      warnEl.classList.add('d-none');
+      warnEl.textContent = '';
+      return;
+    }
+    const payerVal = document.getElementById('bill-payer').value || '';
+    const parsed = parsePayerSelection(payerVal, state.selectedOrderPoolId, true);
+    const msg = getNonJoinedWarningText(parsed.poolId, state.selectedParticipants);
+    if (msg) {
+      warnEl.textContent = msg;
+      warnEl.classList.remove('d-none');
+    } else {
+      warnEl.classList.add('d-none');
+      warnEl.textContent = '';
+    }
+  }
+
   function renderOrderTab() {
+    const isMulti = state.isMultiPool;
+    const pools = getActivePools();
     const poolRemaining = Number(state.summary && state.summary.pool ? state.summary.pool.remaining : 0) || 0;
     const poolChip = document.getElementById('order-pool-chip');
-    poolChip.textContent = 'กองกลางเหลือ ' + formatMoney(poolRemaining);
-    poolChip.className = poolRemaining > 0
-      ? 'badge rounded-pill text-bg-primary bg-opacity-10 text-primary'
-      : 'badge rounded-pill text-bg-danger bg-opacity-10 text-danger';
+    const multiChips = document.getElementById('order-pool-chips-multi');
+
+    if (isMulti && pools.length >= 2) {
+      poolChip.classList.add('d-none');
+      multiChips.classList.remove('d-none');
+      multiChips.innerHTML = pools.slice(0, 2).map(function (p, idx) {
+        const ps = getPoolSummaryById(p.poolId);
+        const rem = ps ? (Number(ps.remaining) || 0) : 0;
+        const shortName = formatShortPoolName(p.name, 10);
+        const cls = rem > 0 ? ('pool-' + (idx === 0 ? 'a' : 'b')) : 'is-empty';
+        return '<span class="pool-chip-item ' + cls + '">' + escapeHtml(shortName) + ' ' + formatMoney(rem) + '</span>';
+      }).join('');
+    } else {
+      poolChip.classList.remove('d-none');
+      multiChips.classList.add('d-none');
+      multiChips.innerHTML = '';
+      poolChip.textContent = 'กองกลางเหลือ ' + formatMoney(poolRemaining);
+      poolChip.className = poolRemaining > 0
+        ? 'badge rounded-pill text-bg-primary bg-opacity-10 text-primary'
+        : 'badge rounded-pill text-bg-danger bg-opacity-10 text-danger';
+    }
 
     const payerSelect = document.getElementById('bill-payer');
     const prevValue = payerSelect.value;
     payerSelect.innerHTML = '';
 
     const poolHint = document.getElementById('pool-empty-hint');
-    if (poolRemaining > 0) {
+    let anyPoolAvailable = false;
+
+    if (isMulti && pools.length >= 2) {
+      pools.forEach(function (p) {
+        const ps = getPoolSummaryById(p.poolId);
+        const rem = ps ? (Number(ps.remaining) || 0) : 0;
+        if (rem > 0) {
+          anyPoolAvailable = true;
+          const optPool = document.createElement('option');
+          optPool.value = POOL_OPTION_PREFIX + p.poolId;
+          optPool.textContent = 'กองกลาง: ' + p.name + ' (คงเหลือ ' + formatMoney(rem) + ')';
+          payerSelect.appendChild(optPool);
+        }
+      });
+    } else if (poolRemaining > 0) {
+      anyPoolAvailable = true;
       const optPool = document.createElement('option');
       optPool.value = POOL_PAYER_NAME;
       optPool.textContent = 'เงินกองกลาง (คงเหลือ ' + formatMoney(poolRemaining) + ')';
       payerSelect.appendChild(optPool);
-      poolHint.classList.add('d-none');
-    } else {
-      poolHint.classList.remove('d-none');
     }
 
-    if (state.members.length === 0 && poolRemaining <= 0) {
+    poolHint.classList.toggle('d-none', anyPoolAvailable);
+
+    if (state.members.length === 0 && !anyPoolAvailable) {
       const optEmpty = document.createElement('option');
       optEmpty.value = '';
       optEmpty.textContent = '-- กรุณาเพิ่มสมาชิกก่อน --';
@@ -2746,10 +3569,74 @@
       payerSelect.value = prevValue;
     }
 
+    renderOrderPersonalPoolSelector();
+
+    // Dynamic quick-select bar
+    const quickBar = document.getElementById('order-quick-select-bar');
+    if (quickBar) {
+      quickBar.innerHTML = '';
+      const btnPresent = document.createElement('button');
+      btnPresent.type = 'button';
+      btnPresent.className = 'btn-quick';
+      btnPresent.innerHTML = icon('users') + '&nbsp;ทุกคนที่มา';
+      btnPresent.addEventListener('click', function () {
+        state.selectedParticipants.clear();
+        state.members.forEach(function (m) {
+          if (getMemberFlags(m).present) state.selectedParticipants.add(m.name);
+        });
+        renderOrderTab();
+      });
+      quickBar.appendChild(btnPresent);
+
+      if (isMulti && pools.length >= 2) {
+        pools.slice(0, 2).forEach(function (p) {
+          const btnPool = document.createElement('button');
+          btnPool.type = 'button';
+          btnPool.className = 'btn-quick';
+          btnPool.textContent = 'สมาชิก ' + p.name;
+          btnPool.addEventListener('click', function () {
+            state.selectedParticipants.clear();
+            state.members.forEach(function (m) {
+              const flags = getMemberFlags(m);
+              const info = getMemberPoolInfo(m, p.poolId);
+              if (flags.present && info.joined) state.selectedParticipants.add(m.name);
+            });
+            renderOrderTab();
+          });
+          quickBar.appendChild(btnPool);
+        });
+      } else {
+        const btnDrinkers = document.createElement('button');
+        btnDrinkers.type = 'button';
+        btnDrinkers.className = 'btn-quick';
+        btnDrinkers.innerHTML = icon('glass') + '&nbsp;เฉพาะคนหารเครื่องดื่ม';
+        btnDrinkers.addEventListener('click', function () {
+          state.selectedParticipants.clear();
+          state.members.forEach(function (m) {
+            const flags = getMemberFlags(m);
+            if (flags.present && flags.drinker) state.selectedParticipants.add(m.name);
+          });
+          renderOrderTab();
+        });
+        quickBar.appendChild(btnDrinkers);
+      }
+
+      const btnClear = document.createElement('button');
+      btnClear.type = 'button';
+      btnClear.className = 'btn-quick';
+      btnClear.textContent = 'ล้างทั้งหมด';
+      btnClear.addEventListener('click', function () {
+        state.selectedParticipants.clear();
+        renderOrderTab();
+      });
+      quickBar.appendChild(btnClear);
+    }
+
     const wrap = document.getElementById('order-participants-wrap');
     if (state.members.length === 0) {
       wrap.innerHTML = '<div class="empty-state w-100 py-2">กรุณาเพิ่มรายชื่อเพื่อนในแท็บแรกก่อนลงบิล</div>';
       updateSplitPreview();
+      updateCrossPoolWarning();
       return;
     }
 
@@ -2761,7 +3648,20 @@
       const isSelected = state.selectedParticipants.has(m.name);
       pill.className = 'member-pill' + (isSelected ? ' selected' : '');
       pill.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
-      const statusHint = !flags.present ? ' (ยังไม่มา)' : (!flags.drinker ? ' (ไม่หารเครื่องดื่ม)' : '');
+      let statusHint = '';
+      if (!flags.present) {
+        statusHint = ' (ยังไม่มา)';
+      } else if (isMulti && pools.length >= 2) {
+        const joinedNames = [];
+        pools.slice(0, 2).forEach(function (p) {
+          if (getMemberPoolInfo(m, p.poolId).joined) {
+            joinedNames.push(p.name.length > 5 ? p.name.slice(0, 4) + '…' : p.name);
+          }
+        });
+        statusHint = joinedNames.length === 0 ? ' (ไม่เข้ากอง)' : '';
+      } else if (!flags.drinker) {
+        statusHint = ' (ไม่หารเครื่องดื่ม)';
+      }
       pill.textContent = m.name + statusHint;
       pill.addEventListener('click', function () {
         let nextSelected;
@@ -2775,11 +3675,13 @@
         pill.classList.toggle('selected', nextSelected);
         pill.setAttribute('aria-pressed', nextSelected ? 'true' : 'false');
         updateSplitPreview();
+        updateCrossPoolWarning();
       });
       wrap.appendChild(pill);
     });
 
     updateSplitPreview();
+    updateCrossPoolWarning();
   }
 
   function updateSplitPreview() {
@@ -2863,73 +3765,214 @@
     return transfers;
   }
 
+  function renderPoolLedgerSettlementHtml(title, themeCls, poolSummary, treasurerLabel) {
+    const rem = Number(poolSummary.remaining) || 0;
+    const carry = Number(poolSummary.carryoverAmount) || 0;
+    const surplus = Number(poolSummary.roundingSurplus) || 0;
+    const list = Array.isArray(poolSummary.members) ? poolSummary.members : [];
+    const payList = [];
+    const recList = [];
+    let totalCollect = 0;
+    let totalRefund = 0;
+
+    list.forEach(function (m) {
+      const net = Number(m.net) || 0;
+      if (net < -0.005) {
+        const amt = Math.round(Math.abs(net) * 100) / 100;
+        payList.push({ name: m.name, amount: amt });
+        totalCollect += amt;
+      } else if (net > 0.005) {
+        const amt = Math.round(net * 100) / 100;
+        recList.push({ name: m.name, amount: amt });
+        totalRefund += amt;
+      }
+    });
+
+    totalCollect = Math.round(totalCollect * 100) / 100;
+    totalRefund = Math.round(totalRefund * 100) / 100;
+    const walletFinal = Math.round((rem + totalCollect - totalRefund) * 100) / 100;
+    const targetName = treasurerLabel || title;
+
+    let html = '<div class="settlement-section-card pool-' + themeCls + '">' +
+      '<div class="settlement-section-head">' +
+      '<span class="settlement-section-title">' + icon('pool') + ' ' + escapeHtml(title) + '</span>' +
+      (treasurerLabel ? '<span class="pool-treasurer-chip m-0">คนถือเงิน: ' + escapeHtml(treasurerLabel) + '</span>' : '') +
+      '</div>';
+
+    if (payList.length === 0 && recList.length === 0 && carry <= 0) {
+      html += '<div class="small text-muted py-2">เคลียร์ครบทุกยอดในกองนี้แล้ว</div>';
+    } else {
+      if (payList.length > 0) {
+        html += '<div class="small fw-semibold text-danger mb-2">ต้องโอนเข้ากอง (' + payList.length + ' คน)</div>';
+        payList.forEach(function (p) {
+          html += '<div class="settlement-item pay">' +
+            '<div class="d-flex justify-content-between align-items-center gap-2">' +
+            '<span class="fw-semibold member-who">' + avatarHtml(p.name) + escapeHtml(p.name) + '</span>' +
+            '<span class="net-badge-inline neg">โอน ' + formatMoney(p.amount) + '</span>' +
+            '</div>' +
+            '<div class="settlement-detail">→ โอนให้ <strong>' + escapeHtml(targetName) + '</strong> (' + escapeHtml(title) + ')</div>' +
+            '</div>';
+        });
+      }
+      if (recList.length > 0) {
+        html += '<div class="small fw-semibold text-success ' + (payList.length > 0 ? 'mt-2 ' : '') + 'mb-2">ได้รับคืนจากกอง (' + recList.length + ' คน)</div>';
+        recList.forEach(function (r) {
+          html += '<div class="settlement-item receive">' +
+            '<div class="d-flex justify-content-between align-items-center gap-2">' +
+            '<span class="fw-semibold member-who">' + avatarHtml(r.name) + escapeHtml(r.name) + '</span>' +
+            '<span class="net-badge-inline pos">รับคืน ' + formatMoney(r.amount) + '</span>' +
+            '</div>' +
+            '<div class="settlement-detail">← รับคืนจาก <strong>' + escapeHtml(targetName) + '</strong> (' + escapeHtml(title) + ')</div>' +
+            '</div>';
+        });
+      }
+    }
+
+    html += '<div class="secretary-wallet-box pool-' + themeCls + ' mt-2">' +
+      '<div class="fw-bold mb-1">' + icon('wallet') + ' กระเป๋า' + escapeHtml(title) + (treasurerLabel ? ' (' + escapeHtml(treasurerLabel) + ')' : '') + '</div>' +
+      (carry > 0 ? '<div class="wallet-row"><span>(รวมยกยอดรอบก่อน)</span><span class="fw-medium">' + formatMoney(carry) + '</span></div>' : '') +
+      '<div class="wallet-row"><span>คงเหลือก่อนเคลียร์</span><span class="fw-medium">' + formatMoney(rem) + '</span></div>' +
+      '<div class="wallet-row"><span>+ รับเพิ่ม</span><span class="text-success fw-medium">' + formatMoney(totalCollect) + '</span></div>' +
+      '<div class="wallet-row"><span>− โอนคืน</span><span class="text-danger fw-medium">' + formatMoney(totalRefund) + '</span></div>' +
+      '<div class="wallet-row total"><span>คงเหลือสุทธิ</span><span>' + formatMoney(walletFinal) + '</span></div>' +
+      (surplus > 0.005 ? '<div class="small text-muted mt-1">รวมเศษปัดขึ้น ' + formatMoney(surplus) + '</div>' : '') +
+      '</div></div>';
+
+    return html;
+  }
+
   function renderSummaryTab() {
     const summary = state.summary || {
       pool: { total: 0, carryover: 0, membersTotal: 0, used: 0, remaining: 0 },
+      pools: [],
+      shared: { totalSpent: 0, totalOwed: 0, roundingSurplus: 0, members: [] },
       totalSpent: 0,
       roundingSurplus: 0,
       members: []
     };
+    const isMulti = state.isMultiPool && getActivePools().length >= 2;
+    const pools = getActivePools();
     const pool = summary.pool || { total: 0, carryover: 0, membersTotal: 0, used: 0, remaining: 0 };
     const carryover = Number(pool.carryover) || 0;
 
     const poolCard = document.getElementById('pool-status-card');
-    const poolBadge = document.getElementById('pool-status-badge');
-    const remEl = document.getElementById('summary-pool-remaining');
-    const noteEl = document.getElementById('pool-status-note');
-    const carryWrap = document.getElementById('pool-carryover-wrap');
+    const multiPoolCardsWrap = document.getElementById('multi-pool-status-cards');
 
-    document.getElementById('summary-pool-total').textContent = formatMoney(pool.total);
-    document.getElementById('summary-pool-used').textContent = formatMoney(pool.used);
-    remEl.textContent = formatMoney(pool.remaining);
-
-    if (carryover > 0) {
-      carryWrap.classList.remove('d-none');
-      carryWrap.innerHTML = '<span class="carryover-chip">↪ รวมเงินยกยอดจากรอบก่อน ' + formatMoney(carryover) + '</span>';
+    if (isMulti) {
+      poolCard.classList.add('d-none');
+      multiPoolCardsWrap.classList.remove('d-none');
+      multiPoolCardsWrap.innerHTML = pools.slice(0, 2).map(function (p, idx) {
+        const ps = getPoolSummaryById(p.poolId) || {
+          total: 0, carryoverAmount: 0, used: 0, remaining: 0
+        };
+        const pTotal = Number(ps.total) || 0;
+        const pUsed = Number(ps.used) || 0;
+        const pRem = Number(ps.remaining) || 0;
+        const pCarry = Number(ps.carryoverAmount) || 0;
+        const theme = idx === 0 ? 'a' : 'b';
+        const isNeg = pRem < 0;
+        let badgeHtml = '<span class="badge rounded-pill text-bg-success">พร้อมใช้</span>';
+        let noteHtml = '<div class="small mt-2 mb-0 text-success-emphasis">คงเหลือพร้อมใช้ ' + formatMoney(pRem) + '</div>';
+        if (isNeg) {
+          badgeHtml = '<span class="badge rounded-pill text-bg-danger">ไม่พอ</span>';
+          noteHtml = '<div class="small mt-2 mb-0 text-danger fw-medium">' + icon('warn') + ' ใช้เกินกอง ' + formatMoney(Math.abs(pRem)) + '</div>';
+        } else if (pTotal === 0 && pRem === 0) {
+          badgeHtml = '<span class="badge rounded-pill text-bg-secondary">ยังไม่ตั้งยอด</span>';
+          noteHtml = '<div class="small mt-2 mb-0 text-muted">ยังไม่มีเงินเข้ากองนี้</div>';
+        } else if (pRem === 0) {
+          badgeHtml = '<span class="badge rounded-pill text-bg-secondary">ใช้ครบพอดี</span>';
+          noteHtml = '<div class="small mt-2 mb-0 text-muted">ใช้เงินกองนี้หมดพอดีแล้ว</div>';
+        }
+        return '<div class="pool-status-card pool-theme-' + theme + (isNeg ? ' is-negative' : '') + '">' +
+          '<div class="d-flex justify-content-between align-items-center gap-2">' +
+          '<div class="fw-bold text-truncate">' + icon('pool') + ' ' + escapeHtml(p.name) + '</div>' +
+          badgeHtml +
+          '</div>' +
+          (p.treasurerName ? '<div><span class="pool-treasurer-chip">คนถือเงิน: ' + escapeHtml(p.treasurerName) + '</span></div>' : '') +
+          '<div class="pool-metrics">' +
+          '<div class="pool-metric-item"><div class="pool-metric-label">รวม</div><div class="pool-metric-val">' + formatMoney(pTotal) + '</div></div>' +
+          '<div class="pool-metric-item"><div class="pool-metric-label">ใช้ไป</div><div class="pool-metric-val text-warning-emphasis">' + formatMoney(pUsed) + '</div></div>' +
+          '<div class="pool-metric-item"><div class="pool-metric-label">คงเหลือ</div><div class="pool-metric-val ' + (isNeg ? 'text-danger' : (pRem > 0 ? 'text-success' : 'text-muted')) + '">' + formatMoney(pRem) + '</div></div>' +
+          '</div>' +
+          (pCarry > 0 ? '<div><span class="carryover-chip">↪ ยกยอด ' + formatMoney(pCarry) + '</span></div>' : '') +
+          noteHtml +
+          '</div>';
+      }).join('');
     } else {
-      carryWrap.classList.add('d-none');
-      carryWrap.innerHTML = '';
-    }
+      poolCard.classList.remove('d-none');
+      multiPoolCardsWrap.classList.add('d-none');
+      multiPoolCardsWrap.innerHTML = '';
 
-    if (pool.remaining < 0) {
-      poolCard.classList.add('is-negative');
-      remEl.className = 'pool-metric-val text-danger';
-      poolBadge.className = 'badge rounded-pill text-bg-danger';
-      poolBadge.textContent = 'กองกลางไม่พอ';
-      noteEl.className = 'small mt-2 mb-0 text-danger fw-medium';
-      noteEl.innerHTML = icon('warn') + ' ใช้กองกลางเกินไป ' + formatMoney(Math.abs(pool.remaining)) + ' กรุณาเคลียร์ยอดเพิ่มตามตารางด้านล่าง';
-    } else if (pool.remaining === 0 && pool.total === 0) {
-      poolCard.classList.remove('is-negative');
-      remEl.className = 'pool-metric-val text-muted';
-      poolBadge.className = 'badge rounded-pill text-bg-secondary';
-      poolBadge.textContent = 'ยังไม่ตั้งกองกลาง';
-      noteEl.className = 'small mt-2 mb-0 text-muted';
-      noteEl.textContent = 'ยังไม่ได้เก็บเงินกองกลาง สามารถเพิ่มได้ที่แท็บแรก';
-    } else if (pool.remaining === 0) {
-      poolCard.classList.remove('is-negative');
-      remEl.className = 'pool-metric-val text-dark';
-      poolBadge.className = 'badge rounded-pill text-bg-secondary';
-      poolBadge.textContent = 'ใช้ครบพอดี';
-      noteEl.className = 'small mt-2 mb-0 text-muted';
-      noteEl.textContent = 'ใช้เงินกองกลางหมดพอดีแล้ว';
-    } else {
-      poolCard.classList.remove('is-negative');
-      remEl.className = 'pool-metric-val text-success';
-      poolBadge.className = 'badge rounded-pill text-bg-success';
-      poolBadge.textContent = 'คงเหลือพร้อมใช้';
-      noteEl.className = 'small mt-2 mb-0 text-success-emphasis';
-      noteEl.textContent = 'ยังมีเงินกองกลางเหลือ ' + formatMoney(pool.remaining) + ' ใช้จ่ายรอบถัดไปหรือคืนเพื่อนตอนปิดวงได้';
+      const poolBadge = document.getElementById('pool-status-badge');
+      const remEl = document.getElementById('summary-pool-remaining');
+      const noteEl = document.getElementById('pool-status-note');
+      const carryWrap = document.getElementById('pool-carryover-wrap');
+
+      document.getElementById('summary-pool-total').textContent = formatMoney(pool.total);
+      document.getElementById('summary-pool-used').textContent = formatMoney(pool.used);
+      remEl.textContent = formatMoney(pool.remaining);
+
+      if (carryover > 0) {
+        carryWrap.classList.remove('d-none');
+        carryWrap.innerHTML = '<span class="carryover-chip">↪ รวมเงินยกยอดจากรอบก่อน ' + formatMoney(carryover) + '</span>';
+      } else {
+        carryWrap.classList.add('d-none');
+        carryWrap.innerHTML = '';
+      }
+
+      if (pool.remaining < 0) {
+        poolCard.classList.add('is-negative');
+        remEl.className = 'pool-metric-val text-danger';
+        poolBadge.className = 'badge rounded-pill text-bg-danger';
+        poolBadge.textContent = 'กองกลางไม่พอ';
+        noteEl.className = 'small mt-2 mb-0 text-danger fw-medium';
+        noteEl.innerHTML = icon('warn') + ' ใช้กองกลางเกินไป ' + formatMoney(Math.abs(pool.remaining)) + ' กรุณาเคลียร์ยอดเพิ่มตามตารางด้านล่าง';
+      } else if (pool.remaining === 0 && pool.total === 0) {
+        poolCard.classList.remove('is-negative');
+        remEl.className = 'pool-metric-val text-muted';
+        poolBadge.className = 'badge rounded-pill text-bg-secondary';
+        poolBadge.textContent = 'ยังไม่ตั้งกองกลาง';
+        noteEl.className = 'small mt-2 mb-0 text-muted';
+        noteEl.textContent = 'ยังไม่ได้เก็บเงินกองกลาง สามารถเพิ่มได้ที่แท็บแรก';
+      } else if (pool.remaining === 0) {
+        poolCard.classList.remove('is-negative');
+        remEl.className = 'pool-metric-val text-dark';
+        poolBadge.className = 'badge rounded-pill text-bg-secondary';
+        poolBadge.textContent = 'ใช้ครบพอดี';
+        noteEl.className = 'small mt-2 mb-0 text-muted';
+        noteEl.textContent = 'ใช้เงินกองกลางหมดพอดีแล้ว';
+      } else {
+        poolCard.classList.remove('is-negative');
+        remEl.className = 'pool-metric-val text-success';
+        poolBadge.className = 'badge rounded-pill text-bg-success';
+        poolBadge.textContent = 'คงเหลือพร้อมใช้';
+        noteEl.className = 'small mt-2 mb-0 text-success-emphasis';
+        noteEl.textContent = 'ยังมีเงินกองกลางเหลือ ' + formatMoney(pool.remaining) + ' ใช้จ่ายรอบถัดไปหรือคืนเพื่อนตอนปิดวงได้';
+      }
     }
 
     document.getElementById('summary-total-spent').textContent = 'รวมบิล ' + formatMoney(summary.totalSpent || 0);
 
-    // ตารางสรุปยอดสุทธิรายบุคคล
+    // ตารางสรุปยอดสุทธิรายบุคคล (5 คอลัมน์เดิมเสมอ)
     const tbody = document.getElementById('summary-table-body');
+    const breakdownToggleWrap = document.getElementById('summary-breakdown-toggle-wrap');
+    const breakdownToggleBtn = document.getElementById('btn-toggle-pool-breakdown');
     const memberSummaries = Array.isArray(summary.members) ? summary.members : [];
+
+    if (isMulti && memberSummaries.length > 0) {
+      breakdownToggleWrap.classList.remove('d-none');
+      breakdownToggleBtn.textContent = state.showPoolBreakdown
+        ? 'ซ่อนรายละเอียดแยกกอง'
+        : 'ดูแยกกอง ' + pools.slice(0, 2).map(function (p) { return p.name; }).join(' / ');
+    } else {
+      breakdownToggleWrap.classList.add('d-none');
+    }
+
     if (memberSummaries.length === 0) {
       tbody.innerHTML = '<tr><td colspan="5" class="text-center text-muted py-3">ยังไม่มีรายชื่อเพื่อน</td></tr>';
     } else {
-      tbody.innerHTML = memberSummaries.map(function (m) {
+      const rowsHtml = [];
+      memberSummaries.forEach(function (m) {
         const net = Number(m.net) || 0;
         let badgeHtml = '<span class="net-badge zero"><span>พอดี</span><span class="net-amt">฿0</span></span>';
         if (net > 0.005) {
@@ -2938,14 +3981,41 @@
           badgeHtml = '<span class="net-badge neg"><span>ต้องโอนเพิ่ม</span><span class="net-amt">' + formatMoney(Math.abs(net)) + '</span></span>';
         }
 
-        return '<tr>' +
+        rowsHtml.push('<tr>' +
           '<td class="fw-medium col-name">' + escapeHtml(m.name) + '</td>' +
           '<td class="text-end">' + formatMoney(m.initialPool) + '</td>' +
           '<td class="text-end">' + formatMoney(m.personalPaid) + '</td>' +
           '<td class="text-end">' + formatMoney(m.owed) + '</td>' +
           '<td class="text-end">' + badgeHtml + '</td>' +
-          '</tr>';
-      }).join('');
+          '</tr>');
+
+        if (isMulti && state.showPoolBreakdown && m.byPool) {
+          pools.slice(0, 2).forEach(function (p, idx) {
+            const bp = m.byPool[p.poolId];
+            if (!bp) return;
+            const bpNet = Number(bp.net) || 0;
+            rowsHtml.push('<tr class="summary-breakdown-row">' +
+              '<td><span class="summary-breakdown-label pool-' + (idx === 0 ? 'a' : 'b') + '">' + escapeHtml(p.name) + '</span></td>' +
+              '<td class="text-end">' + formatMoney(bp.initialPool) + '</td>' +
+              '<td class="text-end">' + formatMoney(bp.personalPaid) + '</td>' +
+              '<td class="text-end">' + formatMoney(bp.owed) + '</td>' +
+              '<td class="text-end fw-semibold ' + (bpNet > 0.005 ? 'text-success' : (bpNet < -0.005 ? 'text-danger' : 'text-muted')) + '">' + (bpNet > 0.005 ? '+' : '') + formatMoney(bpNet) + '</td>' +
+              '</tr>');
+          });
+          const sh = m.byPool.__shared__;
+          if (sh && ((Number(sh.personalPaid) || 0) !== 0 || (Number(sh.owed) || 0) !== 0)) {
+            const shNet = Number(sh.net) || 0;
+            rowsHtml.push('<tr class="summary-breakdown-row">' +
+              '<td><span class="summary-breakdown-label pool-shared">ของกลาง</span></td>' +
+              '<td class="text-end">-</td>' +
+              '<td class="text-end">' + formatMoney(sh.personalPaid) + '</td>' +
+              '<td class="text-end">' + formatMoney(sh.owed) + '</td>' +
+              '<td class="text-end fw-semibold ' + (shNet > 0.005 ? 'text-success' : (shNet < -0.005 ? 'text-danger' : 'text-muted')) + '">' + (shNet > 0.005 ? '+' : '') + formatMoney(shNet) + '</td>' +
+              '</tr>');
+          }
+        }
+      });
+      tbody.innerHTML = rowsHtml.join('');
     }
 
     const roundingNote = document.getElementById('rounding-note');
@@ -2957,12 +4027,52 @@
       roundingNote.style.display = 'none';
     }
 
-    // แจกแจงโอนเงิน: ถ้ามีเงินกองกลาง (รวม carryover) -> เคลียร์ผ่านกองกลาง (เลขา) คนเดียว (1 คน = 1 สลิป)
+    // แจกแจงโอนเงิน
     const settlementContainer = document.getElementById('settlement-container');
     const settlementTitle = document.getElementById('settlement-title');
     const hasPool = (Number(pool.total) || 0) > 0 || (Number(pool.used) || 0) > 0;
 
-    if (hasPool) {
+    if (isMulti && state.hasSeparateTreasurers) {
+      settlementTitle.innerHTML = icon('transfer') + ' สรุปการเคลียร์เงิน (แยกสลิปตามกอง)';
+      let html = '<div class="small text-muted mb-3">แต่ละกองมีคนถือเงินคนละคน — โอนและรับคืนแยกตามกองเพื่อให้เงินในมือแต่ละคนลงตัวพอดี</div>';
+      pools.slice(0, 2).forEach(function (p, idx) {
+        const ps = getPoolSummaryById(p.poolId) || {
+          remaining: 0, carryoverAmount: 0, roundingSurplus: 0, members: []
+        };
+        html += renderPoolLedgerSettlementHtml(p.name, idx === 0 ? 'a' : 'b', ps, p.treasurerName);
+      });
+
+      const shared = summary.shared || { totalSpent: 0, members: [] };
+      if ((Number(shared.totalSpent) || 0) > 0) {
+        const sharedTransfers = computeSettlements({ pool: { remaining: 0 }, roundingSurplus: shared.roundingSurplus || 0, members: shared.members || [] });
+        html += '<div class="settlement-section-card pool-shared">' +
+          '<div class="settlement-section-head">' +
+          '<span class="settlement-section-title">' + icon('receipt') + ' บิลของกลางไม่ผูกกอง</span>' +
+          '<span class="pool-treasurer-chip m-0">โอนตรงระหว่างเพื่อน</span>' +
+          '</div>';
+        const nonPoolTransfers = sharedTransfers.filter(function (t) { return !t.fromIsPool && !t.toIsPool; });
+        if (nonPoolTransfers.length === 0) {
+          html += '<div class="small text-muted py-1">เคลียร์ครบแล้ว ไม่มีใครค้างจ่าย</div>';
+        } else {
+          nonPoolTransfers.forEach(function (t) {
+            html += '<div class="settlement-item pay">' +
+              '<div class="d-flex justify-content-between align-items-center gap-2">' +
+              '<span class="fw-semibold member-who">' + avatarHtml(t.from) + escapeHtml(t.from) + '</span>' +
+              '<span class="net-badge-inline neg">โอน ' + formatMoney(t.amount) + '</span>' +
+              '</div>' +
+              '<div class="settlement-detail">→ โอนให้ <strong>' + escapeHtml(t.to) + '</strong> (บิลของกลาง)</div>' +
+              '</div>';
+          });
+        }
+        const sharedSurplus = Number(shared.roundingSurplus) || 0;
+        if (sharedSurplus > 0.005) {
+          html += '<div class="small text-muted mt-2">* มีเศษปัดขึ้นจากบิลของกลาง ' + formatMoney(sharedSurplus) + ' (เก็บที่ผู้สำรองจ่าย)</div>';
+        }
+        html += '</div>';
+      }
+
+      settlementContainer.innerHTML = html;
+    } else if (hasPool) {
       settlementTitle.innerHTML = icon('transfer') + ' สรุปการเคลียร์เงิน (ผ่านกองกลาง / เลขา)';
       const payList = [];
       const recList = [];
@@ -2973,14 +4083,36 @@
         const net = Number(m.net) || 0;
         if (net < -0.005) {
           const amt = Math.round(Math.abs(net) * 100) / 100;
-          payList.push({ name: m.name, amount: amt });
+          payList.push({ name: m.name, amount: amt, byPool: m.byPool });
           totalCollect += amt;
         } else if (net > 0.005) {
           const amt = Math.round(net * 100) / 100;
-          recList.push({ name: m.name, amount: amt });
+          recList.push({ name: m.name, amount: amt, byPool: m.byPool });
           totalRefund += amt;
         }
       });
+
+      function formatMemberBreakdownText(byPool) {
+        if (!isMulti || !byPool) return '';
+        const parts = [];
+        pools.slice(0, 2).forEach(function (p) {
+          const bp = byPool[p.poolId];
+          if (!bp) return;
+          const n = Number(bp.net) || 0;
+          if (Math.abs(n) > 0.005) {
+            const sn = formatShortPoolName(p.name, 10);
+            parts.push(sn + ': ' + (n > 0 ? '+' : '') + formatMoney(n));
+          }
+        });
+        const sh = byPool.__shared__;
+        if (sh) {
+          const sn = Number(sh.net) || 0;
+          if (Math.abs(sn) > 0.005) {
+            parts.push('กลาง: ' + (sn > 0 ? '+' : '') + formatMoney(sn));
+          }
+        }
+        return parts.length > 0 ? '<div class="settlement-breakdown-line">' + escapeHtml(parts.join(' · ')) + '</div>' : '';
+      }
 
       totalCollect = Math.round(totalCollect * 100) / 100;
       totalRefund = Math.round(totalRefund * 100) / 100;
@@ -2989,7 +4121,10 @@
       if (payList.length === 0 && recList.length === 0 && carryover <= 0) {
         settlementContainer.innerHTML = '<div class="empty-state py-3"><div class="mascot-scene is-trio"><svg aria-hidden="true"><use href="#m-trio"/></svg></div>เคลียร์ครบทุกยอดแล้ว ไม่มีใครค้างจ่าย</div>';
       } else {
-        let html = '<div class="small text-muted mb-3">เคลียร์กับ <strong><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;กองกลาง (เลขา)</strong> คนเดียว — แต่ละคนโอนหรือรับคืนเพียง <strong>1 สลิปจบ</strong> ไม่ต้องโอนข้ามกันไปมา</div>';
+        const treasurerHint = isMulti && pools[0] && pools[0].treasurerName
+          ? ' (' + escapeHtml(pools[0].treasurerName) + ')'
+          : ' (เลขา)';
+        let html = '<div class="small text-muted mb-3">เคลียร์กับ <strong><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;กองกลาง' + treasurerHint + '</strong> คนเดียว — แต่ละคนโอนหรือรับคืนเพียง <strong>1 สลิปจบ</strong> ไม่ต้องโอนข้ามกันไปมา</div>';
 
         if (payList.length > 0) {
           html += '<div class="small fw-semibold text-danger mb-2">ฝั่งต้องโอนเพิ่ม (' + payList.length + ' คน)</div>';
@@ -3000,7 +4135,8 @@
               '<span class="net-badge-inline neg">ต้องโอนเพิ่ม ' + formatMoney(p.amount) + '</span>' +
               '</div>' +
               '<div class="settlement-detail">' +
-              '<div class="settlement-line">→ โอนเข้า <strong><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;กองกลาง (เลขา)</strong> จำนวน <strong>' + formatMoney(p.amount) + '</strong></div>' +
+              '<div class="settlement-line">→ โอนเข้า <strong><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;กองกลาง' + treasurerHint + '</strong> จำนวน <strong>' + formatMoney(p.amount) + '</strong></div>' +
+              formatMemberBreakdownText(p.byPool) +
               '</div>' +
               '</div>';
           });
@@ -3015,7 +4151,8 @@
               '<span class="net-badge-inline pos">ได้รับคืน ' + formatMoney(r.amount) + '</span>' +
               '</div>' +
               '<div class="settlement-detail">' +
-              '<div class="settlement-line">← รับคืนจาก <strong><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;กองกลาง (เลขา)</strong> จำนวน <strong>' + formatMoney(r.amount) + '</strong></div>' +
+              '<div class="settlement-line">← รับคืนจาก <strong><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;กองกลาง' + treasurerHint + '</strong> จำนวน <strong>' + formatMoney(r.amount) + '</strong></div>' +
+              formatMemberBreakdownText(r.byPool) +
               '</div>' +
               '</div>';
           });
@@ -3030,12 +4167,22 @@
           finalNote = 'ยอดคงเหลือติดลบ กรุณาตรวจสอบรายการบิล';
         }
 
+        let multiPoolWalletRows = '';
+        if (isMulti) {
+          pools.slice(0, 2).forEach(function (p) {
+            const ps = getPoolSummaryById(p.poolId);
+            const pr = ps ? (Number(ps.remaining) || 0) : 0;
+            multiPoolWalletRows += '<div class="wallet-row"><span>· ' + escapeHtml(p.name) + ' คงเหลือก่อนเคลียร์</span><span class="fw-medium">' + formatMoney(pr) + '</span></div>';
+          });
+        }
+
         html += '<div class="secretary-wallet-box">' +
-          '<div class="fw-bold text-primary-emphasis mb-2"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>&nbsp;สรุปกระเป๋าเงินกองกลาง (เลขา)</div>' +
+          '<div class="fw-bold text-primary-emphasis mb-2"><svg class="ico" aria-hidden="true"><use href="#i-wallet"/></svg>&nbsp;สรุปกระเป๋าเงินกองกลาง' + treasurerHint + '</div>' +
+          multiPoolWalletRows +
           (carryover > 0
             ? '<div class="wallet-row"><span>(รวมเงินยกยอดจากรอบก่อน)</span><span class="text-primary fw-medium">' + formatMoney(carryover) + '</span></div>'
             : '') +
-          '<div class="wallet-row"><span>กองกลางคงเหลือก่อนเคลียร์</span><span class="fw-medium">' + formatMoney(pool.remaining) + '</span></div>' +
+          '<div class="wallet-row"><span>กองกลางรวมคงเหลือก่อนเคลียร์</span><span class="fw-medium">' + formatMoney(pool.remaining) + '</span></div>' +
           '<div class="wallet-row"><span>+ รับเพิ่มจากเพื่อนที่ติดลบ</span><span class="text-success fw-medium">' + formatMoney(totalCollect) + '</span></div>' +
           '<div class="wallet-row"><span>− โอนคืนเพื่อนที่ได้เครดิต</span><span class="text-danger fw-medium">' + formatMoney(totalRefund) + '</span></div>' +
           '<div class="wallet-row total"><span>คงเหลือสุทธิในกองกลาง</span><span>' + formatMoney(walletFinal) + '</span></div>' +
@@ -3126,8 +4273,17 @@
       history.forEach(function (h) {
         const cat = CATEGORY_META[h.category] || CATEGORY_META.drink;
         const isPoolPayer = h.payer === POOL_PAYER_NAME;
+        const hPoolId = h.poolId || '';
+        const hPool = getPoolById(hPoolId);
+        const hPoolName = h.poolName || (hPool ? hPool.name : '');
+        const hPoolTheme = getPoolTheme(hPoolId);
+        const poolBadge = isMulti
+          ? (hPoolId && hPoolName
+            ? '<span class="badge rounded-pill badge-pool-' + hPoolTheme + '">' + escapeHtml(hPoolName) + '</span>'
+            : '<span class="badge rounded-pill badge-pool-shared">ของกลาง</span>')
+          : '';
         const payerBadge = isPoolPayer
-          ? '<span class="badge rounded-pill badge-payer-pool"><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;จ่ายจากกองกลาง</span>'
+          ? '<span class="badge rounded-pill badge-payer-pool"><svg class="ico" aria-hidden="true"><use href="#i-pool"/></svg>&nbsp;จ่ายจาก' + (isMulti && hPoolName ? escapeHtml(hPoolName) : 'กองกลาง') + '</span>'
           : '<span class="badge rounded-pill badge-payer-person"><svg class="ico" aria-hidden="true"><use href="#i-user"/></svg>&nbsp;' + escapeHtml(h.payer || '-') + ' สำรอง</span>';
         const participantsList = Array.isArray(h.participants) ? h.participants : [];
         const pCount = Number(h.participantsCount) || participantsList.length;
@@ -3151,6 +4307,7 @@
           '<div class="history-title">' + escapeHtml(h.description) + '</div>' +
           '<div class="mt-1 d-flex flex-wrap gap-1 align-items-center">' +
           '<span class="badge rounded-pill ' + cat.badgeClass + '">' + icon(cat.icon) + ' ' + cat.label + '</span>' +
+          poolBadge +
           payerBadge +
           '</div>' +
           '</div>' +
@@ -3202,42 +4359,151 @@
         '<input id="swal-ses-venue" class="form-control" placeholder="เช่น ร้านนั่งชิลทองหล่อ (ไม่ระบุก็ได้)">' +
         '<label class="form-label" for="swal-ses-date">วันที่</label>' +
         '<input id="swal-ses-date" class="form-control" value="' + escapeHtml(todayDateLabel()) + '">' +
+        '<div class="form-check form-switch mt-3">' +
+        '<input class="form-check-input" type="checkbox" role="switch" id="swal-ses-multi-toggle">' +
+        '<label class="form-check-label small fw-semibold" for="swal-ses-multi-toggle">แยกกองกลาง 2 กอง</label>' +
+        '</div>' +
+        '<div id="swal-ses-single-wrap">' +
         '<label class="form-label" for="swal-ses-pool">กองกลางเริ่มต้นต่อคน (฿)</label>' +
         '<input id="swal-ses-pool" type="number" min="0" step="1" class="form-control" value="' + escapeHtml(suggestedPool) + '">' +
         '<label class="form-label" for="swal-ses-carry">เงินยกยอดจากรอบก่อน (฿)</label>' +
         '<input id="swal-ses-carry" type="number" min="0" step="0.01" class="form-control" value="0">' +
         '<div class="form-text">ถ้าไม่มีเงินทบจากรอบก่อน ปล่อยเป็น 0 ได้เลย</div>' +
+        '</div>' +
+        '<div id="swal-ses-multi-wrap" class="d-none">' +
+        '<div class="mt-2">' +
+        '<label class="form-label d-block mb-1">คนถือเงินกองกลาง</label>' +
+        '<div class="btn-group w-100 btn-group-sm" role="group">' +
+        '<input type="radio" class="btn-check" name="swal-ses-treas-mode" id="swal-ses-treas-same" value="same" checked>' +
+        '<label class="btn btn-outline-secondary" for="swal-ses-treas-same">คนเดียวกัน (1 สลิปจบ)</label>' +
+        '<input type="radio" class="btn-check" name="swal-ses-treas-mode" id="swal-ses-treas-sep" value="separate">' +
+        '<label class="btn btn-outline-secondary" for="swal-ses-treas-sep">คนละคนถือเงิน</label>' +
+        '</div>' +
+        '</div>' +
+        '<div class="swal-pool-box pool-a">' +
+        '<div class="swal-pool-title">กองที่ 1</div>' +
+        '<label class="form-label mt-0" for="swal-pa-name">ชื่อกอง <span class="text-danger">*</span></label>' +
+        '<input id="swal-pa-name" class="form-control form-control-sm" value="กองกลาง A" placeholder="เช่น กลุ่ม 1">' +
+        '<div class="row g-2">' +
+        '<div class="col-6"><label class="form-label" for="swal-pa-pool">ตั้งต้น/คน (฿)</label><input id="swal-pa-pool" type="number" min="0" step="1" class="form-control form-control-sm" value="500"></div>' +
+        '<div class="col-6"><label class="form-label" for="swal-pa-carry">ยกยอด (฿)</label><input id="swal-pa-carry" type="number" min="0" step="0.01" class="form-control form-control-sm" value="0"></div>' +
+        '</div>' +
+        '<div class="d-none" id="swal-pa-treas-wrap"><label class="form-label" for="swal-pa-treas">ชื่อคนถือเงินกองนี้ <span class="text-danger">*</span></label><input id="swal-pa-treas" class="form-control form-control-sm" placeholder="เช่น ต้น"></div>' +
+        '</div>' +
+        '<div class="swal-pool-box pool-b">' +
+        '<div class="swal-pool-title">กองที่ 2</div>' +
+        '<label class="form-label mt-0" for="swal-pb-name">ชื่อกอง <span class="text-danger">*</span></label>' +
+        '<input id="swal-pb-name" class="form-control form-control-sm" value="กองกลาง B" placeholder="เช่น กลุ่ม 2">' +
+        '<div class="row g-2">' +
+        '<div class="col-6"><label class="form-label" for="swal-pb-pool">ตั้งต้น/คน (฿)</label><input id="swal-pb-pool" type="number" min="0" step="1" class="form-control form-control-sm" value="300"></div>' +
+        '<div class="col-6"><label class="form-label" for="swal-pb-carry">ยกยอด (฿)</label><input id="swal-pb-carry" type="number" min="0" step="0.01" class="form-control form-control-sm" value="0"></div>' +
+        '</div>' +
+        '<div class="d-none" id="swal-pb-treas-wrap"><label class="form-label" for="swal-pb-treas">ชื่อคนถือเงินกองนี้ <span class="text-danger">*</span></label><input id="swal-pb-treas" class="form-control form-control-sm" placeholder="เช่น แนน"></div>' +
+        '</div>' +
+        '</div>' +
         '</div>',
       showCancelButton: true,
       confirmButtonText: 'สร้างรอบใหม่',
       cancelButtonText: 'ยกเลิก',
       confirmButtonColor: '#cf460a',
       focusConfirm: false,
+      didOpen: function () {
+        const toggle = document.getElementById('swal-ses-multi-toggle');
+        const singleWrap = document.getElementById('swal-ses-single-wrap');
+        const multiWrap = document.getElementById('swal-ses-multi-wrap');
+        const sameRadio = document.getElementById('swal-ses-treas-same');
+        const sepRadio = document.getElementById('swal-ses-treas-sep');
+        const treasWrapA = document.getElementById('swal-pa-treas-wrap');
+        const treasWrapB = document.getElementById('swal-pb-treas-wrap');
+
+        function syncMode() {
+          const isMulti = Boolean(toggle.checked);
+          singleWrap.classList.toggle('d-none', isMulti);
+          multiWrap.classList.toggle('d-none', !isMulti);
+          const isSep = Boolean(sepRadio.checked);
+          treasWrapA.classList.toggle('d-none', !isSep);
+          treasWrapB.classList.toggle('d-none', !isSep);
+        }
+        toggle.addEventListener('change', syncMode);
+        sameRadio.addEventListener('change', syncMode);
+        sepRadio.addEventListener('change', syncMode);
+        syncMode();
+      },
       preConfirm: function () {
         const title = document.getElementById('swal-ses-title').value.trim();
         const venue = document.getElementById('swal-ses-venue').value.trim();
         const dateLabel = document.getElementById('swal-ses-date').value.trim();
-        const defaultPool = parseFloat(document.getElementById('swal-ses-pool').value);
-        const carryoverAmount = parseFloat(document.getElementById('swal-ses-carry').value);
+        const isMulti = Boolean(document.getElementById('swal-ses-multi-toggle').checked);
 
         if (!title) {
           Swal.showValidationMessage('กรุณากรอกชื่อรอบสังสรรค์');
           return false;
         }
-        if (isNaN(defaultPool) || defaultPool < 0) {
-          Swal.showValidationMessage('กองกลางเริ่มต้นต้องมากกว่าหรือเท่ากับ 0');
+
+        if (!isMulti) {
+          const defaultPool = parseFloat(document.getElementById('swal-ses-pool').value);
+          const carryoverAmount = parseFloat(document.getElementById('swal-ses-carry').value);
+          if (isNaN(defaultPool) || defaultPool < 0) {
+            Swal.showValidationMessage('กองกลางเริ่มต้นต้องมากกว่าหรือเท่ากับ 0');
+            return false;
+          }
+          if (isNaN(carryoverAmount) || carryoverAmount < 0) {
+            Swal.showValidationMessage('เงินยกยอดต้องมากกว่าหรือเท่ากับ 0');
+            return false;
+          }
+          return {
+            title: title,
+            venue: venue,
+            dateLabel: formatThaiDate(dateLabel) || todayDateLabel(),
+            defaultPool: defaultPool,
+            carryoverAmount: carryoverAmount
+          };
+        }
+
+        const isSep = Boolean(document.getElementById('swal-ses-treas-sep').checked);
+        const nameA = document.getElementById('swal-pa-name').value.trim();
+        const poolA = parseFloat(document.getElementById('swal-pa-pool').value);
+        const carryA = parseFloat(document.getElementById('swal-pa-carry').value);
+        const treasA = isSep ? document.getElementById('swal-pa-treas').value.trim() : '';
+
+        const nameB = document.getElementById('swal-pb-name').value.trim();
+        const poolB = parseFloat(document.getElementById('swal-pb-pool').value);
+        const carryB = parseFloat(document.getElementById('swal-pb-carry').value);
+        const treasB = isSep ? document.getElementById('swal-pb-treas').value.trim() : '';
+
+        if (!nameA || !nameB) {
+          Swal.showValidationMessage('กรุณากรอกชื่อกองกลางทั้ง 2 กอง');
           return false;
         }
-        if (isNaN(carryoverAmount) || carryoverAmount < 0) {
+        if (isNaN(poolA) || poolA < 0 || isNaN(poolB) || poolB < 0) {
+          Swal.showValidationMessage('ยอดกองกลางเริ่มต้นต้องมากกว่าหรือเท่ากับ 0');
+          return false;
+        }
+        if (isNaN(carryA) || carryA < 0 || isNaN(carryB) || carryB < 0) {
           Swal.showValidationMessage('เงินยกยอดต้องมากกว่าหรือเท่ากับ 0');
           return false;
         }
+        if (isSep) {
+          if (!treasA || !treasB) {
+            Swal.showValidationMessage('กรุณากรอกชื่อคนถือเงินของทั้ง 2 กอง');
+            return false;
+          }
+          if (treasA.toLowerCase() === treasB.toLowerCase()) {
+            Swal.showValidationMessage('ชื่อคนถือเงินต้องไม่ซ้ำกัน หากเป็นคนเดียวกันให้เลือก "คนเดียวกัน"');
+            return false;
+          }
+        }
+
         return {
           title: title,
           venue: venue,
           dateLabel: formatThaiDate(dateLabel) || todayDateLabel(),
-          defaultPool: defaultPool,
-          carryoverAmount: carryoverAmount
+          defaultPool: poolA + poolB,
+          carryoverAmount: carryA + carryB,
+          pools: [
+            { name: nameA, treasurerName: treasA, defaultPool: poolA, carryoverAmount: carryA },
+            { name: nameB, treasurerName: treasB, defaultPool: poolB, carryoverAmount: carryB }
+          ]
         };
       }
     });
@@ -3246,14 +4512,18 @@
 
     setLoading(true, 'กำลังสร้างรอบสังสรรค์ใหม่...');
     try {
-      const res = await apiCall('createSession', {
+      const payload = {
         title: result.value.title,
         venue: result.value.venue,
         dateLabel: result.value.dateLabel,
         defaultPool: result.value.defaultPool,
         carryoverAmount: result.value.carryoverAmount,
         pin: state.secretaryPin
-      });
+      };
+      if (result.value.pools) {
+        payload.pools = result.value.pools;
+      }
+      const res = await apiCall('createSession', payload);
       state.selectedParticipants.clear();
       state.inSessionView = true;
       applyBootstrapData(res.data);
@@ -3271,6 +4541,179 @@
     } catch (err) {
       handlePinAuthError(err);
       Swal.fire({ icon: 'error', title: 'สร้างรอบไม่สำเร็จ', text: err.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function openPoolSettingsModal() {
+    if (!isSecretaryMode()) {
+      openSecretaryPinModal();
+      return;
+    }
+    if (!state.activeSessionId || isSessionClosed()) return;
+
+    const currentPools = getActivePools();
+    const isCurrentlyMulti = state.isMultiPool && currentPools.length >= 2;
+    const pA = currentPools[0] || { poolId: 'POOL-A', name: 'กองกลาง A', treasurerName: '', defaultPool: getActiveDefaultPool(), carryoverAmount: 0 };
+    const pB = currentPools[1] || { poolId: 'POOL-B', name: 'กองกลาง B', treasurerName: '', defaultPool: 300, carryoverAmount: 0 };
+    const initialSep = isCurrentlyMulti && state.hasSeparateTreasurers;
+
+    const result = await Swal.fire({
+      title: 'ตั้งค่ากองกลาง',
+      html:
+        '<div class="swal-session-form">' +
+        (!isCurrentlyMulti
+          ? '<div class="form-check form-switch mb-2">' +
+            '<input class="form-check-input" type="checkbox" role="switch" id="swal-ps-multi-toggle">' +
+            '<label class="form-check-label small fw-semibold" for="swal-ps-multi-toggle">อัปเกรดเป็น 2 กองกลาง (ข้อมูลเดิมจะย้ายเข้ากองที่ 1)</label>' +
+            '</div>'
+          : '<div class="small text-muted mb-2">แก้ไขชื่อกอง คนถือเงิน ยอดตั้งต้น หรือเงินยกยอดของรอบนี้</div>') +
+        '<div class="mt-1" id="swal-ps-treas-mode-wrap">' +
+        '<label class="form-label d-block mb-1">คนถือเงินกองกลาง</label>' +
+        '<div class="btn-group w-100 btn-group-sm" role="group">' +
+        '<input type="radio" class="btn-check" name="swal-ps-treas-mode" id="swal-ps-treas-same" value="same"' + (!initialSep ? ' checked' : '') + '>' +
+        '<label class="btn btn-outline-secondary" for="swal-ps-treas-same">คนเดียวกัน (1 สลิปจบ)</label>' +
+        '<input type="radio" class="btn-check" name="swal-ps-treas-mode" id="swal-ps-treas-sep" value="separate"' + (initialSep ? ' checked' : '') + '>' +
+        '<label class="btn btn-outline-secondary" for="swal-ps-treas-sep">คนละคนถือเงิน</label>' +
+        '</div>' +
+        '</div>' +
+        '<div class="swal-pool-box pool-a">' +
+        '<div class="swal-pool-title">กองที่ 1</div>' +
+        '<label class="form-label mt-0" for="swal-ps-a-name">ชื่อกอง <span class="text-danger">*</span></label>' +
+        '<input id="swal-ps-a-name" class="form-control form-control-sm" value="' + escapeHtml(pA.name || 'กองกลาง A') + '">' +
+        '<div class="row g-2">' +
+        '<div class="col-6"><label class="form-label" for="swal-ps-a-pool">ตั้งต้น/คน (฿)</label><input id="swal-ps-a-pool" type="number" min="0" step="1" class="form-control form-control-sm" value="' + escapeHtml(Number(pA.defaultPool) || 0) + '"></div>' +
+        '<div class="col-6"><label class="form-label" for="swal-ps-a-carry">ยกยอด (฿)</label><input id="swal-ps-a-carry" type="number" min="0" step="0.01" class="form-control form-control-sm" value="' + escapeHtml(Number(pA.carryoverAmount) || 0) + '"></div>' +
+        '</div>' +
+        '<div id="swal-ps-a-treas-wrap"><label class="form-label" for="swal-ps-a-treas">ชื่อคนถือเงิน</label><input id="swal-ps-a-treas" class="form-control form-control-sm" value="' + escapeHtml(pA.treasurerName || '') + '" placeholder="เช่น ต้น"></div>' +
+        '</div>' +
+        '<div class="swal-pool-box pool-b' + (!isCurrentlyMulti ? ' d-none' : '') + '" id="swal-ps-b-box">' +
+        '<div class="swal-pool-title">กองที่ 2</div>' +
+        '<label class="form-label mt-0" for="swal-ps-b-name">ชื่อกอง <span class="text-danger">*</span></label>' +
+        '<input id="swal-ps-b-name" class="form-control form-control-sm" value="' + escapeHtml(isCurrentlyMulti ? (pB.name || 'กองกลาง B') : 'กองกลาง B') + '">' +
+        '<div class="row g-2">' +
+        '<div class="col-6"><label class="form-label" for="swal-ps-b-pool">ตั้งต้น/คน (฿)</label><input id="swal-ps-b-pool" type="number" min="0" step="1" class="form-control form-control-sm" value="' + escapeHtml(isCurrentlyMulti ? (Number(pB.defaultPool) || 0) : 300) + '"></div>' +
+        '<div class="col-6"><label class="form-label" for="swal-ps-b-carry">ยกยอด (฿)</label><input id="swal-ps-b-carry" type="number" min="0" step="0.01" class="form-control form-control-sm" value="' + escapeHtml(isCurrentlyMulti ? (Number(pB.carryoverAmount) || 0) : 0) + '"></div>' +
+        '</div>' +
+        '<div id="swal-ps-b-treas-wrap"><label class="form-label" for="swal-ps-b-treas">ชื่อคนถือเงิน</label><input id="swal-ps-b-treas" class="form-control form-control-sm" value="' + escapeHtml(isCurrentlyMulti ? (pB.treasurerName || '') : '') + '" placeholder="เช่น แนน"></div>' +
+        '</div>' +
+        '</div>',
+      showCancelButton: true,
+      confirmButtonText: 'บันทึกการตั้งค่า',
+      cancelButtonText: 'ยกเลิก',
+      confirmButtonColor: '#cf460a',
+      focusConfirm: false,
+      didOpen: function () {
+        const toggle = document.getElementById('swal-ps-multi-toggle');
+        const bBox = document.getElementById('swal-ps-b-box');
+        const modeWrap = document.getElementById('swal-ps-treas-mode-wrap');
+        const sepRadio = document.getElementById('swal-ps-treas-sep');
+        const sameRadio = document.getElementById('swal-ps-treas-same');
+        const twA = document.getElementById('swal-ps-a-treas-wrap');
+        const twB = document.getElementById('swal-ps-b-treas-wrap');
+
+        function sync() {
+          const isMulti = isCurrentlyMulti || Boolean(toggle && toggle.checked);
+          bBox.classList.toggle('d-none', !isMulti);
+          modeWrap.classList.toggle('d-none', !isMulti);
+          const isSep = isMulti && Boolean(sepRadio.checked);
+          twA.classList.toggle('d-none', !isSep);
+          twB.classList.toggle('d-none', !isSep);
+        }
+        if (toggle) toggle.addEventListener('change', sync);
+        sameRadio.addEventListener('change', sync);
+        sepRadio.addEventListener('change', sync);
+        sync();
+      },
+      preConfirm: function () {
+        const toggle = document.getElementById('swal-ps-multi-toggle');
+        const isMulti = isCurrentlyMulti || Boolean(toggle && toggle.checked);
+        const isSep = isMulti && Boolean(document.getElementById('swal-ps-treas-sep').checked);
+
+        const nameA = document.getElementById('swal-ps-a-name').value.trim();
+        const poolA = parseFloat(document.getElementById('swal-ps-a-pool').value);
+        const carryA = parseFloat(document.getElementById('swal-ps-a-carry').value);
+        const treasA = isSep ? document.getElementById('swal-ps-a-treas').value.trim() : '';
+
+        if (!nameA) {
+          Swal.showValidationMessage('กรุณากรอกชื่อกองที่ 1');
+          return false;
+        }
+        if (isNaN(poolA) || poolA < 0 || isNaN(carryA) || carryA < 0) {
+          Swal.showValidationMessage('ยอดเงินต้องมากกว่าหรือเท่ากับ 0');
+          return false;
+        }
+
+        const outPools = [{
+          poolId: pA.isVirtual ? 'POOL-A' : (pA.poolId || 'POOL-A'),
+          name: nameA,
+          treasurerName: treasA,
+          defaultPool: poolA,
+          carryoverAmount: carryA,
+          sortOrder: 0,
+          isActive: true
+        }];
+
+        if (isMulti) {
+          const nameB = document.getElementById('swal-ps-b-name').value.trim();
+          const poolB = parseFloat(document.getElementById('swal-ps-b-pool').value);
+          const carryB = parseFloat(document.getElementById('swal-ps-b-carry').value);
+          const treasB = isSep ? document.getElementById('swal-ps-b-treas').value.trim() : '';
+
+          if (!nameB) {
+            Swal.showValidationMessage('กรุณากรอกชื่อกองที่ 2');
+            return false;
+          }
+          if (isNaN(poolB) || poolB < 0 || isNaN(carryB) || carryB < 0) {
+            Swal.showValidationMessage('ยอดเงินต้องมากกว่าหรือเท่ากับ 0');
+            return false;
+          }
+          if (isSep) {
+            if (!treasA || !treasB) {
+              Swal.showValidationMessage('กรุณากรอกชื่อคนถือเงินของทั้ง 2 กอง');
+              return false;
+            }
+            if (treasA.toLowerCase() === treasB.toLowerCase()) {
+              Swal.showValidationMessage('ชื่อคนถือเงินต้องไม่ซ้ำกัน หากเป็นคนเดียวกันให้เลือก "คนเดียวกัน"');
+              return false;
+            }
+          }
+          outPools.push({
+            poolId: isCurrentlyMulti ? (pB.poolId || 'POOL-B') : 'POOL-B',
+            name: nameB,
+            treasurerName: treasB,
+            defaultPool: poolB,
+            carryoverAmount: carryB,
+            sortOrder: 1,
+            isActive: true
+          });
+        }
+
+        return { pools: outPools };
+      }
+    });
+
+    if (!result.isConfirmed || !result.value) return;
+
+    setLoading(true, 'กำลังบันทึกการตั้งค่ากองกลาง...');
+    try {
+      const res = await apiCall('saveSessionPools', {
+        sessionId: state.activeSessionId,
+        pools: result.value.pools,
+        pin: state.secretaryPin
+      });
+      applyBootstrapData(res.data);
+      Swal.fire({
+        icon: 'success',
+        title: 'บันทึกสำเร็จ!',
+        text: res.message || 'อัปเดตการตั้งค่ากองกลางเรียบร้อย',
+        timer: 1400,
+        showConfirmButton: false
+      });
+    } catch (err) {
+      handlePinAuthError(err);
+      Swal.fire({ icon: 'error', title: 'บันทึกไม่สำเร็จ', text: err.message });
     } finally {
       setLoading(false);
     }
@@ -3333,30 +4776,58 @@
     const nameInput = document.getElementById('new-member-name');
     const poolInput = document.getElementById('new-member-pool');
     const name = nameInput.value.trim();
-    const initialPool = poolInput.value === '' ? 0 : parseFloat(poolInput.value);
+    const isMulti = state.isMultiPool && getActivePools().length >= 2;
 
     if (!name) {
       Swal.fire({ icon: 'warning', title: 'กรุณากรอกชื่อเพื่อน' });
       return;
     }
-    if (isNaN(initialPool) || initialPool < 0) {
-      Swal.fire({ icon: 'warning', title: 'เงินกองกลางต้องมากกว่าหรือเท่ากับ 0' });
-      return;
+
+    const payload = {
+      sessionId: state.activeSessionId,
+      name: name,
+      present: true,
+      drinker: true,
+      pin: state.secretaryPin
+    };
+
+    if (isMulti) {
+      const pools = getActivePools();
+      const rawA = document.getElementById('new-member-pool-a').value;
+      const rawB = document.getElementById('new-member-pool-b').value;
+      const amtA = rawA === '' ? 0 : parseFloat(rawA);
+      const amtB = rawB === '' ? 0 : parseFloat(rawB);
+      if (isNaN(amtA) || amtA < 0 || isNaN(amtB) || amtB < 0) {
+        Swal.fire({ icon: 'warning', title: 'เงินกองกลางต้องมากกว่าหรือเท่ากับ 0' });
+        return;
+      }
+      const allocations = {};
+      allocations[pools[0].poolId] = { initialPool: amtA, joined: amtA > 0 };
+      allocations[pools[1].poolId] = { initialPool: amtB, joined: amtB > 0 };
+      payload.poolAllocations = allocations;
+      payload.initialPool = amtA + amtB;
+      payload.drinker = (amtA > 0 || amtB > 0);
+    } else {
+      const initialPool = poolInput.value === '' ? 0 : parseFloat(poolInput.value);
+      if (isNaN(initialPool) || initialPool < 0) {
+        Swal.fire({ icon: 'warning', title: 'เงินกองกลางต้องมากกว่าหรือเท่ากับ 0' });
+        return;
+      }
+      payload.initialPool = initialPool;
     }
 
     setLoading(true, 'กำลังเพิ่มเพื่อนเข้าวง...');
     try {
-      const res = await apiCall('addMember', {
-        sessionId: state.activeSessionId,
-        name: name,
-        initialPool: initialPool,
-        present: true,
-        drinker: true,
-        pin: state.secretaryPin
-      });
+      const res = await apiCall('addMember', payload);
 
       nameInput.value = '';
-      poolInput.value = String(getActiveDefaultPool());
+      if (isMulti) {
+        const pools = getActivePools();
+        document.getElementById('new-member-pool-a').value = String(Number(pools[0].defaultPool) || 0);
+        document.getElementById('new-member-pool-b').value = String(Number(pools[1].defaultPool) || 0);
+      } else {
+        poolInput.value = String(getActiveDefaultPool());
+      }
       applyBootstrapData(res.data);
 
       Swal.fire({
@@ -3411,17 +4882,22 @@
     }
   }
 
-  async function handleUpdateMemberFlags(name, present, drinker) {
+  async function handleUpdateMemberFlags(name, present, drinker, poolId, joined) {
     if (!canEditSession()) return;
     setLoading(true, 'กำลังอัปเดตสถานะ...');
     try {
-      const res = await apiCall('updateMemberFlags', {
+      const payload = {
         sessionId: state.activeSessionId,
         name: name,
         present: Boolean(present),
         drinker: Boolean(drinker),
         pin: state.secretaryPin
-      });
+      };
+      if (poolId !== undefined && poolId !== null && poolId !== '') {
+        payload.poolId = poolId;
+        payload.joined = Boolean(joined);
+      }
+      const res = await apiCall('updateMemberFlags', payload);
       applyBootstrapData(res.data);
     } catch (err) {
       handlePinAuthError(err);
@@ -3444,11 +4920,17 @@
       return;
     }
 
-    const confirm = await Swal.fire({
-      title: 'ตั้งกองกลางเท่ากันทุกคน?',
-      text: state.members.length > 0
+    const isMulti = state.isMultiPool && getActivePools().length >= 2;
+    const targetPool = isMulti ? (getPoolById(state.selectedEqualPoolId) || getActivePools()[0]) : null;
+    const confirmText = isMulti && targetPool
+      ? 'จะปรับยอด "' + targetPool.name + '" ของสมาชิกที่เข้ากองนี้เป็นคนละ ' + formatMoney(amount)
+      : (state.members.length > 0
         ? 'จะปรับยอดกองกลางเริ่มต้นของสมาชิกทั้ง ' + state.members.length + ' คนเป็นคนละ ' + formatMoney(amount) + ' และตั้งเป็นค่าเริ่มต้นของรอบนี้'
-        : 'จะบันทึก ' + formatMoney(amount) + ' เป็นยอดกองกลางเริ่มต้นของรอบนี้',
+        : 'จะบันทึก ' + formatMoney(amount) + ' เป็นยอดกองกลางเริ่มต้นของรอบนี้');
+
+    const confirm = await Swal.fire({
+      title: isMulti && targetPool ? ('ตั้ง "' + targetPool.name + '" เท่ากัน?') : 'ตั้งกองกลางเท่ากันทุกคน?',
+      text: confirmText,
       icon: 'question',
       showCancelButton: true,
       confirmButtonText: 'ยืนยัน',
@@ -3457,19 +4939,63 @@
     });
     if (!confirm.isConfirmed) return;
 
-    setLoading(true, 'กำลังอัปเดตเงินกองกลางทุกคน...');
+    setLoading(true, 'กำลังอัปเดตเงินกองกลาง...');
     try {
-      const res = await apiCall('setEqualPoolAll', {
+      const payload = {
         sessionId: state.activeSessionId,
         initialPool: amount,
+        pin: state.secretaryPin
+      };
+      if (isMulti && targetPool) {
+        payload.poolId = targetPool.poolId;
+        payload.onlyJoined = true;
+      }
+      const res = await apiCall('setEqualPoolAll', payload);
+      applyBootstrapData(res.data);
+      Swal.fire({
+        icon: 'success',
+        title: 'อัปเดตเรียบร้อย!',
+        text: res.message || ('ตั้งยอดคนละ ' + formatMoney(amount) + ' แล้ว'),
+        timer: 1400,
+        showConfirmButton: false
+      });
+    } catch (err) {
+      handlePinAuthError(err);
+      Swal.fire({ icon: 'error', title: 'อัปเดตไม่สำเร็จ', text: err.message });
+    } finally {
+      setLoading(false);
+    }
+  }
+
+  async function handleUpdateMultiPool(name, allocations) {
+    if (!isSecretaryMode()) {
+      openSecretaryPinModal();
+      return;
+    }
+    if (!state.activeSessionId) return;
+    const keys = Object.keys(allocations || {});
+    for (let i = 0; i < keys.length; i++) {
+      const val = Number(allocations[keys[i]]);
+      if (isNaN(val) || val < 0) {
+        Swal.fire({ icon: 'warning', title: 'กรุณากรอกยอดเงินตั้งแต่ 0 ขึ้นไป' });
+        return;
+      }
+    }
+
+    setLoading(true, 'กำลังอัปเดตเงินกองกลาง...');
+    try {
+      const res = await apiCall('updateMemberPool', {
+        sessionId: state.activeSessionId,
+        name: name,
+        allocations: allocations,
         pin: state.secretaryPin
       });
       applyBootstrapData(res.data);
       Swal.fire({
         icon: 'success',
-        title: 'อัปเดตเรียบร้อย!',
-        text: res.message || ('ตั้งกองกลางคนละ ' + formatMoney(amount) + ' แล้ว'),
-        timer: 1400,
+        title: 'อัปเดตแล้ว',
+        text: res.message || ('อัปเดตกองกลางของ ' + name + ' แล้ว'),
+        timer: 1300,
         showConfirmButton: false
       });
     } catch (err) {
@@ -3531,7 +5057,10 @@
     const desc = document.getElementById('bill-desc').value.trim();
     const category = document.getElementById('bill-category').value || 'drink';
     const totalAmount = parseFloat(document.getElementById('bill-amount').value);
-    const payer = document.getElementById('bill-payer').value;
+    const payerRaw = document.getElementById('bill-payer').value;
+    const parsedPayer = parsePayerSelection(payerRaw, state.selectedOrderPoolId, state.isMultiPool);
+    const payer = parsedPayer.payer;
+    const poolId = parsedPayer.poolId;
     const participants = Array.from(state.selectedParticipants);
 
     if (!desc) {
@@ -3553,7 +5082,7 @@
 
     setLoading(true, 'กำลังบันทึกรอบบิล...');
     try {
-      const res = await apiCall('saveRound', {
+      const savePayload = {
         sessionId: state.activeSessionId,
         description: desc,
         category: category,
@@ -3561,11 +5090,16 @@
         payer: payer,
         participants: participants,
         pin: state.secretaryPin
-      });
+      };
+      if (state.isMultiPool) {
+        savePayload.poolId = poolId;
+      }
+      const res = await apiCall('saveRound', savePayload);
 
       document.getElementById('bill-desc').value = '';
       document.getElementById('bill-amount').value = '';
       state.selectedParticipants.clear();
+      state.selectedOrderPoolId = '';
       state.selectedCategory = 'drink';
       document.getElementById('bill-category').value = 'drink';
       document.querySelectorAll('#category-selector .cat-option').forEach(function (btn) {
@@ -3606,21 +5140,38 @@
     const roundId = round && (round.roundId || round.id) ? String(round.roundId || round.id).trim() : '';
     if (!roundId) return;
 
+    const isMulti = state.isMultiPool && getActivePools().length >= 2;
+    const pools = getActivePools();
     const currentDesc = String(round.description || '');
     const currentCat = CATEGORY_META[round.category] ? round.category : 'drink';
     const currentAmount = Number(round.totalAmount) || 0;
     const currentPayer = String(round.payer || '');
+    const currentPoolId = String(round.poolId || '');
+    const currentPayerEncoded = encodePayerSelection(currentPayer, currentPoolId, isMulti);
     const originalParticipants = Array.isArray(round.participants)
       ? round.participants.map(function (n) { return String(n || '').trim(); }).filter(Boolean)
       : [];
 
     const selectedSet = new Set(originalParticipants);
     let selectedCat = currentCat;
+    let selectedPersonalPoolId = currentPayer !== POOL_PAYER_NAME ? currentPoolId : '';
 
     const poolRemaining = Number(state.summary && state.summary.pool ? state.summary.pool.remaining : 0) || 0;
     const memberNamesSet = new Set(state.members.map(function (m) { return m.name; }));
     const payerOptions = [];
-    if (poolRemaining > 0 || currentPayer === POOL_PAYER_NAME) {
+    if (isMulti) {
+      pools.forEach(function (p) {
+        const ps = getPoolSummaryById(p.poolId);
+        const rem = ps ? (Number(ps.remaining) || 0) : 0;
+        const isCurrentThisPool = currentPayer === POOL_PAYER_NAME && currentPoolId === p.poolId;
+        if (rem > 0 || isCurrentThisPool) {
+          const poolText = isCurrentThisPool
+            ? 'กองกลาง: ' + p.name + ' (บิลเดิม · คงเหลือ ' + formatMoney(rem) + ')'
+            : 'กองกลาง: ' + p.name + ' (คงเหลือ ' + formatMoney(rem) + ')';
+          payerOptions.push({ value: POOL_OPTION_PREFIX + p.poolId, label: poolText });
+        }
+      });
+    } else if (poolRemaining > 0 || currentPayer === POOL_PAYER_NAME) {
       const poolText = currentPayer === POOL_PAYER_NAME
         ? 'เงินกองกลาง (บิลนี้จ่ายจากกองกลาง · คงเหลือ ' + formatMoney(poolRemaining) + ')'
         : 'เงินกองกลาง (คงเหลือ ' + formatMoney(poolRemaining) + ')';
@@ -3642,14 +5193,19 @@
 
     const allChoiceItems = state.members.map(function (m) {
       const flags = getMemberFlags(m);
-      const hint = !flags.present ? ' (ยังไม่มา)' : (!flags.drinker ? ' (ไม่หารเครื่องดื่ม)' : '');
-      return { name: m.name, hint: hint, present: flags.present, drinker: flags.drinker, isLegacy: false };
+      let hint = '';
+      if (!flags.present) {
+        hint = ' (ยังไม่มา)';
+      } else if (!isMulti && !flags.drinker) {
+        hint = ' (ไม่หารเครื่องดื่ม)';
+      }
+      return { name: m.name, hint: hint, present: flags.present, drinker: flags.drinker, member: m, isLegacy: false };
     }).concat(extraParticipants.map(function (name) {
-      return { name: name, hint: ' (ลบจากรอบแล้ว)', present: false, drinker: false, isLegacy: true };
+      return { name: name, hint: ' (ลบจากรอบแล้ว)', present: false, drinker: false, member: null, isLegacy: true };
     }));
 
     const payerSelectHtml = payerOptions.map(function (opt) {
-      const sel = opt.value === currentPayer ? ' selected' : '';
+      const sel = opt.value === currentPayerEncoded ? ' selected' : '';
       return '<option value="' + escapeHtml(opt.value) + '"' + sel + '>' + escapeHtml(opt.label) + '</option>';
     }).join('');
 
@@ -3658,6 +5214,18 @@
       const activeCls = catKey === currentCat ? ' active' : '';
       return '<button type="button" class="cat-option' + activeCls + '" data-edit-cat="' + catKey + '">' + icon(meta.icon) + ' ' + meta.label + '</button>';
     }).join('');
+
+    const quickSelectHtml = isMulti
+      ? '<button type="button" class="btn-quick" id="swal-edit-sel-present">' + icon('users') + '&nbsp;ทุกคนที่มา</button>' +
+        pools.slice(0, 2).map(function (p) {
+          return '<button type="button" class="btn-quick" data-edit-sel-pool="' + escapeHtml(p.poolId) + '">สมาชิก ' + escapeHtml(p.name) + '</button>';
+        }).join('') +
+        '<button type="button" class="btn-quick" id="swal-edit-sel-all">เลือกทั้งหมด</button>' +
+        '<button type="button" class="btn-quick" id="swal-edit-sel-clear">ล้างทั้งหมด</button>'
+      : '<button type="button" class="btn-quick" id="swal-edit-sel-present">' + icon('users') + '&nbsp;ทุกคนที่มา</button>' +
+        '<button type="button" class="btn-quick" id="swal-edit-sel-drinkers">' + icon('glass') + '&nbsp;เฉพาะคนหารเครื่องดื่ม</button>' +
+        '<button type="button" class="btn-quick" id="swal-edit-sel-all">เลือกทั้งหมด</button>' +
+        '<button type="button" class="btn-quick" id="swal-edit-sel-clear">ล้างทั้งหมด</button>';
 
     const modalHtml =
       '<div class="swal-session-form">' +
@@ -3669,19 +5237,70 @@
       '<input id="swal-edit-amount" type="number" min="0.01" step="0.01" inputmode="decimal" class="form-control" value="' + escapeHtml(currentAmount) + '">' +
       '<label class="form-label" for="swal-edit-payer">ใครสำรองจ่ายก่อน? <span class="text-danger">*</span></label>' +
       '<select id="swal-edit-payer" class="form-select">' + payerSelectHtml + '</select>' +
-      '<label class="form-label d-block">ใครหารบิลนี้บ้าง? <span class="text-danger">*</span></label>' +
-      '<div class="quick-select-bar">' +
-      '<button type="button" class="btn-quick" id="swal-edit-sel-present">' + icon('users') + '&nbsp;ทุกคนที่มา</button>' +
-      '<button type="button" class="btn-quick" id="swal-edit-sel-drinkers">' + icon('glass') + '&nbsp;เฉพาะคนหารเครื่องดื่ม</button>' +
-      '<button type="button" class="btn-quick" id="swal-edit-sel-all">เลือกทั้งหมด</button>' +
-      '<button type="button" class="btn-quick" id="swal-edit-sel-clear">ล้างทั้งหมด</button>' +
+      '<div class="mt-2 d-none" id="swal-edit-personal-pool-wrap">' +
+      '<div class="form-label mb-1 mt-0">บิลนี้ลงกองไหน?</div>' +
+      '<div class="pool-switch-bar" id="swal-edit-personal-pool-bar"></div>' +
       '</div>' +
+      '<label class="form-label d-block">ใครหารบิลนี้บ้าง? <span class="text-danger">*</span></label>' +
+      '<div class="quick-select-bar">' + quickSelectHtml + '</div>' +
       '<div class="member-pills-wrap" id="swal-edit-participants-wrap"></div>' +
+      '<div class="pool-warn-hint d-none" id="swal-edit-cross-pool-warn"></div>' +
       '<div class="split-preview mt-2">' +
       '<span id="swal-edit-preview-count">เลือกคนหาร 0 คน</span>' +
       '<span class="fw-bold" id="swal-edit-preview-split">ยอดต่อหัว ฿0 (ปัดขึ้น)</span>' +
       '</div>' +
       '</div>';
+
+    function renderEditPersonalPoolBar() {
+      const wrap = document.getElementById('swal-edit-personal-pool-wrap');
+      const bar = document.getElementById('swal-edit-personal-pool-bar');
+      const payerEl = document.getElementById('swal-edit-payer');
+      if (!wrap || !bar || !payerEl) return;
+      const pv = payerEl.value || '';
+      const isPool = pv === POOL_PAYER_NAME || pv.indexOf(POOL_OPTION_PREFIX) === 0;
+      if (!isMulti || isPool || !pv) {
+        wrap.classList.add('d-none');
+        bar.innerHTML = '';
+        return;
+      }
+      wrap.classList.remove('d-none');
+      bar.innerHTML = '';
+      const choices = [{ poolId: '', label: 'ไม่ผูกกอง (กลาง)', cls: 'shared' }].concat(
+        pools.slice(0, 2).map(function (p, idx) {
+          return { poolId: p.poolId, label: p.name, cls: idx === 0 ? 'a' : 'b' };
+        })
+      );
+      choices.forEach(function (ch) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'btn-pool-seg is-pool-' + ch.cls + (selectedPersonalPoolId === ch.poolId ? ' active' : '');
+        b.textContent = ch.label;
+        b.addEventListener('click', function () {
+          selectedPersonalPoolId = ch.poolId;
+          renderEditPersonalPoolBar();
+          updateEditCrossWarn();
+        });
+        bar.appendChild(b);
+      });
+    }
+
+    function updateEditCrossWarn() {
+      const warnEl = document.getElementById('swal-edit-cross-pool-warn');
+      const payerEl = document.getElementById('swal-edit-payer');
+      if (!warnEl || !payerEl) return;
+      if (!isMulti) {
+        warnEl.classList.add('d-none');
+        return;
+      }
+      const parsed = parsePayerSelection(payerEl.value, selectedPersonalPoolId, true);
+      const msg = getNonJoinedWarningText(parsed.poolId, selectedSet);
+      if (msg) {
+        warnEl.textContent = msg;
+        warnEl.classList.remove('d-none');
+      } else {
+        warnEl.classList.add('d-none');
+      }
+    }
 
     function renderEditPills() {
       const wrap = document.getElementById('swal-edit-participants-wrap');
@@ -3709,11 +5328,13 @@
             pill.classList.toggle('selected', nextSelected);
             pill.setAttribute('aria-pressed', nextSelected ? 'true' : 'false');
             updateEditPreview();
+            updateEditCrossWarn();
           });
           wrap.appendChild(pill);
         });
       }
       updateEditPreview();
+      updateEditCrossWarn();
     }
 
     function updateEditPreview() {
@@ -3750,6 +5371,14 @@
         const amtInput = document.getElementById('swal-edit-amount');
         if (amtInput) amtInput.addEventListener('input', updateEditPreview);
 
+        const payerInput = document.getElementById('swal-edit-payer');
+        if (payerInput) {
+          payerInput.addEventListener('change', function () {
+            renderEditPersonalPoolBar();
+            updateEditCrossWarn();
+          });
+        }
+
         document.getElementById('swal-edit-sel-present').addEventListener('click', function () {
           selectedSet.clear();
           allChoiceItems.forEach(function (item) {
@@ -3758,12 +5387,28 @@
           renderEditPills();
         });
 
-        document.getElementById('swal-edit-sel-drinkers').addEventListener('click', function () {
-          selectedSet.clear();
-          allChoiceItems.forEach(function (item) {
-            if (!item.isLegacy && item.present && item.drinker) selectedSet.add(item.name);
+        const drinkersBtn = document.getElementById('swal-edit-sel-drinkers');
+        if (drinkersBtn) {
+          drinkersBtn.addEventListener('click', function () {
+            selectedSet.clear();
+            allChoiceItems.forEach(function (item) {
+              if (!item.isLegacy && item.present && item.drinker) selectedSet.add(item.name);
+            });
+            renderEditPills();
           });
-          renderEditPills();
+        }
+
+        document.querySelectorAll('[data-edit-sel-pool]').forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            const targetPoolId = btn.getAttribute('data-edit-sel-pool');
+            selectedSet.clear();
+            allChoiceItems.forEach(function (item) {
+              if (!item.isLegacy && item.present && item.member && getMemberPoolInfo(item.member, targetPoolId).joined) {
+                selectedSet.add(item.name);
+              }
+            });
+            renderEditPills();
+          });
         });
 
         document.getElementById('swal-edit-sel-all').addEventListener('click', function () {
@@ -3779,12 +5424,14 @@
           renderEditPills();
         });
 
+        renderEditPersonalPoolBar();
         renderEditPills();
       },
       preConfirm: function () {
         const description = document.getElementById('swal-edit-desc').value.trim();
         const totalAmount = parseFloat(document.getElementById('swal-edit-amount').value);
-        const payer = document.getElementById('swal-edit-payer').value;
+        const payerRaw = document.getElementById('swal-edit-payer').value;
+        const parsed = parsePayerSelection(payerRaw, selectedPersonalPoolId, isMulti);
         const participants = Array.from(selectedSet);
 
         if (!description) {
@@ -3795,7 +5442,7 @@
           Swal.showValidationMessage('กรุณาระบุยอดเงินรวมให้ถูกต้อง');
           return false;
         }
-        if (!payer) {
+        if (!parsed.payer) {
           Swal.showValidationMessage('กรุณาเลือกคนสำรองจ่าย');
           return false;
         }
@@ -3807,7 +5454,8 @@
           description: description,
           category: selectedCat,
           totalAmount: totalAmount,
-          payer: payer,
+          payer: parsed.payer,
+          poolId: parsed.poolId,
           participants: participants
         };
       }
@@ -3817,7 +5465,7 @@
 
     setLoading(true, 'กำลังบันทึกการแก้ไขบิล...');
     try {
-      const res = await apiCall('updateRound', {
+      const updatePayload = {
         sessionId: state.activeSessionId,
         roundId: roundId,
         description: result.value.description,
@@ -3826,7 +5474,11 @@
         payer: result.value.payer,
         participants: result.value.participants,
         pin: state.secretaryPin
-      });
+      };
+      if (isMulti) {
+        updatePayload.poolId = result.value.poolId;
+      }
+      const res = await apiCall('updateRound', updatePayload);
       applyBootstrapData(res.data);
       Swal.fire({
         icon: 'success',
@@ -3926,30 +5578,14 @@
       });
     });
 
-    document.getElementById('btn-select-present').addEventListener('click', function () {
-      state.selectedParticipants.clear();
-      state.members.forEach(function (m) {
-        if (getMemberFlags(m).present) {
-          state.selectedParticipants.add(m.name);
-        }
-      });
-      renderOrderTab();
+    document.getElementById('bill-payer').addEventListener('change', function () {
+      renderOrderPersonalPoolSelector();
+      updateCrossPoolWarning();
     });
 
-    document.getElementById('btn-select-drinkers').addEventListener('click', function () {
-      state.selectedParticipants.clear();
-      state.members.forEach(function (m) {
-        const flags = getMemberFlags(m);
-        if (flags.present && flags.drinker) {
-          state.selectedParticipants.add(m.name);
-        }
-      });
-      renderOrderTab();
-    });
-
-    document.getElementById('btn-select-clear').addEventListener('click', function () {
-      state.selectedParticipants.clear();
-      renderOrderTab();
+    document.getElementById('btn-toggle-pool-breakdown').addEventListener('click', function () {
+      state.showPoolBreakdown = !state.showPoolBreakdown;
+      renderSummaryTab();
     });
 
     document.getElementById('tab-btn-order').addEventListener('shown.bs.tab', function () {
